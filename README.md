@@ -1,159 +1,107 @@
-# Turborepo starter
+# Lesx
 
-This Turborepo starter is maintained by the Turborepo core team.
+One system. Every framework.
 
-## Using this example
+Lesx is a UI library for React, Vue, Svelte, and Web Components. Button, Checkbox, Input, Textarea, Switch, and RadioGroup are available in all four targets, with the same Kripto-inspired styles. Vercel UI SDK provides focus, keyboard, form, and async action behavior. Lesx supplies the styling and theme.
 
-Run the following command:
+## Develop
 
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Use Node.js 24 and Bun 1.4.4.
 
 ```sh
-cd my-turborepo
-turbo build
+bun install
+bun run build
+bun run check-types
+bun run test
+bun run playwright install chromium
+bun run test:browser
+bun run dev --filter=react-playground
 ```
 
-Without global `turbo`, use your package manager:
+The React, Vue, Svelte, and Web playgrounds run on ports 4173 through 4176. Use the corresponding `*-playground` filter or `--filter=docs` for the Starlight site.
 
-```sh
-cd my-turborepo
-npx turbo build
-bun exec turbo build
-bun exec turbo build
+## Use in an app
+
+Install the single `lesx` package with `npm install lesx` after its first npm release. For React, Vue, and Svelte, import from `lesx/react`, `lesx/vue`, or `lesx/svelte`. Import `lesx/styles` once in your app entry.
+
+```tsx
+import { Button, Checkbox } from "lesx/react";
+import "lesx/styles";
+
+<Button variant="outline" size="lg" onClick={() => savePreferences()}>
+  Save preferences
+</Button>
+
+<label className="lesx-checkbox-row">
+  <Checkbox className="lesx-checkbox" name="updates" />
+  Receive updates
+</label>
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Button variants are `primary`, `quiet`, `danger`, `danger-quiet`, and `outline`. Sizes are `sm`, `md`, and `lg`. The defaults are `primary` and `md`. Return a promise from the action handler to activate UI SDK's pending state. Add `lesx-checkbox-card` to the label for the card appearance. The framework adapters retain the SDK's native controlled and uncontrolled Checkbox APIs.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### Form fields
 
-```sh
-turbo build --filter=docs
+Compose `Field` and `FieldLabel` with `Input`, `Textarea`, or `Switch` to link the control to its label and form name. For example, in React:
+
+```tsx
+import { Field, FieldLabel, Input } from "lesx/react";
+
+<Field className="lesx-field lesx-input-floating" name="email">
+  <FieldLabel className="lesx-field-label">Email</FieldLabel>
+  <Input className="lesx-input" type="email" placeholder=" " />
+</Field>;
 ```
 
-Without global `turbo`:
+Use `lesx-textarea` for a multiline field. For a switch, use `lesx-switch-field` on `Field`, `lesx-switch-label` on `FieldLabel`, and `lesx-switch-track` and `lesx-switch-thumb` on the respective parts. Set `data-size="sm"` or `data-size="lg"` on the switch field to change its size.
 
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
+### Vanilla JavaScript
+
+```js
+import "lesx/web/button";
+import "lesx/web/checkbox";
+import "lesx/styles";
 ```
 
-### Develop
+```html
+<ui-button>
+  <button
+    type="button"
+    class="lesx-button lesx-button--outline lesx-button--lg"
+  >
+    Save preferences
+  </button>
+</ui-button>
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
+<label class="lesx-checkbox-row">
+  <ui-checkbox class="lesx-checkbox" name="updates"></ui-checkbox>
+  Receive updates
+</label>
 ```
 
-Without global `turbo`, use your package manager:
+The Web adapter registers UI SDK's light-DOM elements. Set Button behavior attributes on `ui-button` and appearance classes on the inner native button. Listen for the host's `action` event and call `event.detail.waitUntil(promise)` for a pending action.
 
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
-```
+### Themes and smaller CSS imports
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Import `lesx/styles` for all component styles. The default theme follows the OS. Set `data-lesx-theme="light|dark|system"` on the document or a container to pick a theme. Override `--lesx-*` variables in your own stylesheet to customize a subtree. The opt-in `lesx/styles/reset.css` applies box sizing under `data-lesx-reset`.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+`lesx/tokens` holds typed design values and generates the bundled token CSS. `lesx/core` holds the shared component contracts. `lesx/styles` exposes the typed `recipe` and `buttonClass` functions and uses static CSS cascade layers.
 
-```sh
-turbo dev --filter=web
-```
+UI SDK is pinned to `0.1.0-beta.17` across the four adapters. [UI SDK source and license](https://github.com/vercel-labs/ui)
 
-Without global `turbo`:
+`lesx/icons` exposes framework-independent Lucide icon data and `renderIcon` for SVG output.
 
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
+## Kripto component catalog
 
-### Remote Caching
+The docs [Quick Start](apps/docs/src/content/docs/guides/quick-start.mdx) at `/guides/quick-start/` lists every component; each component page has live examples. In React, Vue and Svelte, import the named components from the framework adapter. In plain HTML, register the corresponding `lesx/web/<entry>` module and render its parts. Import `lesx/styles` once for all components.
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+| Group           | Components                                                                                    |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Form controls   | Button, Checkbox, Input, Radio, Select, Switch, Textarea, Combobox                            |
+| Navigation      | Accordion, Carousel, Header, MobileMenu, NavigationMenu, Pagination, Sidebar, Tabs            |
+| Overlays        | CommandMenu, ContextMenu, Dialog, Menu, Popup, Toast, Tooltip |
+| Layout and data | Badge, Card, Chart, RouteProgress, ScrollShadow, Skeleton, Table                              |
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+Nuxt-specific examples are now composed with SDK parts or native markup. CommandMenu combines Dialog and Command. MobileMenu uses Drawer, Popup uses Popover, and ScrollShadow uses ScrollArea. Badge, Card, Header, Sidebar, and Skeleton also have native HTML examples that only require CSS.
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+For a Chart, pass `data={{ type, labels, values, colors?, height? }}` to the framework adapter. For Web Components, assign the same object to `lesx-chart.data`. Give the chart an accessible label that summarizes the plotted data. For a sortable Table use a native `table` with a `button[data-sort]` inside each sortable column header. Drive RouteProgress with the adapter's `pending` prop or the Web element's `start()` and `finish()` methods.
