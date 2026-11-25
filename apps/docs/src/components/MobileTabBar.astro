@@ -59,8 +59,13 @@ const tabs = [
       z-index: 40;
       inset-inline: 0;
       inset-block-end: 0;
-      display: block;
+      /* Centre the bar explicitly; on the splash home page the list's auto margins didn't. */
+      display: flex;
+      justify-content: center;
       pointer-events: none;
+    }
+    .docs-tabbar > :global(.lesx-bottom-tabs) {
+      width: auto;
     }
     /* Placement and a thumb-sized scale; the look is the Bottom Tabs component's own. */
     .docs-tabbar :global(.lesx-bottom-tabs-list) {
