@@ -1,0 +1,218 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 1rem;
+    box-sizing: border-box;
+    width: var(--lesx-sidebar-width, 14rem);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0.875rem 0.625rem 0.625rem;
+    overflow: hidden;
+    border: 0;
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+    transition: width var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  .lesx-sidebar[data-variant="inside"] {
+    border-radius: var(--lesx-radius-4xl);
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 9%,
+        var(--lesx-color-surface)
+      )
+    );
+  }
+  .lesx-sidebar[data-variant="outside"] {
+    height: calc(100dvh - 1.5rem);
+    margin: 0.75rem;
+    width: calc(var(--lesx-sidebar-width, 14rem) - 1.5rem);
+    border-radius: var(--lesx-radius-4xl);
+    background: var(--lesx-color-surface);
+    /* Black-based so it reads as depth in dark mode too, not a light glow. */
+    box-shadow: 0 0.5rem 1.5rem -0.25rem var(--lesx-color-shadow, rgb(0 0 0 / 22%));
+  }
+  /* Reset page-level header/footer styles (site headers often set a background, height or position). */
+  .lesx-sidebar-header,
+  .lesx-sidebar-footer {
+    position: static;
+    flex: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .lesx-sidebar-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .lesx-sidebar-content::-webkit-scrollbar {
+    display: none;
+  }
+  /* App layout: sidebar + main. With data-variant="inside" the tinted surface wraps both, and the
+     main content sits inset in it as a rounded panel (the sidebar blends into the frame). */
+  .lesx-sidebar-layout {
+    display: flex;
+    min-height: 100dvh;
+    background: var(--lesx-color-background);
+  }
+  .lesx-sidebar-main {
+    flex: 1;
+    min-width: 0;
+    background: var(--lesx-color-background);
+  }
+  .lesx-sidebar-layout[data-variant="inside"] {
+    /* The tinted frame around the content panel. */
+    padding: var(--lesx-sidebar-inset, 0.25rem);
+    padding-inline-start: 0;
+    gap: 0;
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(in srgb, var(--lesx-color-primary) 9%, var(--lesx-color-surface))
+    );
+  }
+  .lesx-sidebar-layout[data-variant="inside"] > .lesx-sidebar {
+    height: auto;
+    background: transparent;
+  }
+  .lesx-sidebar-layout[data-variant="inside"] > .lesx-sidebar-main {
+    border: 1px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-3xl);
+    background: var(--lesx-color-surface);
+  }
+
+  /* Collapsed: a narrow rail with icons only. Labels stay in the DOM (and in the accessibility
+     tree via aria-label/title on the links), they're just visually hidden. */
+  /* Set width directly (not --lesx-sidebar-width), so a custom open width or the outside
+     variant's margin math can't override the rail. */
+  .lesx-sidebar[data-collapsed],
+  .lesx-sidebar[data-variant="outside"][data-collapsed] {
+    width: var(--lesx-sidebar-collapsed-width, 3.5rem);
+  }
+  .lesx-sidebar-label {
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-label {
+    width: 0;
+    opacity: 0;
+  }
+  .lesx-sidebar-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .lesx-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-header {
+    justify-content: center;
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-header > :not(.lesx-sidebar-toggle, ui-button) {
+    display: none;
+  }
+  .lesx-sidebar-toggle svg {
+    transition: rotate var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-toggle svg {
+    rotate: 180deg;
+  }
+  /* Collapsed links are squares the size of the toggle, centred in the rail. */
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-nav {
+    justify-items: center;
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-nav a,
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-toggle {
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 0; /* the hidden label would otherwise push the icon off-centre */
+    width: var(--lesx-button-height);
+    height: var(--lesx-button-height);
+    min-height: 0;
+    padding: 0;
+  }
+  .lesx-sidebar[data-collapsed] .lesx-sidebar-footer {
+    display: none;
+  }
+
+  /* Link names as tooltips, only while collapsed (expanded, the label is already visible). */
+  .lesx-sidebar:not([data-collapsed]) .lesx-sidebar-tooltip {
+    display: none !important;
+  }
+
+  /* Navigation links inside the content. */
+  .lesx-sidebar-nav {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .lesx-sidebar-nav > ui-tooltip {
+    display: contents;
+  }
+  .lesx-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--lesx-radius-md);
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    transition:
+      background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      color var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  .lesx-sidebar-nav a:hover,
+  .lesx-sidebar-nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--lesx-color-foreground) 7%, transparent);
+    color: var(--lesx-color-foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-sidebar,
+    .lesx-sidebar-label,
+    .lesx-sidebar-toggle svg {
+      transition: none;
+    }
+  }
+  @media (max-width: 42rem) {
+    .lesx-sidebar,
+    .lesx-sidebar[data-variant="outside"] {
+      position: static;
+      align-self: stretch;
+      width: auto;
+      height: auto;
+      min-height: auto;
+      margin: 0;
+      overflow: visible;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .lesx-sidebar-content {
+      overflow: visible;
+    }
+    .lesx-sidebar-layout {
+      flex-direction: column;
+    }
+  }
+}

@@ -1,0 +1,113 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    color: var(--lesx-color-foreground);
+    font: var(--lesx-font-size-sm)/1.5 var(--lesx-font-sans);
+    cursor: pointer;
+  }
+
+  .lesx-checkbox-row:has([data-disabled]) {
+    cursor: default;
+  }
+
+  .lesx-checkbox-card {
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--lesx-radius-xl);
+    background: var(--lesx-color-surface);
+  }
+
+  .lesx-checkbox-card:is(
+    :focus-within,
+    :has([data-checked], [data-indeterminate])
+  ) {
+    background: color-mix(
+      in srgb,
+      var(--lesx-color-primary) 9%,
+      var(--lesx-color-surface)
+    );
+  }
+
+  :is(.lesx-checkbox, [data-slot="checkbox"]) {
+    box-sizing: border-box;
+    display: inline-grid;
+    flex: none;
+    width: var(--lesx-checkbox-size);
+    height: var(--lesx-checkbox-size);
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--lesx-color-control);
+    border-radius: var(--lesx-radius-xs);
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-on-primary);
+    cursor: inherit;
+    transition:
+      background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      border-color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+
+
+  :is(.lesx-checkbox, [data-slot="checkbox"]):is([data-checked], [data-indeterminate]) {
+    border-color: var(--lesx-color-primary);
+    background: var(--lesx-color-primary);
+  }
+
+  :is(.lesx-checkbox, [data-slot="checkbox"]):focus-visible {
+    outline: 2px solid var(--lesx-color-focus);
+    outline-offset: 2px;
+  }
+
+  :is(.lesx-checkbox, [data-slot="checkbox"])[data-disabled] {
+    opacity: 0.5;
+  }
+  /* The mark is always rendered and animates in and out (rotating around its own centre,
+     so it stays centred in the box). (Checkboxes with their own indicator part skip this.) */
+  :is(.lesx-checkbox, [data-slot="checkbox"]):not(:has([data-slot="checkbox-indicator"]))::after {
+    content: "";
+    width: 0.3rem;
+    height: 0.55rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    opacity: 0;
+    transform: translateY(-0.06rem) rotate(45deg) scale(0.4);
+    transition:
+      opacity var(--lesx-duration-fast) var(--lesx-ease-standard),
+      transform var(--lesx-duration-motion) cubic-bezier(.3, 1.5, .5, 1);
+  }
+
+  :is(.lesx-checkbox, [data-slot="checkbox"]):not(:has([data-slot="checkbox-indicator"]))[data-checked]::after {
+    opacity: 1;
+    transform: translateY(-0.06rem) rotate(45deg) scale(1);
+    animation: lesx-checkbox-draw var(--lesx-duration-motion) var(--lesx-ease-standard) both;
+  }
+
+  /* Draws the check like a pen stroke: the short leg (bottom edge, before the 45deg turn)
+     left to right, then the long leg (right edge) bottom to top. */
+  @keyframes lesx-checkbox-draw {
+    0% { clip-path: inset(calc(100% - 2px) 100% 0 0); }
+    40% { clip-path: inset(calc(100% - 2px) 0 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+
+  :is(.lesx-checkbox, [data-slot="checkbox"]):not(:has([data-slot="checkbox-indicator"]))[data-indeterminate]::after {
+    width: 0.55rem;
+    height: 0;
+    border-width: 2px 0 0;
+    opacity: 1;
+    transform: none;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-checkbox, [data-slot="checkbox"]),
+    :is(.lesx-checkbox, [data-slot="checkbox"])::after {
+      transition-duration: 0s;
+      animation: none;
+    }
+  }
+}

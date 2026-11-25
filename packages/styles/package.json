@@ -1,0 +1,67 @@
+{
+  "name": "@lesx/styles",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./button.css": "./dist/button.css",
+    "./checkbox.css": "./dist/checkbox.css",
+    "./reset.css": "./dist/reset.css",
+    "./field.css": "./dist/field.css",
+    "./input.css": "./dist/input.css",
+    "./textarea.css": "./dist/textarea.css",
+    "./switch.css": "./dist/switch.css",
+    "./radio.css": "./dist/radio.css",
+    "./accordion.css": "./dist/accordion.css",
+    "./badge.css": "./dist/badge.css",
+    "./card.css": "./dist/card.css",
+    "./carousel.css": "./dist/carousel.css",
+    "./chart.css": "./dist/chart.css",
+    "./combobox.css": "./dist/combobox.css",
+    "./command-menu.css": "./dist/command-menu.css",
+    "./context-menu.css": "./dist/context-menu.css",
+    "./header.css": "./dist/header.css",
+    "./menu.css": "./dist/menu.css",
+    "./sheet.css": "./dist/sheet.css",
+    "./mobile-menu.css": "./dist/mobile-menu.css",
+    "./navigation-menu.css": "./dist/navigation-menu.css",
+    "./pagination.css": "./dist/pagination.css",
+    "./popup.css": "./dist/popup.css",
+    "./route-progress.css": "./dist/route-progress.css",
+    "./scroll-shadow.css": "./dist/scroll-shadow.css",
+    "./select.css": "./dist/select.css",
+    "./sidebar.css": "./dist/sidebar.css",
+    "./skeleton.css": "./dist/skeleton.css",
+    "./table.css": "./dist/table.css",
+    "./tabs.css": "./dist/tabs.css",
+    "./bottom-tabs.css": "./dist/bottom-tabs.css",
+    "./tooltip.css": "./dist/tooltip.css",
+    "./toast.css": "./dist/toast.css",
+    "./dialog.css": "./dist/dialog.css",
+    "./icon-button.css": "./dist/icon-button.css",
+    "./button-group.css": "./dist/button-group.css",
+    "./dropdown.css": "./dist/dropdown.css",
+    "./press.css": "./dist/press.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp src/*.css dist/ && bun scripts/tokens.ts",
+    "check-types": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@lesx/core": "workspace:^",
+    "@lesx/tokens": "workspace:^"
+  },
+  "license": "Apache-2.0"
+}

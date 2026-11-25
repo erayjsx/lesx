@@ -1,0 +1,120 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-switch-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lesx-switch-copy {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .lesx-switch-label {
+    color: var(--lesx-color-foreground);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .lesx-switch-description {
+    color: var(--lesx-color-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  :is(.lesx-switch-track, [data-slot="switch"]) {
+    --lesx-switch-inset: 0.125rem;
+    --lesx-switch-thumb-width: 1.375rem;
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 2.75rem;
+    block-size: 1.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lesx-radius-full);
+    background: var(--lesx-color-control);
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color var(--lesx-duration-fast)
+      var(--lesx-ease-standard),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+
+  :is(.lesx-switch-track, [data-slot="switch"])[data-checked] {
+    background: var(--lesx-color-primary);
+  }
+
+  .lesx-switch-field[data-size="sm"] :is(.lesx-switch-track, [data-slot="switch"]) {
+    --lesx-switch-thumb-width: 1.25rem;
+    inline-size: 2.375rem;
+    block-size: 1.25rem;
+  }
+
+  .lesx-switch-field[data-size="lg"] :is(.lesx-switch-track, [data-slot="switch"]) {
+    --lesx-switch-thumb-width: 1.625rem;
+    inline-size: 3.25rem;
+    block-size: 1.625rem;
+  }
+
+  :is(.lesx-switch-track, [data-slot="switch"])[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  :is(.lesx-switch-track, [data-slot="switch"]):focus-visible {
+    outline: 2px solid var(--lesx-color-focus);
+    outline-offset: 2px;
+    background: var(--lesx-color-foreground);
+  }
+
+  :is(.lesx-switch-thumb, [data-slot="switch-thumb"]) {
+    position: absolute;
+    inset-block-start: var(--lesx-switch-inset);
+    inset-inline-start: var(--lesx-switch-inset);
+    display: grid;
+    place-items: center;
+    inline-size: var(--lesx-switch-thumb-width);
+    block-size: calc(100% - 2 * var(--lesx-switch-inset));
+    margin-inline-start: 0;
+    border-radius: var(--lesx-radius-full);
+    background: var(--lesx-color-surface);
+    box-shadow: 0 1px 3px
+      color-mix(in srgb, var(--lesx-color-foreground) 22%, transparent);
+    transition: inset-inline-start var(--lesx-duration-motion)
+      var(--lesx-ease-standard);
+  }
+
+  :is(.lesx-switch-thumb, [data-slot="switch-thumb"])::before {
+    content: "";
+    inline-size: 0.375rem;
+    block-size: 0.125rem;
+    border-radius: var(--lesx-radius-4xl);
+    background: var(--lesx-color-control);
+    transition: background-color var(--lesx-duration-fast)
+      var(--lesx-ease-standard);
+  }
+
+  :is(.lesx-switch-thumb, [data-slot="switch-thumb"])[data-checked] {
+    inset-inline-start: calc(
+      100% - var(--lesx-switch-thumb-width) - var(--lesx-switch-inset)
+    );
+  }
+
+  :is(.lesx-switch-thumb, [data-slot="switch-thumb"])[data-checked]::before {
+    inline-size: 0.25rem;
+    block-size: 0.25rem;
+    background: var(--lesx-color-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-switch-track, [data-slot="switch"]),
+    :is(.lesx-switch-thumb, [data-slot="switch-thumb"]),
+    :is(.lesx-switch-thumb, [data-slot="switch-thumb"])::before {
+      transition: none;
+    }
+  }
+}

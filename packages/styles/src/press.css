@@ -1,0 +1,32 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+/* Press feedback: clickable components shrink slightly while pressed.
+   One switch for all of them: set --lesx-press-scale to 1 to turn it off (on :root or any subtree).
+   Small controls (checkbox, radio, switch) shrink 2.5x as much so the effect stays visible. */
+@layer lesx.utilities {
+  :is(
+      .lesx-button,
+      .lesx-tabs-tab,
+      .lesx-command-item,
+      .lesx-command-filter,
+      .lesx-combobox-item,
+      .lesx-select-item,
+      .lesx-select-trigger,
+      .lesx-menu-content [role="menuitem"],
+      .lesx-context-content [role="menuitem"],
+      .lesx-pagination :is(.lesx-pagination-link, .lesx-pagination-step)
+    ):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    scale: var(--lesx-press-scale, 0.97);
+  }
+
+  :is(.lesx-checkbox, .lesx-radio-control, .lesx-switch-track):active:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  label:active > :is(.lesx-checkbox, .lesx-radio-control):not([data-disabled]) {
+    scale: calc(1 - (1 - var(--lesx-press-scale, 0.97)) * 2.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-button, .lesx-checkbox, .lesx-radio-control, .lesx-switch-track):active {
+      scale: 1;
+    }
+  }
+}

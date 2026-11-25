@@ -1,0 +1,22 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-skeleton {
+    display: block;
+    width: 100%;
+    height: 1rem;
+    border-radius: var(--lesx-radius-lg);
+    background: var(--lesx-color-border);
+    animation: skeleton-pulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes skeleton-pulse {
+    to {
+      opacity: 0.45;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-skeleton {
+      animation: none;
+    }
+  }
+}

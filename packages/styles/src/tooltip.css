@@ -1,0 +1,34 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  :is(.lesx-tooltip, [data-slot="tooltip-content"]) {
+    z-index: 60;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: var(--lesx-radius-sm);
+    background: var(--lesx-color-foreground);
+    color: var(--lesx-color-surface);
+    font-size: 0.75rem;
+    box-shadow: none;
+    transition: opacity var(--lesx-duration-fast);
+  }
+  :is(.lesx-tooltip, [data-slot="tooltip-content"]):is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-tooltip, [data-slot="tooltip-content"]) {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+      :is(.lesx-tooltip, [data-slot="tooltip-content"]),
+      :is(.lesx-tooltip-content, [data-slot="tooltip-content"]),
+      .lesx-tooltip-panel,
+      .lesx-tooltip-backdrop
+    ) {
+      transition: none;
+    }
+  }
+}

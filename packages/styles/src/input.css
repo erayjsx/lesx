@@ -1,0 +1,235 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  :is(.lesx-input, [data-slot="input"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--lesx-input-height);
+    padding: 0.375rem 0.625rem;
+    border: 1.5px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-lg);
+    background: var(--lesx-color-surface);
+    transition:
+      border-color var(--lesx-duration-fast),
+      background-color var(--lesx-duration-fast);
+    color: var(--lesx-color-foreground);
+    font: 500 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+  }
+  :is(.lesx-input, [data-slot="input"])::placeholder {
+    color: var(--lesx-color-muted);
+  }
+  :is(.lesx-input, [data-slot="input"]):focus-visible {
+    border-color: var(--lesx-color-control);
+    outline: 0;
+    background: color-mix(
+      in srgb,
+      var(--lesx-color-primary) 4%,
+      var(--lesx-color-surface)
+    );
+  }
+  /* Sizes: data-size="sm" | "md" (default) | "lg" on the input or its group. */
+  :is(.lesx-input, [data-slot="input"])[data-size="sm"],
+  :is(.lesx-input-group, [data-slot="input-group"])[data-size="sm"] {
+    --lesx-input-h: var(--lesx-input-height-sm);
+    --lesx-input-px: 0.5rem;
+    --lesx-input-font: 0.75rem;
+  }
+  :is(.lesx-input, [data-slot="input"])[data-size="lg"],
+  :is(.lesx-input-group, [data-slot="input-group"])[data-size="lg"] {
+    --lesx-input-h: var(--lesx-input-height-lg);
+    --lesx-input-px: 0.875rem;
+    --lesx-input-font: 0.9375rem;
+  }
+  :is(.lesx-input, [data-slot="input"]):is([data-size="sm"], [data-size="lg"]) {
+    min-height: var(--lesx-input-h);
+    padding-inline: var(--lesx-input-px);
+    font-size: var(--lesx-input-font);
+  }
+
+  /* Variants: data-variant="outline" (default) | "filled" | "underline". */
+  :is(.lesx-input, [data-slot="input"])[data-variant="filled"],
+  :is(.lesx-input-group, [data-slot="input-group"])[data-variant="filled"] {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--lesx-color-foreground) 6%, transparent);
+  }
+  :is(.lesx-input, [data-slot="input"])[data-variant="filled"]:focus-visible,
+  :is(.lesx-input-group, [data-slot="input-group"])[data-variant="filled"]:focus-within {
+    border-color: var(--lesx-color-control);
+    background: var(--lesx-color-surface);
+  }
+  :is(.lesx-input, [data-slot="input"])[data-variant="underline"],
+  :is(.lesx-input-group, [data-slot="input-group"])[data-variant="underline"] {
+    border-width: 0 0 1.5px;
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 0;
+  }
+  :is(.lesx-input, [data-slot="input"])[data-variant="underline"]:focus-visible,
+  :is(.lesx-input-group, [data-slot="input-group"])[data-variant="underline"]:focus-within {
+    background: transparent;
+  }
+
+  /* States */
+  :is(.lesx-input, [data-slot="input"]):is([aria-invalid="true"], [data-invalid]),
+  :is(.lesx-input-group, [data-slot="input-group"]):has(:is(.lesx-input, [data-slot="input"]):is([aria-invalid="true"], [data-invalid])) {
+    border-color: var(--lesx-color-danger);
+  }
+  :is(.lesx-input, [data-slot="input"]):is(:disabled, [data-disabled]),
+  :is(.lesx-input-group, [data-slot="input-group"]):has(:is(.lesx-input, [data-slot="input"]):disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Group: the frame is the group; icons, the input and a clear button sit inside it. */
+  :is(.lesx-input-group, [data-slot="input-group"]) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: var(--lesx-input-h, var(--lesx-input-height));
+    padding-inline: var(--lesx-input-px, 0.625rem);
+    border: 1.5px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-lg);
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-muted);
+    transition:
+      border-color var(--lesx-duration-fast),
+      background-color var(--lesx-duration-fast);
+  }
+  :is(.lesx-input-group, [data-slot="input-group"]):focus-within {
+    border-color: var(--lesx-color-control);
+    background: color-mix(in srgb, var(--lesx-color-primary) 4%, var(--lesx-color-surface));
+  }
+  :is(.lesx-input-group, [data-slot="input-group"]) :is(.lesx-input, [data-slot="input"]) {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: var(--lesx-input-font, 0.8125rem);
+  }
+  :is(.lesx-input-group, [data-slot="input-group"]) :is(.lesx-input, [data-slot="input"]):focus-visible {
+    background: transparent;
+  }
+  .lesx-input-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  :is(.lesx-input-clear, [data-slot="input-clear"]) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-inline-end: -0.125rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lesx-radius-full);
+    background: transparent;
+    color: var(--lesx-color-muted);
+    cursor: pointer;
+  }
+  :is(.lesx-input-clear, [data-slot="input-clear"]):hover {
+    background: color-mix(in srgb, var(--lesx-color-foreground) 8%, transparent);
+    color: var(--lesx-color-foreground);
+  }
+  :is(.lesx-input-clear, [data-slot="input-clear"])[hidden] {
+    display: none;
+  }
+
+  .lesx-input-floating {
+    position: relative;
+  }
+  .lesx-input-floating :is(.lesx-input, [data-slot="input"]) {
+    min-height: 3.375rem;
+    padding-block: 1.625rem 0.5rem;
+    transition:
+      min-height var(--lesx-duration-fast),
+      padding var(--lesx-duration-fast),
+      border-color var(--lesx-duration-fast),
+      background-color var(--lesx-duration-fast);
+  }
+  .lesx-input-floating:not(:focus-within) :is(.lesx-input, [data-slot="input"]):placeholder-shown {
+    min-height: 2.5rem;
+    padding-block: 0.375rem;
+  }
+  .lesx-input-floating :is(.lesx-field-label, [data-slot="field-label"]) {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.375rem;
+    inset-inline-start: 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    transition:
+      translate var(--lesx-duration-fast) var(--lesx-ease-standard),
+      font-size var(--lesx-duration-fast),
+      color var(--lesx-duration-fast);
+  }
+  .lesx-input-floating:not(:focus-within):has(:is(.lesx-input, [data-slot="input"]):placeholder-shown)
+    :is(.lesx-field-label, [data-slot="field-label"]) {
+    translate: 0 0.375rem;
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  /* Notched floating label: the label rests inside the empty input and, on focus or with a value,
+     shrinks onto the top border; its surface-colored background cuts the border behind it.
+     The input keeps its height (unlike .lesx-input-floating, which grows). */
+  .lesx-input-notched {
+    position: relative;
+  }
+  .lesx-input-notched :is(.lesx-input, [data-slot="input"]) {
+    min-height: var(--lesx-input-height-lg);
+  }
+  .lesx-input-notched :is(.lesx-field-label, [data-slot="field-label"]) {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0.5rem;
+    margin: 0;
+    padding-inline: 0.25rem;
+    /* Only the half below the border line is filled, so the label cuts the border without a box
+       showing over the page above it. */
+    background: linear-gradient(transparent calc(50% - 1px), var(--lesx-color-surface) calc(50% - 1px));
+    color: var(--lesx-color-foreground);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1rem;
+    pointer-events: none;
+    translate: 0 -50%;
+    transition:
+      translate var(--lesx-duration-fast) var(--lesx-ease-standard),
+      font-size var(--lesx-duration-fast) var(--lesx-ease-standard),
+      color var(--lesx-duration-fast);
+  }
+  .lesx-input-notched:not(:focus-within):has(:is(.lesx-input, [data-slot="input"]):placeholder-shown) :is(.lesx-field-label, [data-slot="field-label"]) {
+    translate: 0 calc(var(--lesx-input-height-lg) / 2 - 50%);
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: transparent;
+  }
+  .lesx-input-notched:focus-within :is(.lesx-field-label, [data-slot="field-label"]) {
+    color: var(--lesx-color-foreground);
+  }
+  /* Keep the plain surface on focus so it matches the label's cut-out. */
+  .lesx-input-notched :is(.lesx-input, [data-slot="input"]):focus-visible {
+    background: var(--lesx-color-surface);
+  }
+  .lesx-input-notched:has(:is(.lesx-input, [data-slot="input"]):is([aria-invalid="true"], [data-invalid])) :is(.lesx-field-label, [data-slot="field-label"]) {
+    color: var(--lesx-color-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-input-notched :is(.lesx-field-label, [data-slot="field-label"]) {
+      transition: none;
+    }
+    :is(.lesx-input, [data-slot="input"]),
+    .lesx-input-floating :is(.lesx-field-label, [data-slot="field-label"]) {
+      transition: none;
+    }
+  }
+}

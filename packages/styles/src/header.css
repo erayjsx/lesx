@@ -1,0 +1,37 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0;
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+  }
+  .lesx-header-brand {
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lesx-header-mobile-menu {
+    display: none;
+  }
+  @media (max-width: 42rem) {
+    .lesx-header {
+      gap: 0.5rem;
+      padding-inline: 0.75rem;
+    }
+    .lesx-header-navigation,
+    .lesx-header-actions {
+      display: none;
+    }
+    .lesx-header-mobile-menu {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+@import "./button.css";
+
+/* Buttons keep their own variant; the group only joins them.
+   A 1px gap shows the page behind as the separator, so it works on any fill. */
+@layer lesx.components {
+  :is(.lesx-button-group, lesx-button-group) {
+    --_r: var(--lesx-radius-md);
+    display: inline-flex;
+    align-items: stretch;
+    gap: 1px;
+    max-width: 100%;
+    isolation: isolate;
+  }
+
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  :is(.lesx-button-group, lesx-button-group) > ui-button {
+    display: flex;
+  }
+
+  :is(.lesx-button-group, lesx-button-group) > :is(.lesx-button, [data-slot="button"]),
+  :is(.lesx-button-group, lesx-button-group) > ui-button > :is(.lesx-button, [data-slot="button"]) {
+    border-radius: 0;
+  }
+
+  :is(.lesx-button-group, lesx-button-group) > :is(.lesx-button, [data-slot="button"]):focus-visible,
+  :is(.lesx-button-group, lesx-button-group) > ui-button > :is(.lesx-button, [data-slot="button"]):focus-visible {
+    z-index: 1;
+  }
+
+  /* Outline borders overlap instead of doubling. */
+  :is(.lesx-button-group, lesx-button-group) > :is(.lesx-button--outline, [data-slot="button"][data-variant="outline"]):not(:first-child),
+  :is(.lesx-button-group, lesx-button-group) > ui-button:not(:first-child):has(> :is(.lesx-button--outline, [data-slot="button"][data-variant="outline"])) {
+    margin-inline-start: -2px;
+  }
+
+  :is(.lesx-button-group, lesx-button-group):not([data-orientation="vertical"]) > :is(.lesx-button, [data-slot="button"]):first-child,
+  :is(.lesx-button-group, lesx-button-group):not([data-orientation="vertical"]) > ui-button:first-child > :is(.lesx-button, [data-slot="button"]) {
+    border-start-start-radius: var(--_r);
+    border-end-start-radius: var(--_r);
+  }
+
+  :is(.lesx-button-group, lesx-button-group):not([data-orientation="vertical"]) > :is(.lesx-button, [data-slot="button"]):last-child,
+  :is(.lesx-button-group, lesx-button-group):not([data-orientation="vertical"]) > ui-button:last-child > :is(.lesx-button, [data-slot="button"]) {
+    border-start-end-radius: var(--_r);
+    border-end-end-radius: var(--_r);
+  }
+
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > :is(.lesx-button, [data-slot="button"]),
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > ui-button > :is(.lesx-button, [data-slot="button"]) {
+    inline-size: 100%;
+    justify-content: flex-start;
+  }
+
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > :is(.lesx-button--outline, [data-slot="button"][data-variant="outline"]):not(:first-child),
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > ui-button:not(:first-child):has(> :is(.lesx-button--outline, [data-slot="button"][data-variant="outline"])) {
+    margin-inline-start: 0;
+    margin-block-start: -2px;
+  }
+
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > :is(.lesx-button, [data-slot="button"]):first-child,
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > ui-button:first-child > :is(.lesx-button, [data-slot="button"]) {
+    border-start-start-radius: var(--_r);
+    border-start-end-radius: var(--_r);
+  }
+
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > :is(.lesx-button, [data-slot="button"]):last-child,
+  :is(.lesx-button-group, lesx-button-group)[data-orientation="vertical"] > ui-button:last-child > :is(.lesx-button, [data-slot="button"]) {
+    border-end-start-radius: var(--_r);
+    border-end-end-radius: var(--_r);
+  }
+}

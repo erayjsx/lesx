@@ -1,0 +1,23 @@
+export const buttonVariants = [
+  "primary",
+  "quiet",
+  "danger",
+  "danger-quiet",
+  "outline",
+] as const;
+export const buttonSizes = ["sm", "md", "lg"] as const;
+
+export interface ButtonAppearance {
+  variant?: (typeof buttonVariants)[number];
+  size?: (typeof buttonSizes)[number];
+}
+
+export const buttonDefaults = {
+  variant: "primary",
+  size: "md",
+} as const satisfies Required<ButtonAppearance>;
+export type { ChartData } from "./chart.js";
+export type { BadgeOptions, BadgeSize, BadgeTone, BadgeVariant, SidebarVariant, TableOptions } from "./layout.js";
+
+export type ButtonGroupOrientation = "horizontal" | "vertical";
+export type TabsSize = (typeof buttonSizes)[number];

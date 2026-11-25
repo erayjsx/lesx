@@ -1,0 +1,245 @@
+@import "./dialog.css";
+
+/* Command menu: search header, filter chips, grouped two-line items, shortcut footer. */
+@layer lesx.components {
+  .lesx-command-panel {
+    --lesx-command-fill: color-mix(in srgb, var(--lesx-color-foreground) 8%, transparent);
+    --lesx-dialog-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: var(--lesx-radius-5xl);
+    overflow: hidden;
+  }
+
+  .lesx-command-panel[data-presentation="sheet"] {
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+
+  .lesx-command-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .lesx-command {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-command-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-block-end: 1px solid var(--lesx-color-border);
+  }
+
+  .lesx-command-search-icon {
+    flex: none;
+    color: var(--lesx-color-muted);
+  }
+
+  .lesx-command-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--lesx-color-foreground);
+    font: 400 1.125rem/1.4 var(--lesx-font-sans, sans-serif);
+  }
+
+  .lesx-command-input::placeholder {
+    color: var(--lesx-color-muted);
+  }
+
+  /* Keyboard hint, also used as the esc close button. */
+  .lesx-kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0 0.4375rem;
+    border: 0;
+    border-radius: var(--lesx-radius-md);
+    background: var(--lesx-command-fill, var(--lesx-color-control));
+    color: var(--lesx-color-muted);
+    font: 500 0.75rem/1 var(--lesx-font-sans, sans-serif);
+  }
+
+  button.lesx-kbd {
+    cursor: pointer;
+  }
+
+  button.lesx-kbd:hover {
+    color: var(--lesx-color-foreground);
+  }
+
+  button.lesx-kbd:focus-visible {
+    outline: 2px solid var(--lesx-color-focus);
+    outline-offset: 2px;
+  }
+
+  .lesx-command-filters {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lesx-command-filter {
+    flex: none;
+    height: 2rem;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: var(--lesx-radius-full);
+    background: transparent;
+    color: var(--lesx-color-muted);
+    font: 500 0.875rem/1 var(--lesx-font-sans, sans-serif);
+    cursor: pointer;
+    transition: scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+
+  .lesx-command-filter:hover {
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-command-filter[aria-pressed="true"] {
+    background: var(--lesx-command-fill, var(--lesx-color-control));
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-command-filter:focus-visible {
+    outline: 2px solid var(--lesx-color-focus);
+    outline-offset: -2px;
+  }
+
+  .lesx-command-list {
+    display: block;
+    max-height: min(24rem, 55dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 0.5rem 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lesx-color-border) transparent;
+  }
+
+  .lesx-command-group-label {
+    display: block;
+    padding: 0.75rem 0.75rem 0.375rem;
+    color: var(--lesx-color-muted);
+    font: 500 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+  }
+
+  .lesx-command-empty {
+    padding: 2rem 1rem;
+    color: var(--lesx-color-muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .lesx-command-empty:empty {
+    display: none;
+  }
+
+  .lesx-command-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--lesx-radius-3xl);
+    color: var(--lesx-color-foreground);
+    cursor: pointer;
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+
+  .lesx-command-item:is([data-highlighted], :focus-visible) {
+    outline: 0;
+    background: color-mix(in srgb, var(--lesx-color-foreground) 5%, transparent);
+  }
+
+  .lesx-command-item-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--lesx-radius-xl);
+    background: var(--lesx-command-fill, var(--lesx-color-control));
+    color: var(--lesx-color-muted);
+  }
+
+  .lesx-command-item[data-highlighted] .lesx-command-item-icon {
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-command-item-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 0.125rem;
+  }
+
+  .lesx-command-item-title {
+    font: 500 0.9375rem/1.35 var(--lesx-font-sans, sans-serif);
+  }
+
+  .lesx-command-item-description {
+    overflow: hidden;
+    color: var(--lesx-color-muted);
+    font: 400 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lesx-command-item .lesx-kbd {
+    visibility: hidden;
+  }
+
+  .lesx-command-item[data-highlighted] .lesx-kbd {
+    visibility: visible;
+  }
+
+  .lesx-command-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-block-start: 1px solid var(--lesx-color-border);
+    background: color-mix(in srgb, var(--lesx-color-foreground) 2%, transparent);
+    color: var(--lesx-color-muted);
+    font: 400 0.8125rem/1 var(--lesx-font-sans, sans-serif);
+  }
+
+  .lesx-command-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .lesx-command-footer .lesx-kbd {
+    min-width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .lesx-command-footer-end {
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 640px) {
+    .lesx-command-footer {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,100 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  :is(.lesx-tabs, [data-slot="tabs"]) {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+  }
+  :is(.lesx-tabs-list, [data-slot="tabs-list"]) {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    overflow-x: auto;
+    /* Follows --lesx-radius. The list is the tab radius plus its padding, so the corners stay concentric. */
+    border-radius: calc(var(--lesx-radius-md) + 0.25rem);
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 9%,
+        var(--lesx-color-surface)
+      )
+    );
+  }
+  :is(.lesx-tabs-indicator, [data-slot="tabs-indicator"]) {
+    position: absolute;
+    z-index: 0;
+    top: var(--active-tab-top);
+    left: var(--active-tab-left);
+    width: var(--active-tab-width);
+    height: var(--active-tab-height);
+    border-radius: var(--lesx-radius-md);
+    background: var(--lesx-color-surface);
+    transition:
+      top var(--lesx-duration-motion) var(--lesx-ease-standard),
+      left var(--lesx-duration-motion) var(--lesx-ease-standard),
+      width var(--lesx-duration-motion) var(--lesx-ease-standard),
+      height var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  :is(.lesx-tabs-indicator, [data-slot="tabs-indicator"])[data-activation-direction="none"] {
+    transition: none;
+  }
+  :is(.lesx-tabs-tab, [data-slot="tabs-tab"]) {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    min-height: 2rem;
+    padding: 0.25rem 0.875rem;
+    border: 0;
+    border-radius: var(--lesx-radius-md);
+    background: transparent;
+    color: var(--lesx-color-muted);
+    font: 600 0.75rem/1.4 var(--lesx-font-sans, sans-serif);
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  :is(.lesx-tabs-tab, [data-slot="tabs-tab"])[data-selected] {
+    color: var(--lesx-color-foreground);
+  }
+  :is(.lesx-tabs, [data-slot="tabs"]):is([size="sm"], :not([size])[data-size="sm"]) :is(.lesx-tabs-list, [data-slot="tabs-list"]) {
+    gap: 0.0625rem;
+    padding: 0.1875rem;
+  }
+  :is(.lesx-tabs, [data-slot="tabs"]):is([size="sm"], :not([size])[data-size="sm"]) :is(.lesx-tabs-tab, [data-slot="tabs-tab"]) {
+    min-height: 1.75rem;
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.6875rem;
+  }
+  :is(.lesx-tabs, [data-slot="tabs"]):is([size="lg"], :not([size])[data-size="lg"]) :is(.lesx-tabs-list, [data-slot="tabs-list"]) {
+    gap: 0.1875rem;
+    padding: 0.3125rem;
+  }
+  :is(.lesx-tabs, [data-slot="tabs"]):is([size="lg"], :not([size])[data-size="lg"]) :is(.lesx-tabs-tab, [data-slot="tabs-tab"]) {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  :is(.lesx-tabs-tab, [data-slot="tabs-tab"]):focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--lesx-color-primary) 9%, transparent);
+  }
+  :is(.lesx-tabs-panel, [data-slot="tabs-panel"]) {
+    padding: 0;
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-tabs-indicator, [data-slot="tabs-indicator"]),
+    :is(.lesx-tabs-tab, [data-slot="tabs-tab"]) {
+      transition-duration: 0ms;
+    }
+  }
+}

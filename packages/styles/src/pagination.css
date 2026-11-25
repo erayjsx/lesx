@@ -1,0 +1,71 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step) {
+    display: grid;
+    min-width: 2rem;
+    height: 2rem;
+    place-items: center;
+    padding-inline: 0.5rem;
+    border: 0;
+    border-radius: var(--lesx-radius-lg);
+    background: transparent;
+    color: var(--lesx-color-muted);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step):hover {
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 9%,
+        var(--lesx-color-surface)
+      )
+    );
+    color: var(--lesx-color-foreground);
+  }
+  .lesx-pagination :is(.lesx-pagination-link, [data-slot="pagination-link"])[data-current] {
+    background: var(--lesx-color-primary);
+    color: var(--lesx-color-background);
+  }
+  .lesx-pagination .lesx-pagination-step:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  :is(.lesx-pagination-arrow, [data-slot="pagination-previous"], [data-slot="pagination-next"], [data-slot="pagination-first"], [data-slot="pagination-last"]) {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  .lesx-pagination-arrow--previous {
+    transform: rotate(-135deg);
+    margin-left: 0.15rem;
+  }
+  .lesx-pagination-arrow--next {
+    transform: rotate(45deg);
+    margin-right: 0.15rem;
+  }
+  .lesx-pagination-ellipsis {
+    display: grid;
+    width: 1.5rem;
+    height: 2rem;
+    place-items: center;
+    color: var(--lesx-color-muted);
+  }
+}

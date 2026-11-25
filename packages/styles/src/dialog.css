@@ -1,0 +1,222 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+/* One dialog for every modal: plain, confirm, media (`lesx-dialog--media`) and the command panel.
+   `presentation="auto"` on the dialog root opens it as a bottom sheet on phones. */
+@layer lesx.components {
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel) {
+    box-sizing: border-box;
+    position: fixed;
+    /* Narrow by default; media dialogs and the command panel are wider. */
+    width: min(var(--lesx-dialog-width, 24rem), calc(100% - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    --lesx-dialog-padding: clamp(0.875rem, 3vw, 1.125rem);
+    padding: var(--lesx-dialog-padding);
+    border: 1px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-3xl);
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+    box-shadow: 0 1rem 3rem rgb(23 22 29 / 20%);
+    opacity: 1;
+    transition:
+      opacity var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease),
+      translate var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease),
+      transform var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease);
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel):not([data-presentation="sheet"]) {
+    inset: 50% auto auto 50%;
+    block-size: fit-content;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(1);
+    translate: 0 0;
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel):not([data-presentation="sheet"]):is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+    opacity: 0;
+    translate: calc(var(--lesx-dialog-origin-x, 50vw) - 50vw)
+      calc(var(--lesx-dialog-origin-y, calc(50dvh + 0.75rem)) - 50dvh);
+    transform: translate(-50%, -50%) scale(var(--lesx-dialog-start-scale, 0.97));
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel)[data-presentation="sheet"] {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-block-size: calc(100dvh - 1rem);
+    margin: 0;
+    padding-block-end: calc(1.5rem + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--lesx-radius-4xl) var(--lesx-radius-4xl) 0 0;
+    translate: 0 0;
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel)[data-presentation="sheet"]:is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+    translate: 0 100%;
+  }
+
+  :is(.lesx-dialog-backdrop, [data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]),
+  .lesx-command-backdrop {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    background: var(--lesx-color-overlay, rgb(23 22 29 / 55%));
+    transition: opacity var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease);
+  }
+
+  :is(:is(.lesx-dialog-backdrop, [data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]), .lesx-command-backdrop):is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+    opacity: 0;
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel, :is(.lesx-dialog-backdrop, [data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]), .lesx-command-backdrop)[data-ending-style] {
+    transition-duration: var(--lesx-dialog-exit-duration);
+  }
+
+  :is(.lesx-dialog-title, [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    display: block;
+    margin: 0;
+    color: var(--lesx-color-foreground);
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  :is(.lesx-dialog-description, [data-slot="dialog-description"], [data-slot="alert-dialog-description"]) {
+    display: block;
+    margin-block-start: 0.375rem;
+    color: var(--lesx-color-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  :is(.lesx-dialog-actions, [data-slot="dialog-content"] > footer, [data-slot="alert-dialog-content"] > footer) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-block-start: 1.25rem;
+  }
+
+  .lesx-dialog-anchor {
+    display: inline-flex;
+  }
+
+  /* Grab handle, shown only while presented as a sheet. */
+  .lesx-dialog-handle {
+    display: none;
+  }
+
+  :is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-presentation="sheet"] .lesx-dialog-handle {
+    display: block;
+    width: 2.25rem;
+    height: 0.25rem;
+    margin: -0.25rem auto 0.75rem;
+    border-radius: var(--lesx-radius-full);
+    background: var(--lesx-color-control);
+    opacity: 0.45;
+  }
+
+  /* Media dialog: an image cover with the copy laid over it. */
+  .lesx-dialog--media {
+    --lesx-dialog-width: 30rem;
+  }
+
+  .lesx-dialog--media {
+    padding: 0;
+  }
+
+  .lesx-dialog--media[data-presentation="sheet"] {
+    padding-block-end: 0;
+  }
+
+  .lesx-dialog--media[data-presentation="sheet"] .lesx-dialog-handle {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0.5rem;
+    inset-inline-start: calc(50% - 1.125rem);
+    margin: 0;
+    background: #fff;
+    opacity: 0.75;
+  }
+
+  .lesx-dialog-cover {
+    position: relative;
+    display: grid;
+    align-items: end;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .lesx-dialog-cover img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lesx-dialog-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--lesx-color-surface), transparent 80%);
+    pointer-events: none;
+  }
+
+  .lesx-dialog-cover-copy {
+    position: relative;
+    z-index: 1;
+    padding: 1rem;
+  }
+
+  .lesx-dialog--media .lesx-dialog-actions {
+    margin-block-start: 0;
+    padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  /* ui-dialog-close is display: contents, so the buttons are the flex items. */
+  :is(.lesx-dialog--media, :is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-presentation="sheet"]) .lesx-dialog-actions {
+    flex-wrap: nowrap;
+  }
+
+  :is(.lesx-dialog--media, :is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-presentation="sheet"]) .lesx-dialog-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* Same distance from the edges as the content, so the X lines up with the title. */
+  .lesx-dialog-close {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--lesx-dialog-padding, 1.5rem);
+    inset-inline-end: var(--lesx-dialog-padding, 1.5rem);
+  }
+
+  /* Keep the title clear of the X. */
+  :is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]):has(.lesx-dialog-close) :is(.lesx-dialog-title, [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    padding-inline-end: 2rem;
+  }
+
+  .lesx-dialog--media .lesx-dialog-close {
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel, :is(.lesx-dialog-backdrop, [data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]), .lesx-command-backdrop) {
+      transition-duration: 0s !important;
+    }
+  }
+}

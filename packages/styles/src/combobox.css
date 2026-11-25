@@ -1,0 +1,166 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-combobox-demo {
+    display: inline-grid;
+    gap: 0.5rem;
+    width: min(16rem, 100%);
+    max-width: 100%;
+    text-align: left;
+  }
+  :is(.lesx-combobox-label, [data-slot="combobox-label"]) {
+    color: var(--lesx-color-foreground);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+  .lesx-combobox-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-inline: 0;
+  }
+  :is(.lesx-combobox-input, [data-slot="combobox-input"])[data-slot="combobox-input"] {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 0.375rem 2.25rem 0.375rem 0.625rem;
+    border: 1px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-lg);
+    outline: 0;
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+    font: 500 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+  }
+  :is(.lesx-combobox-input, [data-slot="combobox-input"])::placeholder {
+    color: var(--lesx-color-muted);
+  }
+  :is(.lesx-combobox-input, [data-slot="combobox-input"]):focus-visible {
+    border-color: var(--lesx-color-control);
+    outline: 0;
+    background: var(
+      --lesx-color-preview,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 4%,
+        var(--lesx-color-surface)
+      )
+    );
+  }
+  .lesx-combobox-row :is(.lesx-combobox-trigger, [data-slot="combobox-trigger"])[data-slot="combobox-trigger"] {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-inline-start: -2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--lesx-color-muted);
+    cursor: pointer;
+  }
+  :is(.lesx-combobox-trigger, [data-slot="combobox-trigger"]) svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: rotate var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  .lesx-combobox-row:has(:is(.lesx-combobox-trigger, [data-slot="combobox-trigger"])[aria-expanded="true"])
+    :is(.lesx-combobox-trigger, [data-slot="combobox-trigger"])
+    svg {
+    rotate: 180deg;
+  }
+  :is(.lesx-combobox-content, [data-slot="combobox-content"]) {
+    z-index: 35;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: var(--anchor-width);
+    max-width: min(22rem, calc(100vw - 2rem));
+    max-height: var(--available-height);
+    padding: 0.25rem;
+    overflow: auto;
+    border: 1px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-xl);
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+    box-shadow: none;
+    transition:
+      opacity var(--lesx-duration-fast),
+      translate var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  :is(.lesx-combobox-empty, [data-slot="combobox-empty"]) {
+    padding: 0.75rem;
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  /* ui-sdk fills the message only when nothing matches (data-empty); otherwise it's an empty live region. */
+  :is(.lesx-combobox-empty, [data-slot="combobox-empty"]):not([data-empty]) {
+    display: none;
+  }
+  :is(.lesx-combobox-item, [data-slot="combobox-item"]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--lesx-radius-sm);
+    color: var(--lesx-color-foreground);
+    font-size: 0.8125rem;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--lesx-duration-fast),
+      color var(--lesx-duration-fast),
+      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  :is(.lesx-combobox-item, [data-slot="combobox-item"])[data-highlighted] {
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 9%,
+        var(--lesx-color-surface)
+      )
+    );
+    outline: none;
+  }
+  :is(.lesx-combobox-item, [data-slot="combobox-item"])[data-selected] {
+    font-weight: 650;
+  }
+  :is(.lesx-combobox-indicator, [data-slot="combobox-item-indicator"]) {
+    display: grid;
+    place-items: center;
+    color: var(--lesx-color-primary);
+  }
+  :is(.lesx-combobox-indicator, [data-slot="combobox-item-indicator"]) svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  :is(.lesx-combobox-content, [data-slot="combobox-content"]):is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-combobox-trigger, [data-slot="combobox-trigger"]) svg,
+    :is(.lesx-combobox-item, [data-slot="combobox-item"]),
+    :is(.lesx-combobox-content, [data-slot="combobox-content"]) {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+      .lesx-combobox,
+      :is(.lesx-combobox-content, [data-slot="combobox-content"]),
+      .lesx-combobox-panel,
+      .lesx-combobox-backdrop
+    ) {
+      transition: none;
+    }
+  }
+}

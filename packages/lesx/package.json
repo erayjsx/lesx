@@ -1,0 +1,204 @@
+{
+  "name": "lesx",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "One UI system for React, Vue, Svelte, and Web Components.",
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/styles/with-css.js",
+    "./dist/web/**/*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
+    "./styles": {
+      "types": "./dist/styles/index.d.ts",
+      "style": "./dist/styles/index.css",
+      "browser": "./dist/styles/with-css.js",
+      "node": "./dist/styles/index.js",
+      "default": "./dist/styles/with-css.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./styles/*.css": "./dist/styles/*.css",
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "default": "./dist/web/index.js"
+    },
+    "./web/*": {
+      "types": "./dist/web/*.d.ts",
+      "default": "./dist/web/*.js"
+    },
+    "./web/context-menu": {
+      "types": "./dist/web/menu.d.ts",
+      "default": "./dist/web/menu.js"
+    },
+    "./web/sheet": {
+      "types": "./dist/web/drawer.d.ts",
+      "default": "./dist/web/drawer.js"
+    },
+    "./web/mobile-menu": {
+      "types": "./dist/web/drawer.d.ts",
+      "default": "./dist/web/drawer.js"
+    },
+    "./web/popup": {
+      "types": "./dist/web/popover.d.ts",
+      "default": "./dist/web/popover.js"
+    },
+    "./web/scroll-shadow": {
+      "types": "./dist/web/scroll-area.d.ts",
+      "default": "./dist/web/scroll-area.js"
+    },
+    "./web/icon-button": {
+      "types": "./dist/web/button.d.ts",
+      "default": "./dist/web/button.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./react/*": {
+      "types": "./dist/react/*.d.ts",
+      "default": "./dist/react/*.js"
+    },
+    "./react/badge": {
+      "types": "./dist/react/layout.d.ts",
+      "default": "./dist/react/layout.js"
+    },
+    "./react/card": {
+      "types": "./dist/react/layout.d.ts",
+      "default": "./dist/react/layout.js"
+    },
+    "./react/header": {
+      "types": "./dist/react/layout.d.ts",
+      "default": "./dist/react/layout.js"
+    },
+    "./react/sidebar": {
+      "types": "./dist/react/layout.d.ts",
+      "default": "./dist/react/layout.js"
+    },
+    "./react/skeleton": {
+      "types": "./dist/react/layout.d.ts",
+      "default": "./dist/react/layout.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "default": "./dist/vue/index.js"
+    },
+    "./vue/*": {
+      "types": "./dist/vue/*.d.ts",
+      "default": "./dist/vue/*.js"
+    },
+    "./vue/badge": {
+      "types": "./dist/vue/layout.d.ts",
+      "default": "./dist/vue/layout.js"
+    },
+    "./vue/card": {
+      "types": "./dist/vue/layout.d.ts",
+      "default": "./dist/vue/layout.js"
+    },
+    "./vue/header": {
+      "types": "./dist/vue/layout.d.ts",
+      "default": "./dist/vue/layout.js"
+    },
+    "./vue/sidebar": {
+      "types": "./dist/vue/layout.d.ts",
+      "default": "./dist/vue/layout.js"
+    },
+    "./vue/skeleton": {
+      "types": "./dist/vue/layout.d.ts",
+      "default": "./dist/vue/layout.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js"
+    },
+    "./svelte/*": {
+      "types": "./dist/svelte/*.d.ts",
+      "svelte": "./dist/svelte/*.js"
+    },
+    "./svelte/badge": {
+      "types": "./dist/svelte/layout.d.ts",
+      "svelte": "./dist/svelte/layout.js"
+    },
+    "./svelte/card": {
+      "types": "./dist/svelte/layout.d.ts",
+      "svelte": "./dist/svelte/layout.js"
+    },
+    "./svelte/header": {
+      "types": "./dist/svelte/layout.d.ts",
+      "svelte": "./dist/svelte/layout.js"
+    },
+    "./svelte/sidebar": {
+      "types": "./dist/svelte/layout.d.ts",
+      "svelte": "./dist/svelte/layout.js"
+    },
+    "./svelte/skeleton": {
+      "types": "./dist/svelte/layout.d.ts",
+      "svelte": "./dist/svelte/layout.js"
+    },
+    "./web/dropdown": {
+      "types": "./dist/web/popover.d.ts",
+      "default": "./dist/web/popover.js"
+    }
+  },
+  "scripts": {
+    "build": "bun scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@lesx/core": "workspace:*",
+    "@lesx/tokens": "workspace:*",
+    "@lesx/styles": "workspace:*",
+    "@lesx/web": "workspace:*",
+    "@lesx/react": "workspace:*",
+    "@lesx/vue": "workspace:*",
+    "@lesx/svelte": "workspace:*",
+    "@lesx/icons": "workspace:*"
+  },
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.17",
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "echarts": "^6.1.0",
+    "@ui-sdk/react": "0.1.0-beta.17",
+    "@ui-sdk/vue": "0.1.0-beta.17",
+    "@ui-sdk/svelte": "0.1.0-beta.17",
+    "@lucide/icons": "1.80.0"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "vue": ">=3.5",
+    "svelte": ">=5.33"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  }
+}

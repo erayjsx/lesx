@@ -1,0 +1,15 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-chart {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .lesx-chart-canvas {
+    width: 100%;
+    height: 100%;
+  }
+}

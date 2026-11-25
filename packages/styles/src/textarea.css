@@ -1,0 +1,36 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  :is(.lesx-textarea, [data-slot="textarea"]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--lesx-textarea-min-height);
+    padding: 0.5rem 0.625rem;
+    resize: vertical;
+    border: 1.5px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-lg);
+    background: var(--lesx-color-surface);
+    transition:
+      border-color var(--lesx-duration-fast),
+      background-color var(--lesx-duration-fast);
+    color: var(--lesx-color-foreground);
+    font: 500 0.8125rem/1.5 var(--lesx-font-sans, sans-serif);
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])::placeholder {
+    color: var(--lesx-color-muted);
+  }
+  :is(.lesx-textarea, [data-slot="textarea"]):focus-visible {
+    border-color: var(--lesx-color-control);
+    outline: 0;
+    background: color-mix(
+      in srgb,
+      var(--lesx-color-primary) 4%,
+      var(--lesx-color-surface)
+    );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-textarea, [data-slot="textarea"]) {
+      transition: none;
+    }
+  }
+}

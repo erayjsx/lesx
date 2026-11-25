@@ -1,0 +1,18 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.reset {
+  /* Closed popups carry [hidden]; keep them hidden even when a component class sets display
+     (e.g. the command panel's flex), including the moment before ui-sdk upgrades the element. */
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  :where(
+    [data-lesx-reset],
+    [data-lesx-reset] *,
+    [data-lesx-reset] *::before,
+    [data-lesx-reset] *::after
+  ) {
+    box-sizing: border-box;
+  }
+}

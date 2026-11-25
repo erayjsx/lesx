@@ -1,0 +1,89 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-card {
+    width: min(21rem, 100%);
+    overflow: hidden;
+    border-radius: var(--lesx-radius-3xl);
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+  }
+  .lesx-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .lesx-card-body {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1rem;
+  }
+  .lesx-card-body h3 {
+    font-size: 0.9375rem;
+    font-weight: 680;
+    line-height: 1.35;
+  }
+  .lesx-card-body p {
+    color: var(--lesx-color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+  .lesx-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .lesx-card-actions a {
+    text-decoration: none;
+  }
+
+  .lesx-card-media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .lesx-card[data-variant="image"] .lesx-card-body {
+    padding-block-end: 0;
+  }
+
+  .lesx-card[data-variant="cover"] .lesx-card-media {
+    display: grid;
+    align-items: end;
+    min-height: 12rem;
+  }
+
+  .lesx-card[data-variant="cover"] .lesx-card-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: -2;
+  }
+
+  .lesx-card[data-variant="cover"] .lesx-card-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--lesx-color-surface) 10%, transparent);
+  }
+
+  .lesx-card[data-variant="cover"] .lesx-card-body {
+    background: linear-gradient(to top, var(--lesx-color-surface), transparent);
+  }
+
+  .lesx-card[data-variant="cover"] .lesx-card-body p {
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-card > .lesx-card-actions {
+    margin-top: 0.75rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .lesx-card > .lesx-card-actions > * {
+    flex: 1 1 auto;
+  }
+}

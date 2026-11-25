@@ -1,0 +1,70 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    line-height: 1.35;
+    border: 1px solid transparent;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--lesx-radius-full);
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(
+        in srgb,
+        var(--lesx-color-primary) 9%,
+        var(--lesx-color-surface)
+      )
+    );
+    color: var(--lesx-color-foreground);
+    font-size: 0.6875rem;
+    font-weight: 650;
+  }
+  .lesx-badge[data-tone="accent"] {
+    background: var(--lesx-color-primary);
+    color: var(--lesx-color-on-primary);
+  }
+  .lesx-badge[data-tone="danger"] {
+    background: var(
+      --lesx-color-danger-muted,
+      color-mix(in srgb, var(--lesx-color-danger) 8%, var(--lesx-color-surface))
+    );
+    color: var(--lesx-color-danger);
+  }
+
+  .lesx-badge[data-tone="success"] {
+    background: color-mix(in srgb, #22a06b 20%, var(--lesx-color-surface));
+  }
+
+  .lesx-badge[data-tone="warning"] {
+    background: color-mix(in srgb, #e2a112 24%, var(--lesx-color-surface));
+  }
+
+  .lesx-badge[data-variant="outline"] {
+    background: transparent;
+    border-color: var(--lesx-color-border);
+    color: var(--lesx-color-foreground);
+  }
+
+  .lesx-badge[data-variant="outline"][data-tone="danger"] {
+    border-color: var(--lesx-color-danger);
+    color: var(--lesx-color-danger);
+  }
+
+  .lesx-badge[data-size="sm"] {
+    padding: 0.125rem 0.4rem;
+    font-size: 0.625rem;
+  }
+
+  .lesx-badge[data-size="lg"] {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .lesx-badge svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+}

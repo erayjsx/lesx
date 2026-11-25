@@ -1,0 +1,28 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  :is(.lesx-field, [data-slot="field"]) {
+    display: grid;
+    gap: 0.5rem;
+    width: min(20rem, 100%);
+    text-align: start;
+  }
+
+  :is(.lesx-field-label, [data-slot="field-label"]) {
+    color: var(--lesx-color-foreground);
+    font: 650 var(--lesx-font-size-xs)/1.4 var(--lesx-font-sans);
+  }
+  :is(.lesx-field-description, [data-slot="field-description"]),
+  :is(.lesx-field-error, [data-slot="field-error"]) {
+    display: block;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  :is(.lesx-field-description, [data-slot="field-description"]) {
+    color: var(--lesx-color-muted);
+  }
+  :is(.lesx-field-error, [data-slot="field-error"]) {
+    color: var(--lesx-color-danger);
+  }
+}

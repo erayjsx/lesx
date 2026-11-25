@@ -1,0 +1,33 @@
+@import "./button.css";
+
+@layer lesx.components {
+  .lesx-icon-button {
+    --lesx-icon-button-size: var(--lesx-button-height);
+    --lesx-icon-button-glyph-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    inline-size: var(--lesx-icon-button-size);
+    min-inline-size: var(--lesx-icon-button-size);
+    block-size: var(--lesx-icon-button-size);
+    padding: 0;
+    line-height: 1;
+  }
+
+  .lesx-icon-button.lesx-button--sm {
+    --lesx-icon-button-size: var(--lesx-button-height-sm);
+    --lesx-icon-button-glyph-size: 0.875rem;
+  }
+
+  .lesx-icon-button.lesx-button--lg {
+    --lesx-icon-button-size: var(--lesx-button-height-lg);
+    --lesx-icon-button-glyph-size: 1.125rem;
+  }
+
+  .lesx-icon-button :is(svg, img) {
+    display: block;
+    inline-size: var(--lesx-icon-button-glyph-size);
+    block-size: var(--lesx-icon-button-glyph-size);
+  }
+}

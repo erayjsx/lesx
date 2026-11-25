@@ -1,0 +1,94 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: rgb(0 0 0 / 72%);
+    touch-action: none;
+  }
+
+  .lesx-sheet-backdrop--blur {
+    backdrop-filter: blur(6px);
+  }
+
+  .lesx-sheet-panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 80dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem 1rem 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+    /* Cover the strip below the panel when the drawer stretches upward. */
+    box-shadow: 0 3rem 0 var(--lesx-color-surface);
+  }
+
+  .lesx-sheet-handle {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 1.5rem;
+    margin: 0 auto 0.25rem;
+    touch-action: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--lesx-color-muted);
+  }
+
+  .lesx-sheet-handle::before {
+    content: "";
+    width: 2rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  button.lesx-sheet-handle {
+    cursor: grab;
+  }
+}
+
+@layer lesx.components {
+  .lesx-sheet-header {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .lesx-sheet-title {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .lesx-sheet-description {
+    color: var(--lesx-color-muted);
+    font-size: var(--lesx-font-size-sm);
+  }
+
+  .lesx-sheet-body {
+    margin-block-start: 0.75rem;
+    font-size: var(--lesx-font-size-sm);
+  }
+
+  .lesx-sheet-actions {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+  }
+
+  .lesx-sheet-actions .lesx-button {
+    width: 100%;
+  }
+}
