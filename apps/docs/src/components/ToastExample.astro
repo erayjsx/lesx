@@ -1,0 +1,39 @@
+---
+import { buttonClass } from "lesx/styles";
+
+interface Props {
+  kind?: "basic" | "action" | "persistent";
+}
+
+const { kind = "basic" } = Astro.props;
+const label = { basic: "Show toast", action: "Delete file", persistent: "Show persistent toast" }[kind];
+---
+
+<ui-button><button type="button" class={buttonClass({ variant: "quiet" })} data-toast-example={kind}>{label}</button></ui-button>
+
+<script>
+  import "lesx/web/button";
+  import { toast } from "lesx/web/toast";
+
+  const examples: Record<string, () => void> = {
+    basic: () => toast({ title: "Preferences saved", description: "Your changes are ready to use." }),
+    action: () => toast({
+      title: "File deleted",
+      description: "report-q3.pdf was moved to the trash.",
+      action: { label: "Undo", onAction: () => toast({ title: "File restored" }) },
+      cancel: { label: "Close" },
+    }),
+    persistent: () => toast({
+      title: "Update available",
+      description: "Restart to install version 2.4.",
+      duration: Infinity,
+      action: { label: "Restart" },
+    }),
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-toast-example]")) {
+    if (button.dataset.wired) continue;
+    button.dataset.wired = "";
+    button.addEventListener("click", () => examples[button.dataset.toastExample!]?.());
+  }
+</script>

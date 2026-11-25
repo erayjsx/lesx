@@ -1,0 +1,167 @@
+---
+import { getCollection } from "astro:content";
+
+// Every page under components/ becomes a card. The background is a small, static sketch
+// of the component (decorative: aria-hidden and inert).
+const pages = (await getCollection("docs", ({ id }) => id.startsWith("components/")))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const P = (s: string) => `<span class="pill ${s}"></span>`;
+const L = (w: number, s = "") => `<span class="line ${s}" style="width:${w}%"></span>`;
+const box = (inner: string, s = "") => `<span class="box ${s}">${inner}</span>`;
+const sketches: Record<string, string> = {
+  accordion: box(`${L(60)}<span class="rule"></span>${L(45)}<span class="rule"></span>${L(70)}`, "col"),
+  badge: `<span class="row">${P("tag")}${P("tag soft")}${P("tag")}</span>`,
+  button: `<span class="row">${P("btn solid")}${P("btn")}</span>`,
+  "button-group": `<span class="row tight">${P("btn sq-r")}${P("btn sq")}${P("btn sq-l")}</span>`,
+  card: box(`<span class="media"></span>${L(70)}${L(45, "muted")}`, "col"),
+  carousel: `<span class="row">${box("", "slide dim")}${box("", "slide")}${box("", "slide dim")}</span>`,
+  checkbox: `<span class="col">${`<span class="row">${P("check on")}${L(50)}</span>`}${`<span class="row">${P("check")}${L(40)}</span>`}</span>`,
+  combobox: `<span class="col">${box(L(50), "field")}${box(`${L(60)}${L(45)}${L(55)}`, "col pop")}</span>`,
+  "command-menu": box(`${box(L(55), "field")}${L(70)}${L(50)}${L(60)}`, "col panel"),
+  "context-menu": box(`${L(60)}${L(45)}<span class="rule"></span>${L(55)}`, "col pop tilt"),
+  dialog: box(`${L(55, "bold")}${L(80, "muted")}<span class="row end">${P("btn")}${P("btn solid")}</span>`, "col panel"),
+  dropdown: `<span class="col">${P("btn wide")}${box(`<span class="row">${P("dot")}${L(50)}</span>${L(80, "muted")}`, "col pop")}</span>`,
+  header: box(`<span class="row">${P("dot")}${L(20)}<span class="grow"></span>${L(12)}${L(12)}</span>`, "bar"),
+  "icon-button": `<span class="row">${P("icon solid")}${P("icon")}${P("icon")}</span>`,
+  input: box(L(45, "muted"), "field"),
+  menu: `<span class="col">${P("btn wide")}${box(`${L(60)}${L(45)}${L(55)}`, "col pop")}</span>`,
+  sheet: `<span class="col"><span class="grow"></span>${box(`${L(70)}${L(50)}`, "col")}</span>`,
+  "navigation-menu": `<span class="row">${L(14, "bold")}${L(14)}${L(14)}${L(14)}</span>`,
+  pagination: `<span class="row">${P("icon")}${P("icon solid")}${P("icon")}${P("icon")}${P("icon")}</span>`,
+  popup: box(`${L(60, "bold")}${L(85, "muted")}${P("btn")}`, "col pop"),
+  radio: `<span class="col">${`<span class="row">${P("radio on")}${L(45)}</span>`}${`<span class="row">${P("radio")}${L(55)}</span>`}</span>`,
+  "route-progress": `<span class="progress"><span></span></span>`,
+  "scroll-shadow": box(`${L(70)}${L(55)}${L(65)}${L(50)}`, "col fade"),
+  select: `<span class="col">${box(`${L(40)}<span class="grow"></span><span class="chev"></span>`, "field row")}${box(`${L(50)}${L(60)}`, "col pop")}</span>`,
+  sidebar: `<span class="row">${box(`${L(70)}${L(55)}${L(65)}${L(50)}`, "col side")}<span class="grow"></span></span>`,
+  skeleton: box(`<span class="row">${P("dot shimmer")}${L(40, "shimmer")}</span>${L(85, "shimmer")}${L(65, "shimmer")}`, "col"),
+  switch: `<span class="row">${P("switch on")}${P("switch")}</span>`,
+  table: box(`${[0, 1, 2].map(() => `<span class="row">${L(30)}${L(25)}${L(20)}</span>`).join('<span class="rule"></span>')}`, "col"),
+  "bottom-tabs": `<span class="col">${L(70, "muted")}<span class="row seg">${P("tab on")}${P("tab")}${P("tab")}</span></span>`,
+  tabs: `<span class="col">${`<span class="row seg">${P("tab on")}${P("tab")}${P("tab")}</span>`}${L(70, "muted")}</span>`,
+  textarea: box(`${L(70, "muted")}${L(50, "muted")}`, "col field tall"),
+  toast: `<span class="stack">${box("", "toast back2")}${box("", "toast back1")}${box(`${L(55)}${L(70, "muted")}`, "col toast")}</span>`,
+  tooltip: `<span class="col center">${box(L(80), "tip")}${P("btn")}</span>`,
+};
+const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
+---
+
+<div class="component-grid not-content">
+  {pages.map((page) => {
+    const slug = page.id.replace(/^components\//, "").replace(/\.mdx?$/, "");
+    return (
+      <a class="component-card" href={`/components/${slug}/`}>
+        <span class="sketch" aria-hidden="true" inert set:html={sketches[slug] ?? fallback} />
+        <span class="meta">
+          <span class="name">{page.data.title}</span>
+          <span class="desc">{page.data.description}</span>
+        </span>
+      </a>
+    );
+  })}
+</div>
+
+<style is:global>
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    margin-block: 1.5rem;
+  }
+
+  .component-card {
+    --ink: var(--lesx-color-foreground);
+    --fill: color-mix(in srgb, var(--ink) 9%, transparent);
+    --soft: color-mix(in srgb, var(--ink) 5%, transparent);
+    display: grid;
+    grid-template-rows: 8.5rem auto;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--lesx-color-border) 70%, transparent);
+    border-radius: 0.875rem;
+    background: var(--lesx-color-surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s, translate 0.15s;
+  }
+
+  .component-card:hover { border-color: var(--lesx-color-border); translate: 0 -2px; }
+  .component-card:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: 2px; }
+
+  .component-card .sketch {
+    display: grid;
+    place-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--lesx-color-background);
+    background-image: radial-gradient(color-mix(in srgb, var(--lesx-color-border) 70%, transparent) 1px, transparent 1px);
+    background-size: 0.875rem 0.875rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .component-card .meta { display: grid; gap: 0.25rem; padding: 0.75rem 0.875rem 0.875rem; border-top: 1px solid color-mix(in srgb, var(--lesx-color-border) 50%, transparent); }
+  .component-card .name { font-size: 0.875rem; font-weight: 600; }
+  .component-card .desc { overflow: hidden; color: var(--lesx-color-muted); font-size: 0.75rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+  /* Sketch vocabulary */
+  .sketch .row { display: flex; align-items: center; gap: 0.375rem; width: 100%; justify-content: center; }
+  .sketch .row.tight { gap: 1px; }
+  .sketch .row.end { justify-content: flex-end; margin-top: 0.25rem; }
+  .sketch .col { display: flex; flex-direction: column; gap: 0.375rem; width: 100%; }
+  .sketch .col.center { align-items: center; }
+  .sketch .grow { flex: 1; }
+  .sketch .line { display: block; height: 0.375rem; border-radius: 99px; background: var(--fill); flex: none; }
+  .sketch .row .line { min-width: 1.5rem; }
+  .sketch .line.muted { background: var(--soft); }
+  .sketch .line.bold { height: 0.5rem; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .sketch .rule { display: block; height: 1px; background: var(--soft); }
+  .sketch .box { display: flex; gap: 0.375rem; padding: 0.625rem; border: 1px solid var(--soft); border-radius: 0.5rem; background: var(--lesx-color-surface); width: 100%; box-sizing: border-box; }
+  .sketch .box.col { flex-direction: column; }
+  .sketch .panel { width: 88%; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%); border-radius: 0.625rem; }
+  .sketch .pop { width: 70%; box-shadow: 0 0.375rem 1rem rgb(0 0 0 / 15%); }
+  .sketch .tilt { translate: 1rem 0; }
+  .sketch .field { height: 1.75rem; align-items: center; padding-block: 0; }
+  .sketch .field.tall { height: 3.25rem; padding-block: 0.5rem; }
+  .sketch .media { display: block; height: 2.25rem; border-radius: 0.375rem; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent), var(--soft)); }
+  .sketch .slide { width: 3.25rem; height: 3.75rem; padding: 0; flex: none; background: var(--fill); }
+  .sketch .slide.dim { width: 2.25rem; height: 3rem; opacity: 0.5; }
+  .sketch .drawer { width: 45%; height: 5.5rem; border-radius: 0 0.5rem 0.5rem 0; }
+  .sketch .side { width: 32%; height: 5.5rem; border-radius: 0.375rem; }
+  .sketch .bar { padding: 0.5rem 0.625rem; }
+  .sketch .fade { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+  .sketch .tip { width: auto; padding: 0.375rem 0.625rem; min-width: 5rem; background: var(--ink); }
+  .sketch .tip .line { background: color-mix(in srgb, var(--lesx-color-surface) 60%, transparent); }
+  .sketch .toast { width: 85%; box-shadow: 0 0.375rem 1rem rgb(0 0 0 / 15%); }
+  .sketch .stack { display: grid; width: 100%; justify-items: center; }
+  .sketch .stack > * { grid-area: 1 / 1; }
+  .sketch .stack .back1 { width: 78%; height: 100%; translate: 0 -0.5rem; opacity: 0.7; }
+  .sketch .stack .back2 { width: 70%; height: 100%; translate: 0 -1rem; opacity: 0.4; }
+  .sketch .seg { justify-content: flex-start; gap: 0.125rem; padding: 0.1875rem; border-radius: 99px; background: var(--soft); width: auto; align-self: flex-start; }
+  .sketch .progress { display: block; width: 100%; height: 0.25rem; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .sketch .progress > span { display: block; width: 62%; height: 100%; background: var(--ink); border-radius: inherit; }
+  .sketch .chev { width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--fill); border-bottom: 2px solid var(--fill); rotate: 45deg; translate: 0 -2px; }
+
+  .sketch .pill { display: block; flex: none; height: 1.75rem; border-radius: 0.4375rem; background: var(--fill); }
+  .sketch .btn { width: 4.25rem; }
+  .sketch .btn.wide { width: 6rem; }
+  .sketch .btn.solid, .sketch .icon.solid { background: var(--ink); }
+  .sketch .btn.sq { border-radius: 0; }
+  .sketch .btn.sq-r { border-radius: 0.4375rem 0 0 0.4375rem; }
+  .sketch .btn.sq-l { border-radius: 0 0.4375rem 0.4375rem 0; }
+  .sketch .icon { width: 1.75rem; }
+  .sketch .tag { width: 2.75rem; height: 1.125rem; border-radius: 99px; }
+  .sketch .tag.soft { background: var(--soft); }
+  .sketch .dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; }
+  .sketch .check { width: 1rem; height: 1rem; border-radius: 0.3rem; background: var(--soft); border: 1.5px solid var(--fill); }
+  .sketch .check.on, .sketch .radio.on { background: var(--ink); border-color: var(--ink); }
+  .sketch .radio { width: 1rem; height: 1rem; border-radius: 50%; background: var(--soft); border: 1.5px solid var(--fill); }
+  .sketch .switch { position: relative; width: 2.25rem; height: 1.25rem; border-radius: 99px; }
+  .sketch .switch::after { content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--lesx-color-surface); }
+  .sketch .switch.on { background: var(--ink); }
+  .sketch .switch.on::after { left: auto; right: 0.1875rem; }
+  .sketch .tab { width: 2.75rem; height: 1.25rem; border-radius: 99px; background: transparent; }
+  .sketch .tab.on { background: var(--lesx-color-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 15%); }
+  .sketch .shimmer { background: linear-gradient(90deg, var(--soft), var(--fill), var(--soft)); background-size: 200% 100%; animation: sketch-shimmer 1.6s linear infinite; }
+  @keyframes sketch-shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sketch .shimmer { animation: none; } }
+</style>

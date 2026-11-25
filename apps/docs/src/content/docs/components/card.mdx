@@ -1,0 +1,78 @@
+---
+title: Card
+description: Group a title, description and related actions.
+---
+
+import Example from "../../../components/Example.astro";
+import CardMediaExample from "../../../components/CardMediaExample.astro";
+import Preview from "../../../components/CatalogData.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+export const cardMediaCode = `
+<article class="lesx-card" data-variant="image">
+  <div class="lesx-card-media">
+    <img class="lesx-card-image" src="/cover.jpg" alt="" />
+    <div class="lesx-card-body">
+      <h3>LegosX 2.3.3 is here</h3>
+      <p>Explore the updated watch party and 60 FPS playback.</p>
+    </div>
+  </div>
+  <footer class="lesx-card-actions">
+    <a class="lesx-button lesx-button--quiet" href="/guides/quick-start/">
+      Explore components
+    </a>
+  </footer>
+</article>`;
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="card" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Use an article with `lesx-card-body` and add an optional `lesx-card-actions` footer.
+
+```ts
+import "lesx/styles";
+```
+
+```html
+<article class="lesx-card">
+  <div class="lesx-card-body">
+    <h3>Billing</h3>
+    <p>Manage your invoices.</p>
+  </div>
+</article>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+### Image
+
+Place the image above the title and description. Put related links or buttons in the actions footer.
+
+<Example label="Image card" lang="html" code={cardMediaCode}>
+  <CardMediaExample variant="image" />
+</Example>
+
+### Cover
+
+Set `data-variant="cover"` to place the copy over the image with a gradient.
+
+<Example label="Cover card" lang="html" code={cardMediaCode.replace('data-variant="image"', 'data-variant="cover"')}>
+  <CardMediaExample variant="cover" />
+</Example>

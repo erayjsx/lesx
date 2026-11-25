@@ -1,0 +1,87 @@
+---
+import LesxPreview from "./LesxPreview.astro";
+
+interface Props {
+  component?: string;
+}
+
+const { component } = Astro.props;
+const show = (...names: string[]) => !component || names.includes(component);
+---
+
+<LesxPreview label="Form controls preview">
+  <form data-form-preview>
+    {show("input") && (
+    <ui-field class="lesx-field lesx-input-floating" name="email">
+      <ui-field-label class="lesx-field-label">Email</ui-field-label>
+      <ui-input><input class="lesx-input" type="email" placeholder=" " /></ui-input>
+    </ui-field>
+    )}
+
+    {show("textarea") && (
+    <ui-field class="lesx-field" name="message">
+      <ui-field-label class="lesx-field-label">Message</ui-field-label>
+      <ui-textarea><textarea class="lesx-textarea" rows="3"></textarea></ui-textarea>
+    </ui-field>
+    )}
+
+    {show("checkbox") && (
+    <label class="lesx-checkbox-row">
+      <ui-checkbox class="lesx-checkbox" name="updates"></ui-checkbox>
+      Receive updates
+    </label>
+    )}
+
+    {show("switch") && (
+    <ui-field class="lesx-switch-field" name="alerts">
+      <ui-field-label class="lesx-switch-label">Enable alerts</ui-field-label>
+      <ui-switch class="lesx-switch-track">
+        <ui-switch-thumb class="lesx-switch-thumb"></ui-switch-thumb>
+      </ui-switch>
+    </ui-field>
+    )}
+
+    {show("radio") && (
+    <ui-radio-group class="lesx-radio-group" name="delivery" aria-label="Delivery speed" default-value="standard">
+      <label class="lesx-radio-row lesx-radio-card">
+        <ui-radio class="lesx-radio-control" value="standard">
+          <ui-radio-indicator class="lesx-radio-mark"></ui-radio-indicator>
+        </ui-radio>
+        Standard
+      </label>
+      <label class="lesx-radio-row lesx-radio-card">
+        <ui-radio class="lesx-radio-control" value="express">
+          <ui-radio-indicator class="lesx-radio-mark"></ui-radio-indicator>
+        </ui-radio>
+        Express
+      </label>
+    </ui-radio-group>
+    )}
+  </form>
+</LesxPreview>
+
+<script>
+  import "lesx/web/checkbox";
+  import "lesx/web/field";
+  import "lesx/web/input";
+  import "lesx/web/radio";
+  import "lesx/web/switch";
+  import "lesx/web/textarea";
+  for (const form of document.querySelectorAll("[data-form-preview]")) {
+    form.addEventListener("submit", (event) => event.preventDefault());
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    justify-items: center;
+    gap: 0.875rem;
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+
+  .lesx-switch-field {
+    justify-self: stretch;
+  }
+</style>

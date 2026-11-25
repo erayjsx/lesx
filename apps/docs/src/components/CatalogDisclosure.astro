@@ -1,0 +1,119 @@
+---
+import { ChevronLeft, ChevronRight, renderIcon } from "lesx/icons";
+import LesxPreview from "./LesxPreview.astro";
+
+interface Props {
+  component?: string;
+}
+
+const { component } = Astro.props;
+const show = (...names: string[]) => !component || names.includes(component);
+---
+
+<LesxPreview label="Disclosure and navigation components">
+  <div class="catalog">
+    {show("accordion") && (
+    <div class="example">
+      {!component && <h3>Accordion</h3>}
+      <ui-accordion class="lesx-accordion">
+        <ui-accordion-item value="shipping">
+          <ui-accordion-header><h4><ui-accordion-trigger><button type="button">Shipping details</button></ui-accordion-trigger></h4></ui-accordion-header>
+          <ui-accordion-panel class="lesx-accordion-panel" hidden><p>Standard shipping takes three business days.</p></ui-accordion-panel>
+        </ui-accordion-item>
+        <ui-accordion-item value="returns">
+          <ui-accordion-header><h4><ui-accordion-trigger><button type="button">Returns</button></ui-accordion-trigger></h4></ui-accordion-header>
+          <ui-accordion-panel class="lesx-accordion-panel" hidden><p>Return eligible items within 30 days.</p></ui-accordion-panel>
+        </ui-accordion-item>
+      </ui-accordion>
+    </div>
+    )}
+
+    {show("tabs") && (
+    <div class="example">
+      {!component && <h3>Tabs</h3>}
+      <ui-tabs class="lesx-tabs" default-value="summary">
+        <ui-tabs-list class="lesx-tabs-list" aria-label="Order tabs">
+          <ui-tabs-tab value="summary"><button class="lesx-tabs-tab" type="button">Summary</button></ui-tabs-tab>
+          <ui-tabs-tab value="history"><button class="lesx-tabs-tab" type="button">History</button></ui-tabs-tab>
+          <ui-tabs-indicator class="lesx-tabs-indicator"></ui-tabs-indicator>
+        </ui-tabs-list>
+        <ui-tabs-panel value="summary" class="lesx-tabs-panel">Your order is being prepared.</ui-tabs-panel>
+        <ui-tabs-panel value="history" class="lesx-tabs-panel" hidden>No previous orders.</ui-tabs-panel>
+      </ui-tabs>
+    </div>
+    )}
+
+    {show("carousel") && (
+    <div class="example">
+      {!component && <h3>Carousel</h3>}
+      <ui-carousel class="lesx-carousel" aria-label="Featured collections">
+        <div class="lesx-carousel-track">
+          <ui-carousel-previous><button type="button" class="lesx-carousel-arrow" aria-label="Previous collection" set:html={renderIcon(ChevronLeft, { size: 16 })} /></ui-carousel-previous>
+          <ui-carousel-viewport class="lesx-carousel-viewport">
+            <ui-carousel-content class="lesx-carousel-content">
+              <ui-carousel-item class="lesx-carousel-item">
+                <article class="lesx-carousel-slide"><h4>Studio</h4><p>Tools for your workspace.</p></article>
+              </ui-carousel-item>
+              <ui-carousel-item class="lesx-carousel-item">
+                <article class="lesx-carousel-slide"><h4>Travel</h4><p>Essentials for your next trip.</p></article>
+              </ui-carousel-item>
+            </ui-carousel-content>
+          </ui-carousel-viewport>
+          <ui-carousel-next><button type="button" class="lesx-carousel-arrow" aria-label="Next collection" set:html={renderIcon(ChevronRight, { size: 16 })} /></ui-carousel-next>
+        </div>
+      </ui-carousel>
+    </div>
+    )}
+
+    {show("pagination") && (
+    <div class="example">
+      {!component && <h3>Pagination</h3>}
+      <ui-pagination total="75" page-size="10" aria-label="Browse results">
+        <ui-pagination-list class="lesx-pagination">
+          <ui-pagination-item><ui-pagination-previous><button type="button" class="lesx-pagination-step" aria-label="Previous page">‹</button></ui-pagination-previous></ui-pagination-item>
+          <template><ui-pagination-item><ui-pagination-link><button type="button" class="lesx-pagination-link"></button></ui-pagination-link></ui-pagination-item></template>
+          <ui-pagination-item><ui-pagination-next><button type="button" class="lesx-pagination-step" aria-label="Next page">›</button></ui-pagination-next></ui-pagination-item>
+        </ui-pagination-list>
+      </ui-pagination>
+    </div>
+    )}
+
+    {show("navigation-menu", "header") && (
+    <div class="example">
+      {!component && <h3>NavigationMenu and Header</h3>}
+      <header class="lesx-header">
+        <a class="lesx-header-brand" href="#component-catalog">Lesx</a>
+        <nav class="lesx-navigation-menu" aria-label="Example navigation">
+          <a href="#choices">Choices</a>
+          <a href="#overlays">Overlays</a>
+        </nav>
+      </header>
+    </div>
+    )}
+
+    {show("sidebar") && (
+    <div class="example">
+      {!component && <h3>Sidebar</h3>}
+      <aside class="lesx-sidebar sidebar-sample" data-variant="inside" aria-label="Example sidebar">
+        <header class="lesx-sidebar-header"><strong>Workspace</strong></header>
+        <div class="lesx-sidebar-content"><a href="#layout-and-data">Overview</a><a href="#choices">Preferences</a></div>
+        <footer class="lesx-sidebar-footer">Lesx</footer>
+      </aside>
+    </div>
+    )}
+  </div>
+</LesxPreview>
+
+<script>
+  import "lesx/web/accordion";
+  import "lesx/web/carousel";
+  import "lesx/web/pagination";
+  import "lesx/web/tabs";
+</script>
+
+<style>
+  .catalog { display: grid; gap: 1.75rem; }
+  .example { display: grid; gap: 0.625rem; }
+  h3, h4 { margin: 0; }
+  .sidebar-sample { height: auto; position: static; }
+</style>

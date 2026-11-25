@@ -1,0 +1,69 @@
+---
+import { ChevronLeft, ChevronRight, renderIcon } from "lesx/icons";
+
+interface Props {
+  effect?: "slide" | "fade" | "scale";
+  loop?: boolean;
+  autoplay?: boolean;
+  interval?: number;
+  perPage?: number;
+  align?: "start" | "center";
+  arrows?: boolean;
+  indicators?: boolean;
+}
+
+const { effect = "slide", loop = false, autoplay = false, interval = 4000, perPage = 1, align = "start", arrows = true, indicators = true } = Astro.props;
+
+// Gradient "artwork" so the examples need no image files.
+const slides = [
+  { eyebrow: "Discover", title: "Ideas in motion", text: "Stories, products and featured content.", art: "linear-gradient(135deg, #7c3aed, #db2777)" },
+  { eyebrow: "Studio", title: "Tools for your workspace", text: "Everything you need, in one place.", art: "linear-gradient(135deg, #2563eb, #06b6d4)" },
+  { eyebrow: "Travel", title: "Essentials for the trip", text: "Pack light, go further.", art: "linear-gradient(135deg, #ea580c, #facc15)" },
+  { eyebrow: "Focus", title: "Quiet by design", text: "Fewer distractions, more done.", art: "linear-gradient(135deg, #059669, #84cc16)" },
+];
+---
+
+<ui-carousel
+  class:list={["lesx-carousel", `lesx-carousel--${effect}`, { "lesx-carousel--multi": perPage > 1 }]}
+  style={`--lesx-carousel-per-view: ${perPage}`}
+  aria-label="Featured collections"
+  loop={loop || undefined}
+  default-playing={autoplay || undefined}
+  interval={interval}
+  slides-per-page={perPage}
+  align={align}
+>
+  <div class="lesx-carousel-track">
+    {arrows && <ui-carousel-previous><button type="button" class="lesx-carousel-arrow" aria-label="Previous slide" set:html={renderIcon(ChevronLeft, { size: 16 })} /></ui-carousel-previous>}
+    <ui-carousel-viewport class="lesx-carousel-viewport">
+      <ui-carousel-content class="lesx-carousel-content">
+        {slides.map((slide) => (
+          <ui-carousel-item class="lesx-carousel-item">
+            <article class="lesx-carousel-slide" data-image style={`--lesx-carousel-image: ${slide.art}`}>
+              <span class="lesx-carousel-eyebrow">{slide.eyebrow}</span>
+              <h3>{slide.title}</h3>
+              <p>{slide.text}</p>
+            </article>
+          </ui-carousel-item>
+        ))}
+      </ui-carousel-content>
+    </ui-carousel-viewport>
+    {arrows && <ui-carousel-next><button type="button" class="lesx-carousel-arrow" aria-label="Next slide" set:html={renderIcon(ChevronRight, { size: 16 })} /></ui-carousel-next>}
+  </div>
+  {indicators && (
+    <ui-carousel-indicator-group class="lesx-carousel-indicators" aria-label="Choose a slide">
+      {slides.map((_, index) => (
+        <ui-carousel-indicator page={index + 1}><button type="button" class="lesx-carousel-indicator" aria-label={`Go to slide ${index + 1}`}></button></ui-carousel-indicator>
+      ))}
+    </ui-carousel-indicator-group>
+  )}
+</ui-carousel>
+
+<script>
+  import "lesx/web/carousel";
+</script>
+
+<style>
+  ui-carousel { width: 100%; }
+  .lesx-carousel-slide h3 { font-size: 1.125rem; }
+</style>

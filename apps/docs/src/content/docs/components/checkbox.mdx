@@ -1,0 +1,45 @@
+---
+title: Checkbox
+description: Let users toggle a choice or acknowledge a condition.
+---
+
+import Preview from "../../../components/FormPreview.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="checkbox" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Use an associated label and a name to include the checked value in form submission.
+
+```ts
+import "lesx/web/checkbox";
+import "lesx/styles";
+```
+
+```html
+<label class="lesx-checkbox-row">
+  <ui-checkbox name="updates"></ui-checkbox>
+  Receive updates
+</label>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Use the standard row or add `lesx-checkbox-card` to its label. The control also supports an indeterminate state.

@@ -1,0 +1,74 @@
+---
+title: Badge
+description: Attach a compact status label to content.
+---
+
+import Example from "../../../components/Example.astro";
+import Preview from "../../../components/CatalogData.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="badge" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Use `data-tone` to indicate status or emphasis.
+
+```ts
+import "lesx/styles";
+```
+
+```html
+<span class="lesx-badge" data-tone="accent">Active</span>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Set `data-variant="outline"` for a bordered badge.
+
+### Outline
+
+<Example label="Outline badge" lang="html" code={`<span class="lesx-badge" data-variant="outline">Beta</span>`}>
+  <span class="lesx-badge" data-variant="outline">Beta</span>
+</Example>
+
+## Status tones
+
+<Example label="Status badges" lang="html" code={`
+<span class="lesx-badge" data-tone="success">Published</span>
+<span class="lesx-badge" data-tone="warning">Pending</span>
+<span class="lesx-badge" data-tone="danger">Failed</span>`}>
+  <span class="lesx-badge" data-tone="success">Published</span>
+  <span class="lesx-badge" data-tone="warning">Pending</span>
+  <span class="lesx-badge" data-tone="danger">Failed</span>
+</Example>
+
+## Sizes and icons
+
+<Example label="Badge sizes" lang="html" code={`
+<span class="lesx-badge" data-size="sm">Small</span>
+<span class="lesx-badge" data-size="md">Medium</span>
+<span class="lesx-badge" data-size="lg">
+  <span aria-hidden="true">✓</span> Verified
+</span>`}>
+  <span class="lesx-badge" data-size="sm">Small</span>
+  <span class="lesx-badge" data-size="md">Medium</span>
+  <span class="lesx-badge" data-size="lg"><span aria-hidden="true">✓</span> Verified</span>
+</Example>
+
+In React, Vue and Svelte, pass `tone`, `size` and `variant` as props. The size defaults to `md` and the variant defaults to `solid`.

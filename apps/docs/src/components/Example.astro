@@ -1,0 +1,49 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import DocsTabList from "./DocsTabList.astro";
+import LesxPreview from "./LesxPreview.astro";
+import { frameworks, type Framework } from "../frameworks";
+
+interface Props {
+  label: string;
+  /** One snippet for every framework, or one per framework (shown by the sidebar's framework select). */
+  code: string | Partial<Record<Framework, string>>;
+  lang?: string;
+  wide?: boolean;
+}
+
+const { label, code, lang = "tsx", wide = false } = Astro.props;
+const langs: Record<Framework, string> = { react: "tsx", vue: "vue", svelte: "svelte", web: "html" };
+const snippets = typeof code === "string"
+  ? [[undefined, code, lang] as const]
+  : frameworks.filter(([fw]) => code[fw]).map(([fw]) => [fw, code[fw]!, langs[fw]] as const);
+---
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label={label} tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+    <LesxPreview label={label} wide={wide}>
+      <div class="row"><slot /></div>
+    </LesxPreview>
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+    {snippets.map(([fw, snippet, language]) => (
+      <div data-fw={fw}><Code code={snippet.trim()} lang={language} /></div>
+    ))}
+  </ui-tabs-panel>
+</ui-tabs>
+
+<script>
+  // Previews are mostly buttons; MDX pages cannot carry their own <script>.
+  import "lesx/web/button";
+</script>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+</style>

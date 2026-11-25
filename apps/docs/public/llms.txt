@@ -1,0 +1,9 @@
+# Lesx UI
+
+> A shared design system for React, Vue, Svelte, and Web Components.
+
+- [Installation](/guides/installation/): Package and framework entry points.
+- [Quick Start](/guides/quick-start/): Component catalog and usage examples.
+- [Styling](/customization/styling/): Shared CSS and customization.
+- [Dark Mode](/customization/dark_mode/): System, light, and dark appearance.
+- [Line Chart](/charts/line-chart/): Chart examples for each framework.

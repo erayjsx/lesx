@@ -1,0 +1,52 @@
+---
+title: Menu
+description: Group related actions in a keyboard-accessible menu.
+---
+
+import Preview from "../../../components/CatalogChoices.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="menu" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Listen for the menu’s `action` event to run the selected command.
+
+```ts
+import "lesx/web/menu";
+import "lesx/styles";
+```
+
+```html
+<ui-menu>
+  <ui-menu-trigger>
+    <button type="button" class="lesx-button lesx-button--quiet lesx-button--md">
+      Account actions
+    </button>
+  </ui-menu-trigger>
+  <ui-menu-content>
+    <ui-menu-item value="profile">Profile</ui-menu-item>
+    <ui-menu-item value="settings">Settings</ui-menu-item>
+  </ui-menu-content>
+</ui-menu>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Use a button trigger for actions, or compose submenu parts for nested choices. For a context trigger, see [ContextMenu](/components/context-menu/).

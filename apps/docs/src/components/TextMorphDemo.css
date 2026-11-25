@@ -1,0 +1,14 @@
+.text-morph-demo {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.text-morph-phrase {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 650;
+}

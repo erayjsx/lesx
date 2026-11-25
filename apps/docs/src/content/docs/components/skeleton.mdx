@@ -1,0 +1,41 @@
+---
+title: Skeleton
+description: Reserve space while content loads.
+---
+
+import Preview from "../../../components/CatalogData.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="skeleton" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Apply width and height to match the final content and keep the placeholder hidden from assistive technology.
+
+```ts
+import "lesx/styles";
+```
+
+```html
+<span class="lesx-skeleton" style="width: 12rem" aria-hidden="true"></span>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Set width and height to match the content being loaded. Use several short placeholders for a block of text.

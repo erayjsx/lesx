@@ -1,0 +1,51 @@
+---
+import { Check, Search, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+import LesxPreview from "./LesxPreview.astro";
+
+interface Props {
+  kind: "icon" | "group";
+}
+
+const { kind } = Astro.props;
+---
+
+<LesxPreview label={kind === "icon" ? "Icon button preview" : "Button group preview"}>
+  <div class="example">
+    {kind === "icon" ? (
+      <div class="icons">
+        <ui-button>
+          <button class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button")} aria-label="Search" type="button">
+            <Fragment set:html={renderIcon(Search, { size: 16 })} />
+          </button>
+        </ui-button>
+        <ui-button>
+          <button class={buttonClass({}, "lesx-icon-button")} aria-label="Confirm" type="button">
+            <Fragment set:html={renderIcon(Check, { size: 16 })} />
+          </button>
+        </ui-button>
+        <ui-button>
+          <button class={buttonClass({ variant: "outline", size: "lg" }, "lesx-icon-button")} aria-label="Search all" type="button">
+            <Fragment set:html={renderIcon(Search, { size: 20 })} />
+          </button>
+        </ui-button>
+      </div>
+    ) : (
+      <div class="lesx-button-group" role="group" aria-label="Document actions">
+        <ui-button><button type="button" class={buttonClass({ variant: "quiet" }, "lesx-icon-button")} aria-label="Save draft"><Fragment set:html={renderIcon(Check, { size: 16 })} /></button></ui-button>
+        <ui-button><button type="button" class={buttonClass()}>Publish</button></ui-button>
+        <ui-button><button type="button" class={buttonClass({ variant: "danger" })}>Delete</button></ui-button>
+      </div>
+    )}
+  </div>
+</LesxPreview>
+
+<script>
+  import "lesx/web/button";
+
+</script>
+
+<style>
+  .example { display: grid; justify-items: center; gap: 0.5rem; }
+  .icons { display: flex; align-items: center; gap: 0.5rem; }
+</style>

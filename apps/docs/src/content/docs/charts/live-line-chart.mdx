@@ -1,0 +1,39 @@
+---
+title: Live Line Chart
+description: Update a line chart as new measurements arrive.
+---
+
+## Usage
+
+Pass a fresh data object when a new measurement arrives. Keep timestamps and values paired and limit the number of displayed points so the chart stays readable.
+
+```tsx
+import { useEffect, useState } from "react";
+import { Chart } from "lesx/react";
+import "lesx/styles";
+
+export function LiveRequests({ requests }: { requests: number }) {
+  const [samples, setSamples] = useState<{ label: string; value: number }[]>([]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const sample = { label: new Date().toLocaleTimeString(), value: requests };
+      setSamples((previous) => [...previous.slice(-19), sample]);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [requests]);
+
+  return (
+    <Chart
+      label="Recent request counts sampled once per second"
+      data={{
+        type: "line",
+        labels: samples.map(({ label }) => label),
+        values: samples.map(({ value }) => value),
+      }}
+    />
+  );
+}
+```
+
+Update the `data` prop in Vue or Svelte the same way. In HTML, assign the new object to the custom element's `data` property. See [Line Chart](/charts/line-chart/) for a static example in each framework.

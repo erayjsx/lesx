@@ -1,0 +1,107 @@
+---
+import { Boxes, LayoutDashboard, PanelLeft, Settings, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+
+interface Props {
+  variant?: "normal" | "inside" | "outside";
+  custom?: boolean;
+  /** Start collapsed (the toggle is always there). */
+  collapsed?: boolean;
+}
+
+const { variant = "normal", custom = false, collapsed = false } = Astro.props;
+const links = [["overview", "Overview", LayoutDashboard], ["components", "Components", Boxes], ["settings", "Settings", Settings]] as const;
+const toggle = buttonClass({ variant: "quiet", size: "md" }, "lesx-icon-button lesx-sidebar-toggle");
+const v = custom ? "inside" : variant;
+---
+
+<!-- A miniature app: the sidebar next to the page content it belongs to. -->
+<div class="lesx-sidebar-layout app" data-variant={v}>
+  <aside class="lesx-sidebar" data-variant={v} data-collapsed={collapsed || undefined} aria-label={custom ? "Customizable sidebar" : "Example navigation"}>
+    {custom ? (
+      <header class="lesx-sidebar-header"><div class="custom-header"><span class="logo" aria-hidden="true"></span><strong>Brand</strong></div><button type="button" class={toggle} data-sidebar-toggle aria-expanded={collapsed ? "false" : "true"} aria-label="Collapse sidebar" set:html={renderIcon(PanelLeft, { size: 16 })} /></header>
+    ) : (
+      <header class="lesx-sidebar-header"><strong class="brand">Brand</strong><button type="button" class={toggle} data-sidebar-toggle aria-expanded={collapsed ? "false" : "true"} aria-label="Collapse sidebar" set:html={renderIcon(PanelLeft, { size: 16 })} /></header>
+    )}
+    <div class="lesx-sidebar-content">
+      <nav class="lesx-sidebar-nav" aria-label="Sections">
+        {links.filter(([id]) => !custom || id !== "settings").map(([id, text, glyph], index) => (
+          <ui-tooltip>
+            <ui-tooltip-trigger>
+              <a href={`#${id}`} aria-current={index === 0 ? "page" : undefined}>
+                <span class="lesx-sidebar-icon" aria-hidden="true" set:html={renderIcon(glyph, { size: 16 })} />
+                <span class="lesx-sidebar-label">{text}</span>
+              </a>
+            </ui-tooltip-trigger>
+            <ui-tooltip-content class="lesx-tooltip lesx-sidebar-tooltip" side="right" side-offset="8" hidden>{text}</ui-tooltip-content>
+          </ui-tooltip>
+        ))}
+      </nav>
+    </div>
+    {custom ? (
+      <footer class="lesx-sidebar-footer"><div class="custom-footer">Custom footer</div></footer>
+    ) : (
+      <footer class="lesx-sidebar-footer"><span class="foot">Footer</span></footer>
+    )}
+  </aside>
+  <main class="lesx-sidebar-main page" aria-label="Page content">
+    <div class="page-head">
+      <strong>Overview</strong>
+      <span class="pill"></span>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="line" style="width:40%"></span><span class="big"></span></div>
+      <div class="card"><span class="line" style="width:55%"></span><span class="big"></span></div>
+    </div>
+    <span class="line" style="width:85%"></span>
+    <span class="line" style="width:70%"></span>
+    <span class="line" style="width:78%"></span>
+  </main>
+</div>
+
+<script>
+  import "lesx/web/tooltip";
+
+  // Toggle the rail; the button's state and name follow it.
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-sidebar-toggle]")) {
+    if (button.dataset.wired) continue;
+    button.dataset.wired = "";
+    const sidebar = button.closest<HTMLElement>(".lesx-sidebar")!;
+    const sync = () => {
+      const collapsed = sidebar.hasAttribute("data-collapsed");
+      button.ariaExpanded = String(!collapsed);
+      button.ariaLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    };
+    sync();
+    button.addEventListener("click", () => { sidebar.toggleAttribute("data-collapsed"); sync(); });
+  }
+</script>
+
+<style>
+  /* Preview scale: a fixed-height box instead of a full-height app. */
+  .app {
+    width: 100%;
+    height: 20rem;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app .lesx-sidebar { --lesx-sidebar-width: 12rem; position: static; height: 100%; }
+  .app .lesx-sidebar[data-variant="outside"] { height: calc(100% - 1.5rem); margin: 0.75rem; }
+  .page { display: grid; align-content: start; gap: 0.625rem; padding: 1rem; overflow: hidden; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.875rem; }
+  .pill { width: 4rem; height: 1.5rem; border-radius: var(--lesx-radius-md); background: var(--lesx-color-primary); opacity: 0.85; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .card { display: grid; gap: 0.5rem; padding: 0.625rem; border: 1px solid var(--lesx-color-border); border-radius: var(--lesx-radius-xl); }
+  .big { height: 2.5rem; border-radius: var(--lesx-radius-md); background: color-mix(in srgb, var(--lesx-color-foreground) 6%, transparent); }
+  .line { display: block; height: 0.5rem; border-radius: 99px; background: color-mix(in srgb, var(--lesx-color-foreground) 9%, transparent); }
+  .brand { padding-inline: 0.5rem; font-size: 0.875rem; }
+  .foot { padding-inline: 0.5rem; color: var(--lesx-color-muted); font-size: 0.75rem; }
+  .custom-header { display: flex; align-items: center; gap: 0.625rem; min-height: 2rem; padding-inline: 0.5rem; font-size: 0.8125rem; }
+  .logo { width: 1.5rem; height: 1.5rem; border-radius: var(--lesx-radius-md); background: var(--lesx-color-primary); }
+  .custom-footer { width: 100%; box-sizing: border-box; padding: 0.625rem 0.5rem; border-radius: var(--lesx-radius-lg); background: var(--lesx-color-surface); color: var(--lesx-color-muted); font-size: 0.75rem; }
+
+  @media (max-width: 36rem) {
+    .app .lesx-sidebar:not([data-collapsed]) { --lesx-sidebar-width: 9rem; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import { Mail, Search, renderIcon } from "lesx/icons";
+
+interface Props {
+  kind?: "sizes" | "variants" | "group" | "states" | "floating" | "notched";
+}
+
+const { kind = "sizes" } = Astro.props;
+const clear = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+---
+
+<div class="inputs">
+  {kind === "sizes" && ["sm", "md", "lg"].map((size) => (
+    <ui-input><input class="lesx-input" data-size={size} placeholder={`Size ${size}`} aria-label={`Size ${size}`} /></ui-input>
+  ))}
+
+  {kind === "variants" && [["outline", "Outline"], ["filled", "Filled"], ["underline", "Underline"]].map(([variant, text]) => (
+    <ui-input><input class="lesx-input" data-variant={variant} placeholder={text} aria-label={text} /></ui-input>
+  ))}
+
+  {kind === "group" && (
+    <>
+      <ui-input-group class="lesx-input-group">
+        <span class="lesx-input-icon" set:html={renderIcon(Search, { size: 16 })} />
+        <ui-input><input class="lesx-input" type="text" placeholder="Search components" aria-label="Search components" value="Dialog" /></ui-input>
+        <ui-input-clear><button type="button" class="lesx-input-clear" aria-label="Clear search" set:html={clear} /></ui-input-clear>
+      </ui-input-group>
+      <ui-input-group class="lesx-input-group" data-variant="filled" data-size="lg">
+        <span class="lesx-input-icon" set:html={renderIcon(Mail, { size: 18 })} />
+        <ui-input><input class="lesx-input" type="email" placeholder="you@example.com" aria-label="Email" /></ui-input>
+      </ui-input-group>
+    </>
+  )}
+
+  {kind === "states" && (
+    <>
+      <ui-field class="lesx-field" name="handle" invalid>
+        <ui-field-label class="lesx-field-label">Username</ui-field-label>
+        <ui-input><input class="lesx-input" value="ab" aria-invalid="true" /></ui-input>
+        <ui-field-error class="lesx-field-error" match>Use at least 3 characters.</ui-field-error>
+      </ui-field>
+      <ui-input><input class="lesx-input" placeholder="Disabled" aria-label="Disabled" disabled /></ui-input>
+    </>
+  )}
+
+  {kind === "notched" && (
+    <>
+      <ui-field class="lesx-field lesx-input-notched" name="name">
+        <ui-field-label class="lesx-field-label">Full name</ui-field-label>
+        <ui-input><input class="lesx-input" placeholder=" " /></ui-input>
+      </ui-field>
+      <ui-field class="lesx-field lesx-input-notched" name="company">
+        <ui-field-label class="lesx-field-label">Company</ui-field-label>
+        <ui-input><input class="lesx-input" placeholder=" " value="Lesx Labs" /></ui-input>
+      </ui-field>
+    </>
+  )}
+
+  {kind === "floating" && (
+    <ui-field class="lesx-field lesx-input-floating" name="email">
+      <ui-field-label class="lesx-field-label">Email</ui-field-label>
+      <ui-input><input class="lesx-input" type="email" placeholder=" " /></ui-input>
+    </ui-field>
+  )}
+</div>
+
+<script>
+  import "lesx/web/field";
+  import "lesx/web/input";
+</script>
+
+<style>
+  .inputs { display: grid; gap: 1rem; width: min(100%, 20rem); }
+</style>

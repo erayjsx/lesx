@@ -1,0 +1,68 @@
+---
+import { buttonClass, dialogCloseClass, dialogCloseIcon } from "lesx/styles";
+import illustration from "../assets/modal-feature.png";
+
+interface Props {
+  kind?: "basic" | "confirm" | "danger" | "media";
+  /** Present as a bottom sheet on phones (`presentation="auto"`). */
+  sheet?: boolean;
+  /** Show the X button (`closeButton` prop on DialogContent). */
+  closeButton?: boolean;
+  label?: string;
+}
+
+const { kind = "basic", sheet = false, closeButton = true } = Astro.props;
+const label = Astro.props.label ?? { basic: "Open dialog", confirm: "Confirm dialog", danger: "Delete project", media: "Image dialog" }[kind];
+const quiet = buttonClass({ variant: "quiet" });
+const confirmClass = buttonClass({ variant: kind === "danger" ? "danger" : "primary" });
+const copy = {
+  basic: ["Edit profile", "Changes are saved to your account."],
+  confirm: ["Apply preferences?", "Your account will use these settings."],
+  danger: ["Delete project?", "This permanently removes the project and its files."],
+  media: ["LegosX 2.3.3 is here", "Enjoy an updated watch party and 60 FPS experience, batch downloads, smart intro skipping, GIF comments, and much more."],
+}[kind];
+---
+
+<ui-dialog presentation={sheet ? "auto" : "dialog"} close-on-outside-press>
+  <span class="lesx-dialog-anchor">
+    <ui-dialog-trigger><button type="button" class={kind === "danger" ? buttonClass({ variant: "danger-quiet" }) : quiet}>{label}</button></ui-dialog-trigger>
+  </span>
+  <ui-dialog-backdrop class="lesx-dialog-backdrop" hidden></ui-dialog-backdrop>
+  {kind === "media" ? (
+    <ui-dialog-content class="lesx-dialog lesx-dialog--media" hidden>
+      <span class="lesx-dialog-handle" aria-hidden="true"></span>
+      <div class="lesx-dialog-cover">
+        <img src={illustration.src} alt="LegosX release artwork" />
+        <div class="lesx-dialog-cover-copy">
+          <ui-dialog-title class="lesx-dialog-title">{copy[0]}</ui-dialog-title>
+          <ui-dialog-description class="lesx-dialog-description">{copy[1]}</ui-dialog-description>
+        </div>
+        {closeButton && (
+          <ui-dialog-close><button aria-label="Close image dialog" type="button" class={dialogCloseClass} set:html={dialogCloseIcon} /></ui-dialog-close>
+        )}
+      </div>
+      <div class="lesx-dialog-actions">
+        <ui-dialog-close><button type="button" class={quiet}>Cancel</button></ui-dialog-close>
+        <ui-dialog-close><button type="button" class={buttonClass()}>Get started</button></ui-dialog-close>
+      </div>
+    </ui-dialog-content>
+  ) : (
+    <ui-dialog-content class="lesx-dialog" initial-focus=".lesx-dialog-cancel" hidden>
+      <span class="lesx-dialog-handle" aria-hidden="true"></span>
+      <ui-dialog-title class="lesx-dialog-title">{copy[0]}</ui-dialog-title>
+      <ui-dialog-description class="lesx-dialog-description">{copy[1]}</ui-dialog-description>
+      <div class="lesx-dialog-actions">
+        <ui-dialog-close><button type="button" class={`${quiet} lesx-dialog-cancel`}>Cancel</button></ui-dialog-close>
+        <ui-dialog-close value="confirm"><button type="button" class={confirmClass}>{kind === "basic" ? "Save" : kind === "danger" ? "Delete" : "Apply"}</button></ui-dialog-close>
+      </div>
+      {closeButton && (
+        <ui-dialog-close><button aria-label="Close" type="button" class={dialogCloseClass} set:html={dialogCloseIcon} /></ui-dialog-close>
+      )}
+    </ui-dialog-content>
+  )}
+</ui-dialog>
+
+<script>
+  import "lesx/web/button";
+  import "lesx/web/dialog";
+</script>

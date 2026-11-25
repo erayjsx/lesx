@@ -1,0 +1,85 @@
+---
+import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, Settings, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+
+const icon = (glyph: typeof Search, size = 16) => renderIcon(glyph, { size });
+const filters = [["all", "All"], ["components", "Components"], ["guides", "Guides"]] as const;
+const groups = [
+  {
+    filter: "guides",
+    label: "Suggested",
+    items: [
+      ["Introduction", "An open-source UI kit that works in every framework."],
+      ["Quick start", "Install Lesx and render your first component."],
+      ["Theming", "Customize colors and radii with CSS variables."],
+    ],
+  },
+  {
+    filter: "components",
+    label: "Components",
+    items: [
+      ["Dialog", "A modal that opens as a bottom sheet on phones."],
+      ["Button", "Actions in five variants and three sizes."],
+    ],
+  },
+] as const;
+---
+
+<ui-dialog data-command-dialog presentation="auto" close-on-outside-press>
+  <ui-dialog-trigger><button type="button" class={buttonClass({ variant: "quiet" })}>Command menu</button></ui-dialog-trigger>
+  <ui-dialog-backdrop class="lesx-dialog-backdrop" hidden></ui-dialog-backdrop>
+  <ui-dialog-content class="lesx-dialog lesx-command-panel" initial-focus=".lesx-command-input" hidden>
+    <ui-dialog-title class="lesx-command-sr-only">Commands</ui-dialog-title>
+    <ui-command class="lesx-command" data-command-list>
+      <div class="lesx-command-heading">
+        <span class="lesx-command-search-icon" set:html={icon(Search, 20)} />
+        <ui-command-input><input class="lesx-command-input" aria-label="Search commands" placeholder="What are you searching for?" /></ui-command-input>
+        <ui-dialog-close><button type="button" class="lesx-kbd" aria-label="Close commands">esc</button></ui-dialog-close>
+      </div>
+      <div class="lesx-command-filters" role="group" aria-label="Filter results">
+        {filters.map(([value, text], index) => (
+          <button type="button" class="lesx-command-filter" data-filter={value} aria-pressed={index === 0 ? "true" : "false"}>{text}</button>
+        ))}
+      </div>
+      <ui-command-list class="lesx-command-list">
+        <ui-command-empty class="lesx-command-empty">No results found.</ui-command-empty>
+        {groups.map((group) => (
+          <ui-command-group data-filter={group.filter}>
+            <ui-command-group-label class="lesx-command-group-label">{group.label}</ui-command-group-label>
+            {group.items.map(([title, description]) => (
+              <ui-command-item class="lesx-command-item" value={title} keywords={description}>
+                <span class="lesx-command-item-icon" set:html={icon(group.filter === "guides" ? FileText : Settings)} />
+                <span class="lesx-command-item-text">
+                  <span class="lesx-command-item-title">{title}</span>
+                  <span class="lesx-command-item-description">{description}</span>
+                </span>
+                <kbd class="lesx-kbd" aria-hidden="true" set:html={icon(CornerDownLeft, 14)} />
+              </ui-command-item>
+            ))}
+          </ui-command-group>
+        ))}
+      </ui-command-list>
+      <div class="lesx-command-footer" aria-hidden="true">
+        <span class="lesx-command-hint"><kbd class="lesx-kbd" set:html={icon(ArrowUp, 12)} /><kbd class="lesx-kbd" set:html={icon(ArrowDown, 12)} /> Navigate</span>
+        <span class="lesx-command-hint"><kbd class="lesx-kbd" set:html={icon(CornerDownLeft, 12)} /> Open</span>
+        <span class="lesx-command-footer-end">Lesx docs</span>
+      </div>
+    </ui-command>
+  </ui-dialog-content>
+</ui-dialog>
+
+<script>
+  import "lesx/web/command-menu";
+
+  for (const filters of document.querySelectorAll<HTMLElement>(".lesx-command-filters")) {
+    const command = filters.closest("ui-command")!;
+    filters.addEventListener("click", (event) => {
+      const chip = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+      if (!chip) return;
+      for (const other of filters.querySelectorAll("[data-filter]")) other.setAttribute("aria-pressed", String(other === chip));
+      for (const group of command.querySelectorAll<HTMLElement>("ui-command-group")) {
+        group.hidden = chip.dataset.filter !== "all" && group.dataset.filter !== chip.dataset.filter;
+      }
+    });
+  }
+</script>

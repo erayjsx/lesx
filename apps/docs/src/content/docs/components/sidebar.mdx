@@ -1,0 +1,292 @@
+---
+title: Sidebar
+description: A side panel with header, scrollable content and footer.
+---
+
+import Example from "../../../components/Example.astro";
+import SidebarExample from "../../../components/SidebarExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+A full-height, sticky side column. The header and footer stay put; only the content scrolls. Below 42rem it becomes a static block in the page flow.
+
+## Install
+
+<ComponentInstall />
+
+## Normal
+
+A basic sidebar on the surface color.
+
+<Example wide label="Normal sidebar" code={{ react: `import { Sidebar } from "lesx/react";
+import "lesx/styles";
+
+<Sidebar aria-label="Example navigation"
+  header={<strong>Brand</strong>}
+  footer={<span>Footer</span>}>
+  <nav className="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+</Sidebar>`, vue: `<script setup lang="ts">
+import { Sidebar } from "lesx/vue/layout";
+import "lesx/styles";
+</script>
+
+<template>
+  <Sidebar aria-label="Example navigation">
+    <template #header><strong>Brand</strong></template>
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <template #footer><span>Footer</span></template>
+  </Sidebar>
+</template>`, svelte: `<script lang="ts">
+  import { Sidebar } from "lesx/svelte";
+  import "lesx/styles";
+</script>
+
+<Sidebar aria-label="Example navigation">
+  {#snippet header()}<strong>Brand</strong>{/snippet}
+  <nav class="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  {#snippet footer()}<span>Footer</span>{/snippet}
+</Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="normal" aria-label="Example navigation">
+  <header class="lesx-sidebar-header"><strong>Brand</strong></header>
+  <div class="lesx-sidebar-content">
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </div>
+  <footer class="lesx-sidebar-footer"><span>Footer</span></footer>
+</aside>` }}>
+  <SidebarExample />
+</Example>
+
+## Inside
+
+The tinted surface wraps the whole app: the sidebar blends into it and the page content sits inset as a rounded panel. Put both in a `lesx-sidebar-layout` with `data-variant="inside"` and wrap the page in `lesx-sidebar-main`.
+
+<Example wide label="Inside sidebar" code={{ react: `import { Sidebar } from "lesx/react";
+import "lesx/styles";
+
+<Sidebar variant="inside" aria-label="Example navigation"
+  header={<strong>Brand</strong>}
+  footer={<span>Footer</span>}>
+  <nav className="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+</Sidebar>`, vue: `<script setup lang="ts">
+import { Sidebar } from "lesx/vue/layout";
+import "lesx/styles";
+</script>
+
+<template>
+  <Sidebar variant="inside" aria-label="Example navigation">
+    <template #header><strong>Brand</strong></template>
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <template #footer><span>Footer</span></template>
+  </Sidebar>
+</template>`, svelte: `<script lang="ts">
+  import { Sidebar } from "lesx/svelte";
+  import "lesx/styles";
+</script>
+
+<Sidebar variant="inside" aria-label="Example navigation">
+  {#snippet header()}<strong>Brand</strong>{/snippet}
+  <nav class="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  {#snippet footer()}<span>Footer</span>{/snippet}
+</Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="inside" aria-label="Example navigation">
+  <header class="lesx-sidebar-header"><strong>Brand</strong></header>
+  <div class="lesx-sidebar-content">
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </div>
+  <footer class="lesx-sidebar-footer"><span>Footer</span></footer>
+</aside>` }}>
+  <SidebarExample variant="inside" />
+</Example>
+
+## Outside
+
+A floating sidebar with outer spacing and a shadow.
+
+<Example wide label="Outside sidebar" code={{ react: `import { Sidebar } from "lesx/react";
+import "lesx/styles";
+
+<Sidebar variant="outside" aria-label="Example navigation"
+  header={<strong>Brand</strong>}
+  footer={<span>Footer</span>}>
+  <nav className="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+</Sidebar>`, vue: `<script setup lang="ts">
+import { Sidebar } from "lesx/vue/layout";
+import "lesx/styles";
+</script>
+
+<template>
+  <Sidebar variant="outside" aria-label="Example navigation">
+    <template #header><strong>Brand</strong></template>
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <template #footer><span>Footer</span></template>
+  </Sidebar>
+</template>`, svelte: `<script lang="ts">
+  import { Sidebar } from "lesx/svelte";
+  import "lesx/styles";
+</script>
+
+<Sidebar variant="outside" aria-label="Example navigation">
+  {#snippet header()}<strong>Brand</strong>{/snippet}
+  <nav class="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  {#snippet footer()}<span>Footer</span>{/snippet}
+</Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="outside" aria-label="Example navigation">
+  <header class="lesx-sidebar-header"><strong>Brand</strong></header>
+  <div class="lesx-sidebar-content">
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </div>
+  <footer class="lesx-sidebar-footer"><span>Footer</span></footer>
+</aside>` }}>
+  <SidebarExample variant="outside" />
+</Example>
+
+## Collapsible
+
+Set `collapsed` (or `data-collapsed` in HTML) for a narrow, icon-only rail. Wrap each link's text in `lesx-sidebar-label` so it hides, and wrap the link in a Tooltip with `lesx-sidebar-tooltip` on its content: it shows the name beside the icon only while collapsed. Put a toggle in the header that flips your `collapsed` state. The width animates; set `--lesx-sidebar-width` and `--lesx-sidebar-collapsed-width` to change either size. Every example on this page has the toggle.
+
+<Example wide label="Collapsible sidebar" code={`
+const [collapsed, setCollapsed] = useState(false);
+
+<Sidebar collapsed={collapsed} header={<>
+  <strong>Brand</strong>
+  <IconButton className="lesx-sidebar-toggle" variant="quiet"
+    aria-expanded={!collapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+    onClick={() => setCollapsed(!collapsed)}>
+    <PanelLeft />
+  </IconButton>
+</>}>
+  <nav className="lesx-sidebar-nav">
+    <Tooltip>
+      <TooltipTrigger render={<a href="#overview" />}>
+        <span className="lesx-sidebar-icon"><LayoutDashboard /></span>
+        <span className="lesx-sidebar-label">Overview</span>
+      </TooltipTrigger>
+      <TooltipContent className="lesx-tooltip lesx-sidebar-tooltip" side="right" sideOffset={8}>
+        Overview
+      </TooltipContent>
+    </Tooltip>
+    …
+  </nav>
+</Sidebar>`}>
+  <SidebarExample collapsed />
+</Example>
+
+## Custom header and footer
+
+Put anything in the header and footer: a logo, an account row, a usage card.
+
+<Example wide label="Sidebar with custom header and footer" code={{ react: `import { Sidebar } from "lesx/react";
+import "lesx/styles";
+
+<Sidebar variant="inside" aria-label="Example navigation"
+  header={<div class="custom-header"><Logo /><strong>Brand</strong></div>}
+  footer={<div class="custom-footer">Custom footer</div>}>
+  <nav className="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+  </nav>
+</Sidebar>`, vue: `<script setup lang="ts">
+import { Sidebar } from "lesx/vue/layout";
+import "lesx/styles";
+</script>
+
+<template>
+  <Sidebar variant="inside" aria-label="Example navigation">
+    <template #header><div class="custom-header"><Logo /><strong>Brand</strong></div></template>
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+    </nav>
+    <template #footer><div class="custom-footer">Custom footer</div></template>
+  </Sidebar>
+</template>`, svelte: `<script lang="ts">
+  import { Sidebar } from "lesx/svelte";
+  import "lesx/styles";
+</script>
+
+<Sidebar variant="inside" aria-label="Example navigation">
+  {#snippet header()}<div class="custom-header"><Logo /><strong>Brand</strong></div>{/snippet}
+  <nav class="lesx-sidebar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#components">Components</a>
+  </nav>
+  {#snippet footer()}<div class="custom-footer">Custom footer</div>{/snippet}
+</Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="inside" aria-label="Example navigation">
+  <header class="lesx-sidebar-header"><div class="custom-header"><Logo /><strong>Brand</strong></div></header>
+  <div class="lesx-sidebar-content">
+    <nav class="lesx-sidebar-nav">
+      <a href="#overview">Overview</a>
+      <a href="#components">Components</a>
+    </nav>
+  </div>
+  <footer class="lesx-sidebar-footer"><div class="custom-footer">Custom footer</div></footer>
+</aside>` }}>
+  <SidebarExample custom />
+</Example>
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"normal" \| "inside" \| "outside"` | `"normal"` |
+| `collapsed` | `boolean`, icon-only rail | `false` |
+| `aria-label` | `string` | `"Sidebar"` |
+| `header` | slot (React: `ReactNode`, Svelte: snippet) | |
+| `footer` | slot (React: `ReactNode`, Svelte: snippet) | |
+
+| Class | Part |
+| --- | --- |
+| `lesx-sidebar` | The panel (`data-variant`) |
+| `lesx-sidebar-header` | Fixed top area |
+| `lesx-sidebar-content` | Scrollable middle |
+| `lesx-sidebar-footer` | Fixed bottom area |
+| `lesx-sidebar-nav` | Navigation links; `aria-current="page"` marks the active one |
+| `lesx-sidebar-toggle` | The collapse button (its icon flips when collapsed) |
+| `lesx-sidebar-icon`, `lesx-sidebar-label` | A link's icon and its text (hidden when collapsed) |
+| `lesx-sidebar-tooltip` | On a TooltipContent: the link name, shown only while collapsed |
+| `lesx-sidebar-layout` | Optional app shell around the sidebar and `lesx-sidebar-main` (`data-variant` matches the sidebar) |
+| `lesx-sidebar-main` | The page content next to the sidebar |

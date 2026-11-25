@@ -1,0 +1,63 @@
+---
+import Example from "./Example.astro";
+
+interface Props {
+  type: "line" | "area" | "bar" | "horizontal-bar" | "donut";
+}
+
+const { type } = Astro.props;
+const label = "Requests by month: April 32, May 70, June 54, July 128";
+const data = { type, labels: ["April", "May", "June", "July"], values: [32, 70, 54, 128] };
+const source = JSON.stringify(data, null, 2);
+---
+
+<Example label={`${type} chart`} wide code={{
+  react: `import { Chart } from "lesx/react";
+import "lesx/styles";
+
+export function RequestsChart() {
+  return <Chart label="${label}" data={${source}} />;
+}`,
+  vue: `<script setup lang="ts">
+  import { Chart } from "lesx/vue";
+  import "lesx/styles";
+
+  const data = ${source} as const;
+</script>
+
+<template>
+  <Chart label="${label}" :data="data" />
+</template>`,
+  svelte: `<script lang="ts">
+  import { Chart } from "lesx/svelte";
+  import "lesx/styles";
+
+  const data = ${source} as const;
+</script>
+
+<Chart label="${label}" {data} />`,
+  web: `<lesx-chart role="img" aria-label="${label}"></lesx-chart>
+
+<script type="module">
+  import "lesx/web/chart";
+  import "lesx/styles";
+
+  const chart = document.querySelector("lesx-chart");
+  chart.data = ${source};
+</script>`,
+}}>
+  <lesx-chart role="img" aria-label={label} data-chart-example={JSON.stringify(data)}></lesx-chart>
+</Example>
+
+<script>
+  import "lesx/web/chart";
+  import type { ChartElement } from "lesx/web/chart";
+
+  for (const chart of document.querySelectorAll<ChartElement>("[data-chart-example]")) {
+    chart.data = JSON.parse(chart.getAttribute("data-chart-example")!);
+  }
+</script>
+
+<style>
+  lesx-chart { width: 100%; }
+</style>

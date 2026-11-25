@@ -1,0 +1,127 @@
+---
+import { buttonClass } from "lesx/styles";
+import LesxPreview from "./LesxPreview.astro";
+
+interface Props {
+  component?: string;
+  tableVariant?: "surface";
+}
+
+const { component, tableVariant } = Astro.props;
+const show = (...names: string[]) => !component || names.includes(component);
+---
+
+<LesxPreview label="Layout and data components">
+  <div class="data-examples">
+    {component === "badge" && (
+      <div class="badges">
+        <span class="lesx-badge">Neutral</span>
+        <span class="lesx-badge" data-tone="accent">Accent</span>
+        <span class="lesx-badge" data-tone="danger">Danger</span>
+      </div>
+    )}
+    {show("card") && (
+    <article class="lesx-card">
+      <div class="lesx-card-body">
+        <h3>Billing</h3>
+        <p>Manage billing and review invoices.</p>
+        <div><span class="lesx-badge" data-tone="accent">Active</span></div>
+        <footer class="lesx-card-actions"><button type="button" class={buttonClass({ variant: "quiet" })}>View account</button></footer>
+      </div>
+    </article>
+    )}
+
+    {show("skeleton") && (
+    <div class="example">
+      {!component && <h3>Skeleton</h3>}
+      <span class="lesx-skeleton" aria-hidden="true"></span>
+      <span class="lesx-skeleton" style="width: 72%" aria-hidden="true"></span>
+    </div>
+    )}
+
+    {show("scroll-shadow") && (
+    <div class="example">
+      {!component && <h3>ScrollShadow</h3>}
+      <ui-scroll-area class="lesx-scroll-shadow lesx-scroll-shadow--vertical scroll-sample">
+        <ui-scroll-area-viewport class="lesx-scroll-shadow-viewport" tabindex="0" aria-label="Scrollable changelog">
+          <ui-scroll-area-content>
+            <ul>
+              <li>Added regional preferences</li><li>Improved search results</li><li>Updated the billing page</li>
+              <li>Added export actions</li><li>Improved keyboard navigation</li><li>Expanded notification settings</li>
+            </ul>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <span class="lesx-scroll-shadow-edge lesx-scroll-shadow-edge--start" aria-hidden="true"></span>
+        <span class="lesx-scroll-shadow-edge lesx-scroll-shadow-edge--end" aria-hidden="true"></span>
+      </ui-scroll-area>
+    </div>
+    )}
+
+    {show("table") && (
+    <div class="example">
+      {!component && <h3>Table</h3>}
+      <lesx-table data-variant={tableVariant} tabindex="0" role="region" aria-label="Monthly usage table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="text">Team</button></th>
+              <th scope="col"><button type="button" data-sort="text">Plan</button></th>
+              <th scope="col" data-align="end"><button type="button" data-sort="number">Requests</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Design</th><td>Team</td><td data-align="end" data-sort-value="1280">1,280</td></tr>
+            <tr><th scope="row">Platform</th><td>Enterprise</td><td data-align="end">320</td></tr>
+            <tr><th scope="row">Support</th><td>Team</td><td data-align="end">80</td></tr>
+          </tbody>
+        </table>
+      </lesx-table>
+    </div>
+    )}
+
+    {show("chart") && (
+    <div class="example">
+      {!component && <h3>Chart</h3>}
+      <lesx-chart class="lesx-chart" role="img" aria-label="Requests by month: April 32, May 70, June 54, July 128" data-catalog-chart></lesx-chart>
+    </div>
+    )}
+
+    {show("route-progress") && (
+    <div class="example">
+      {!component && <h3>RouteProgress</h3>}
+      <div><button type="button" class={buttonClass({ variant: "quiet" })} data-start-progress>Simulate navigation</button></div>
+      <lesx-route-progress class="lesx-route-progress-overlay" role="status" hidden>
+        <span class="lesx-route-progress-spinner" aria-hidden="true"></span>
+        <span class="lesx-route-progress-label">Loading</span>
+      </lesx-route-progress>
+    </div>
+    )}
+  </div>
+</LesxPreview>
+
+<script>
+  import "lesx/web/chart";
+  import "lesx/web/route-progress";
+  import "lesx/web/scroll-shadow";
+  import "lesx/web/table";
+  import type { ChartElement } from "lesx/web/chart";
+  import type { RouteProgressElement } from "lesx/web/route-progress";
+
+  await customElements.whenDefined("lesx-chart");
+  const chart = document.querySelector<ChartElement>("[data-catalog-chart]");
+  if (chart) chart.data = { type: "area", labels: ["April", "May", "June", "July"], values: [32, 70, 54, 128], height: 180 };
+
+  const progress = document.querySelector<RouteProgressElement>("lesx-route-progress");
+  document.querySelector("[data-start-progress]")?.addEventListener("click", () => {
+    progress?.start();
+    setTimeout(() => progress?.finish(), 800);
+  });
+</script>
+
+<style>
+  .data-examples { display: grid; gap: 1.75rem; min-width: 0; }
+  .example { display: grid; gap: 0.625rem; min-width: 0; }
+  .scroll-sample { height: 5rem; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  h3 { margin: 0; }
+</style>

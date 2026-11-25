@@ -1,0 +1,23 @@
+---
+import artwork from "../assets/modal-feature.png";
+import { buttonClass } from "lesx/styles";
+
+interface Props {
+  variant: "image" | "cover";
+}
+
+const { variant } = Astro.props;
+---
+
+<article class="lesx-card" data-variant={variant}>
+  <div class="lesx-card-media">
+    <img class="lesx-card-image" src={artwork.src} alt="" />
+    <div class="lesx-card-body">
+      <h3>LegosX 2.3.3 is here</h3>
+      <p>Explore the updated watch party and 60 FPS playback.</p>
+    </div>
+  </div>
+  <footer class="lesx-card-actions">
+    <a class={buttonClass({ variant: "quiet" })} href="/guides/quick-start/">Explore components</a>
+  </footer>
+</article>

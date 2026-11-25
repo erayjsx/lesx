@@ -1,0 +1,494 @@
+/* Lesx layers come after Starlight and Lucode, so their content resets
+   (`* { margin: 0 }`, `.sl-markdown-content * { font-size: 15px }`) don't override components in previews. */
+@layer starlight, lucode, ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+/* All Lesx styles, global and render-blocking, so previews, header controls and search
+   are styled on first paint on every page (not when a component's CSS chunk arrives). */
+@import "lesx/styles.css";
+
+/* Allo (variable, upright). Served from /fonts with a stable URL so the <head> can preload it
+   (see astro.config.mjs); obliques are synthesized. */
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/AlloVariableFriendly.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sl-font: "Allo", system-ui, sans-serif;
+  --lesx-font-sans: var(--sl-font);
+  --container-max-width: 80rem;
+  --content-max-width: 38rem;
+  --docs-header-button-width: var(--lesx-button-height);
+}
+
+:root [data-slot="layout"] .container-sidebar {
+  margin: 0;
+}
+
+#drawer {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+}
+
+#drawer::backdrop {
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(3px);
+}
+
+#drawer:not(:popover-open) {
+  visibility: hidden;
+}
+
+#drawer > .content {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: min(80dvh, 42rem);
+  border: 0;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--lesx-color-surface);
+}
+
+#drawer .drag-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+#drawer .drag-icon span {
+  width: 2rem;
+  margin: 0;
+}
+
+#drawer .body {
+  min-height: 0;
+  overscroll-behavior: contain;
+  padding-block-end: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #drawer,
+  #drawer > .content {
+    transition: none;
+  }
+}
+
+:root [data-slot="layout"] > header > .container-wrapper > .container {
+  max-width: var(--container-max-width);
+}
+
+[data-slot="layout"] > header :is(.header-right, .header-nav) {
+  gap: 0.5rem;
+}
+
+[data-slot="layout"] > header .header-nav > div:not(:has(> :not(script))) {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  [data-slot="layout"] > header > .container-wrapper > .container {
+    gap: 0.5rem;
+  }
+
+  [data-slot="layout"] > header .site-title-wrapper {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+
+  [data-slot="layout"] > header .site-title-wrapper .nav-bar {
+    display: none;
+  }
+
+  [data-slot="layout"] > header .site-title-wrapper .site-title {
+    margin: 0;
+  }
+
+  [data-slot="layout"] > header .header-right {
+    justify-content: flex-end;
+  }
+
+  [data-slot="layout"] > header button[popovertarget="drawer"] {
+    flex: none;
+    width: var(--docs-header-button-width);
+    height: var(--docs-header-button-width);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 767px) {
+  [data-slot="layout"] > header .site-title-wrapper .title-text {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  :root [data-slot="layout"] > header > .container-wrapper {
+    padding-inline: 0.75rem;
+  }
+}
+
+:root[data-theme="light"] {
+  --background: var(--lesx-palette-zinc50);
+  --foreground: var(--lesx-palette-zinc900);
+  --gray-2: var(--lesx-palette-zinc900);
+  --gray-3: var(--lesx-palette-zinc600);
+  --gray-4: #6b697b;
+  --gray-5: var(--lesx-palette-zinc400);
+  --gray-6: var(--lesx-palette-zinc200);
+  --gray-7: #efedf4;
+  --gray-8: #f6f5f9;
+  --docs-surface: var(--lesx-palette-white);
+  --docs-action: var(--lesx-palette-zinc900);
+}
+
+:root[data-theme="dark"] {
+  --background: var(--lesx-palette-zinc950);
+  --foreground: var(--lesx-palette-zinc100);
+  --gray-2: #dedce7;
+  --gray-3: var(--lesx-palette-zinc450);
+  --gray-4: var(--lesx-palette-zinc400);
+  --gray-5: #514f60;
+  --gray-6: var(--lesx-palette-zinc700);
+  --gray-7: var(--lesx-palette-zinc900);
+  --gray-8: var(--lesx-palette-zinc950);
+  --docs-surface: var(--lesx-palette-zinc900);
+  --docs-action: var(--lesx-palette-zinc100);
+}
+
+/* Color schemes: each one rebuilds the neutrals in OKLCH, keeping Neutral's lightness steps but
+   taking the accent's hue at low chroma, so every surface stays in one color family. The accent
+   becomes the primary, focus ring and action color. (Generated; edit the hue/chroma, not the numbers.) */
+:root[data-theme="light"][data-docs-palette="blue"] {
+  --docs-action: #2563eb;
+  --docs-on-action: #fff;
+  --background: oklch(0.980 0.012 255);
+  --docs-surface: oklch(1.000 0.004 255);
+  --foreground: oklch(0.254 0.012 255);
+  --gray-2: oklch(0.254 0.014 255);
+  --gray-3: oklch(0.485 0.03 255);
+  --gray-4: oklch(0.529 0.03 255);
+  --gray-5: oklch(0.719 0.028 255);
+  --gray-6: oklch(0.919 0.024 255);
+  --gray-7: oklch(0.950 0.018 255);
+  --gray-8: oklch(0.972 0.012 255);
+}
+:root[data-theme="dark"][data-docs-palette="blue"] {
+  --docs-action: #60a5fa;
+  --docs-on-action: var(--lesx-palette-zinc950);
+  --background: oklch(0.205 0.012 255);
+  --docs-surface: oklch(0.254 0.016 255);
+  --foreground: oklch(0.966 0.012 255);
+  --gray-2: oklch(0.899 0.014 255);
+  --gray-3: oklch(0.756 0.03 255);
+  --gray-4: oklch(0.719 0.03 255);
+  --gray-5: oklch(0.436 0.028 255);
+  --gray-6: oklch(0.350 0.024 255);
+  --gray-7: oklch(0.254 0.018 255);
+  --gray-8: oklch(0.205 0.012 255);
+}
+:root[data-theme="light"][data-docs-palette="violet"] {
+  --docs-action: #7c3aed;
+  --docs-on-action: #fff;
+  --background: oklch(0.980 0.012 290);
+  --docs-surface: oklch(1.000 0.004 290);
+  --foreground: oklch(0.254 0.012 290);
+  --gray-2: oklch(0.254 0.014 290);
+  --gray-3: oklch(0.485 0.03 290);
+  --gray-4: oklch(0.529 0.03 290);
+  --gray-5: oklch(0.719 0.028 290);
+  --gray-6: oklch(0.919 0.024 290);
+  --gray-7: oklch(0.950 0.018 290);
+  --gray-8: oklch(0.972 0.012 290);
+}
+:root[data-theme="dark"][data-docs-palette="violet"] {
+  --docs-action: #a78bfa;
+  --docs-on-action: var(--lesx-palette-zinc950);
+  --background: oklch(0.205 0.012 290);
+  --docs-surface: oklch(0.254 0.016 290);
+  --foreground: oklch(0.966 0.012 290);
+  --gray-2: oklch(0.899 0.014 290);
+  --gray-3: oklch(0.756 0.03 290);
+  --gray-4: oklch(0.719 0.03 290);
+  --gray-5: oklch(0.436 0.028 290);
+  --gray-6: oklch(0.350 0.024 290);
+  --gray-7: oklch(0.254 0.018 290);
+  --gray-8: oklch(0.205 0.012 290);
+}
+:root[data-theme="light"][data-docs-palette="green"] {
+  --docs-action: #16a34a;
+  --docs-on-action: #fff;
+  --background: oklch(0.980 0.012 155);
+  --docs-surface: oklch(1.000 0.004 155);
+  --foreground: oklch(0.254 0.012 155);
+  --gray-2: oklch(0.254 0.014 155);
+  --gray-3: oklch(0.485 0.03 155);
+  --gray-4: oklch(0.529 0.03 155);
+  --gray-5: oklch(0.719 0.028 155);
+  --gray-6: oklch(0.919 0.024 155);
+  --gray-7: oklch(0.950 0.018 155);
+  --gray-8: oklch(0.972 0.012 155);
+}
+:root[data-theme="dark"][data-docs-palette="green"] {
+  --docs-action: #4ade80;
+  --docs-on-action: var(--lesx-palette-zinc950);
+  --background: oklch(0.205 0.012 155);
+  --docs-surface: oklch(0.254 0.016 155);
+  --foreground: oklch(0.966 0.012 155);
+  --gray-2: oklch(0.899 0.014 155);
+  --gray-3: oklch(0.756 0.03 155);
+  --gray-4: oklch(0.719 0.03 155);
+  --gray-5: oklch(0.436 0.028 155);
+  --gray-6: oklch(0.350 0.024 155);
+  --gray-7: oklch(0.254 0.018 155);
+  --gray-8: oklch(0.205 0.012 155);
+}
+:root[data-theme="light"][data-docs-palette="amber"] {
+  --docs-action: #d97706;
+  --docs-on-action: #fff;
+  --background: oklch(0.980 0.012 75);
+  --docs-surface: oklch(1.000 0.004 75);
+  --foreground: oklch(0.254 0.012 75);
+  --gray-2: oklch(0.254 0.014 75);
+  --gray-3: oklch(0.485 0.03 75);
+  --gray-4: oklch(0.529 0.03 75);
+  --gray-5: oklch(0.719 0.028 75);
+  --gray-6: oklch(0.919 0.024 75);
+  --gray-7: oklch(0.950 0.018 75);
+  --gray-8: oklch(0.972 0.012 75);
+}
+:root[data-theme="dark"][data-docs-palette="amber"] {
+  --docs-action: #fbbf24;
+  --docs-on-action: var(--lesx-palette-zinc950);
+  --background: oklch(0.205 0.012 75);
+  --docs-surface: oklch(0.254 0.016 75);
+  --foreground: oklch(0.966 0.012 75);
+  --gray-2: oklch(0.899 0.014 75);
+  --gray-3: oklch(0.756 0.03 75);
+  --gray-4: oklch(0.719 0.03 75);
+  --gray-5: oklch(0.436 0.028 75);
+  --gray-6: oklch(0.350 0.024 75);
+  --gray-7: oklch(0.254 0.018 75);
+  --gray-8: oklch(0.205 0.012 75);
+}
+:root[data-theme="light"][data-docs-palette="rose"] {
+  --docs-action: #e11d48;
+  --docs-on-action: #fff;
+  --background: oklch(0.980 0.012 15);
+  --docs-surface: oklch(1.000 0.004 15);
+  --foreground: oklch(0.254 0.012 15);
+  --gray-2: oklch(0.254 0.014 15);
+  --gray-3: oklch(0.485 0.03 15);
+  --gray-4: oklch(0.529 0.03 15);
+  --gray-5: oklch(0.719 0.028 15);
+  --gray-6: oklch(0.919 0.024 15);
+  --gray-7: oklch(0.950 0.018 15);
+  --gray-8: oklch(0.972 0.012 15);
+}
+:root[data-theme="dark"][data-docs-palette="rose"] {
+  --docs-action: #fb7185;
+  --docs-on-action: var(--lesx-palette-zinc950);
+  --background: oklch(0.205 0.012 15);
+  --docs-surface: oklch(0.254 0.016 15);
+  --foreground: oklch(0.966 0.012 15);
+  --gray-2: oklch(0.899 0.014 15);
+  --gray-3: oklch(0.756 0.03 15);
+  --gray-4: oklch(0.719 0.03 15);
+  --gray-5: oklch(0.436 0.028 15);
+  --gray-6: oklch(0.350 0.024 15);
+  --gray-7: oklch(0.254 0.018 15);
+  --gray-8: oklch(0.205 0.012 15);
+}
+
+:root[data-theme] {
+  --popover-background: var(--docs-surface);
+  --code-background: var(--docs-surface);
+  --primary: var(--docs-action);
+  --primary-foreground: var(--docs-on-action, var(--docs-surface));
+  --ring: var(--docs-action);
+  --lesx-color-background: var(--background);
+  --lesx-color-surface: var(--docs-surface);
+  --lesx-color-foreground: var(--foreground);
+  --lesx-color-primary: var(--docs-action);
+  --lesx-color-on-primary: var(--docs-on-action, var(--docs-surface));
+  --lesx-color-focus: var(--docs-action);
+  --lesx-color-border: var(--border);
+  --lesx-color-muted: var(--gray-3);
+  --lesx-color-control: var(--gray-4);
+  --destructive: var(--docs-action);
+}
+
+:root :is(.starlight-aside, .sl-badge) {
+  filter: grayscale(1);
+}
+
+[data-slot="layout"]
+  > header
+  :is(button.lesx-button[data-open-modal], a.lesx-button[rel="me"]) {
+  position: relative;
+  inline-size: var(--docs-header-button-width);
+  block-size: var(--docs-header-button-width);
+  --lesx-icon-button-size: var(--docs-header-button-width);
+  padding: 0;
+}
+
+[data-slot="layout"]
+  > header
+  button.lesx-button[data-open-modal]
+  > :is(span, kbd) {
+  display: none !important;
+}
+
+[data-slot="layout"] > header button.lesx-button[data-open-modal] > kbd {
+  visibility: hidden;
+}
+
+[data-slot="layout"]
+  > header
+  :is(button.lesx-button[data-open-modal], a.lesx-button[rel="me"])
+  > svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+html,
+body {
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: auto;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-5) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gray-5) 70%, transparent);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-4);
+}
+
+.sl-markdown-content :is(a.lesx-button, .lesx-tabs-tab) {
+  text-decoration: none;
+}
+
+.lesx-docs-tabs {
+  width: 100%;
+  min-width: 0;
+}
+
+.lesx-docs-tab-panel {
+  min-width: 0;
+  margin-block-start: 1rem;
+}
+
+.lesx-code-block {
+  position: relative;
+}
+
+/* The page spacing belongs to the wrapper, so the copy button can sit in the block's own corner. */
+.sl-markdown-content .lesx-code-block > .expressive-code {
+  margin-block: 0 !important;
+}
+
+.lesx-code-copy {
+  position: absolute;
+  margin: 0 !important; /* Starlight's `* + *` spacing would push it down */
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.625rem;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.lesx-icon-button.lesx-copy-icon {
+  padding: 0;
+}
+
+.lesx-code-block[data-single-line] > .lesx-code-copy {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.lesx-icon-button.lesx-copy-icon svg {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+
+.lesx-code-block:is(:hover, :focus-within) .lesx-code-copy {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .lesx-code-copy { opacity: 1; }
+}
+
+/* Framework-specific snippets follow the sidebar's framework select. */
+html[data-framework="react"] [data-fw]:not([data-fw="react"]),
+html[data-framework="vue"] [data-fw]:not([data-fw="vue"]),
+html[data-framework="svelte"] [data-fw]:not([data-fw="svelte"]),
+html[data-framework="web"] [data-fw]:not([data-fw="web"]) {
+  display: none;
+}
+
+/* Lucode styles every `header` (unlayered: sticky + page background); keep Lesx's sidebar header plain. */
+.lesx-sidebar > :is(.lesx-sidebar-header, .lesx-sidebar-footer) {
+  position: static !important;
+  background: none !important;
+}
+
+/* "On this page" (and any in-page anchor) scrolls smoothly; instant for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html:has(.lesx-sheet-panel[data-open]) {
+  overscroll-behavior: none;
+}
+
+/* Wordmark: the logo is white on transparent, so it's used as a mask filled with the text color
+   and works in both themes. The site title text stays for screen readers. */
+.site-title .title-text {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--docs-logo-height, 1.25rem) * 1792 / 610);
+  height: var(--docs-logo-height, 1.25rem);
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.site-title .title-text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  -webkit-mask: url("/logo.png") center / contain no-repeat;
+  mask: url("/logo.png") center / contain no-repeat;
+}

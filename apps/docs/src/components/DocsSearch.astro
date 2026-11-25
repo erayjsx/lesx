@@ -1,0 +1,201 @@
+---
+// Site search in the CommandMenu design. Results come from Pagefind, which exists only in
+// built output (`astro build` / preview); `astro dev` shows the suggestions and a note.
+import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+
+const icon = (glyph: typeof Search, size = 16) => renderIcon(glyph, { size });
+const filters = [["all", "All"], ["components", "Components"], ["guides", "Guides"]] as const;
+const suggested = [
+  ["Quick Start", "Every component at a glance.", "/guides/quick-start/"],
+  ["Installation", "Add Lesx to your project.", "/guides/installation/"],
+  ["Dialog", "A modal that opens as a bottom sheet on phones.", "/components/dialog/"],
+  ["Theming", "Colors, radius and dark mode.", "/customization/theming/"],
+] as const;
+---
+
+<ui-dialog class="docs-search" presentation="auto" close-on-outside-press data-docs-search>
+  <ui-dialog-trigger>
+    <button type="button" class={buttonClass({ variant: "quiet", size: "md" }, "lesx-icon-button")} data-open-modal aria-label="Search" title="Search (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" set:html={icon(Search)} />
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop class="lesx-dialog-backdrop" hidden></ui-dialog-backdrop>
+  <ui-dialog-content class="lesx-dialog lesx-command-panel" initial-focus=".lesx-command-input" hidden>
+    <ui-dialog-title class="lesx-command-sr-only">Search the docs</ui-dialog-title>
+    <div class="lesx-command">
+      <div class="lesx-command-heading">
+        <span class="lesx-command-search-icon" set:html={icon(Search, 20)} />
+        <input
+          class="lesx-command-input"
+          type="text"
+          enterkeyhint="go"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="docs-search-results"
+          aria-autocomplete="list"
+          aria-label="Search the docs"
+          placeholder="What are you searching for?"
+          autocomplete="off"
+          spellcheck="false"
+          data-search-input
+        />
+        <ui-dialog-close><button type="button" class="lesx-kbd" aria-label="Close search">esc</button></ui-dialog-close>
+      </div>
+      <div class="lesx-command-filters" role="group" aria-label="Filter results">
+        {filters.map(([value, text], index) => (
+          <button type="button" class="lesx-command-filter" data-filter={value} aria-pressed={index === 0 ? "true" : "false"}>{text}</button>
+        ))}
+      </div>
+      <div class="lesx-command-list" id="docs-search-results" role="listbox" aria-label="Results" data-search-results>
+        <span class="lesx-command-group-label" data-search-label>Suggested</span>
+        <div data-search-items>
+          {suggested.map(([title, description, href]) => (
+            <a class="lesx-command-item" role="option" href={href} data-search-item>
+              <span class="lesx-command-item-icon" set:html={icon(FileText)} />
+              <span class="lesx-command-item-text">
+                <span class="lesx-command-item-title">{title}</span>
+                <span class="lesx-command-item-description">{description}</span>
+              </span>
+              <kbd class="lesx-kbd" aria-hidden="true" set:html={icon(CornerDownLeft, 14)} />
+            </a>
+          ))}
+        </div>
+        <p class="lesx-command-empty" data-search-empty hidden></p>
+      </div>
+      <div class="lesx-command-footer" aria-hidden="true">
+        <span class="lesx-command-hint"><kbd class="lesx-kbd" set:html={icon(ArrowUp, 12)} /><kbd class="lesx-kbd" set:html={icon(ArrowDown, 12)} /> Navigate</span>
+        <span class="lesx-command-hint"><kbd class="lesx-kbd" set:html={icon(CornerDownLeft, 12)} /> Open</span>
+        <span class="lesx-command-footer-end">Lesx docs</span>
+      </div>
+    </div>
+  </ui-dialog-content>
+</ui-dialog>
+
+<template data-search-item-template>
+  <a class="lesx-command-item" role="option" data-search-item>
+    <span class="lesx-command-item-icon" set:html={icon(FileText)} />
+    <span class="lesx-command-item-text">
+      <span class="lesx-command-item-title"></span>
+      <span class="lesx-command-item-description"></span>
+    </span>
+    <kbd class="lesx-kbd" aria-hidden="true" set:html={icon(CornerDownLeft, 14)} />
+  </a>
+</template>
+
+<script>
+  import "lesx/web/dialog";
+  import type { UiDialogElement } from "lesx/web/dialog";
+
+  type Result = { url: string; meta: { title?: string }; excerpt: string };
+  type Pagefind = { search: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] }> };
+
+  const dialog = document.querySelector<UiDialogElement>("[data-docs-search]")!;
+  const input = dialog.querySelector<HTMLInputElement>("[data-search-input]")!;
+  const items = dialog.querySelector<HTMLElement>("[data-search-items]")!;
+  const label = dialog.querySelector<HTMLElement>("[data-search-label]")!;
+  const empty = dialog.querySelector<HTMLElement>("[data-search-empty]")!;
+  const template = document.querySelector<HTMLTemplateElement>("[data-search-item-template]")!;
+  const suggestions = items.innerHTML;
+  let filter = "all";
+  let active = 0;
+  let pagefind: Promise<Pagefind | null> | undefined;
+
+  // Built sites serve /pagefind/pagefind.js; in `astro dev` it 404s and search is unavailable.
+  const loadPagefind = () => (pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`).catch(() => null));
+
+  const options = () => [...items.querySelectorAll<HTMLAnchorElement>("[data-search-item]")];
+  const highlight = (index: number) => {
+    const list = options();
+    active = Math.max(0, Math.min(index, list.length - 1));
+    list.forEach((option, i) => {
+      option.id ||= `docs-search-option-${i}`;
+      option.toggleAttribute("data-highlighted", i === active);
+      option.ariaSelected = String(i === active);
+    });
+    const current = list[active];
+    if (current) {
+      input.setAttribute("aria-activedescendant", current.id);
+      current.scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+  };
+
+  const section = (url: string) => (url.includes("/components/") ? "components" : url.includes("/guides/") ? "guides" : "other");
+  const show = (results: Result[], message = "") => {
+    items.replaceChildren(...results.filter((r) => filter === "all" || section(r.url) === filter).map((r) => {
+      const option = template.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+      option.href = r.url;
+      option.querySelector(".lesx-command-item-title")!.textContent = r.meta.title ?? r.url;
+      // Pagefind excerpts are built from our own pages; only its <mark> tags are kept.
+      const excerpt = option.querySelector(".lesx-command-item-description")!;
+      excerpt.innerHTML = r.excerpt.replace(/<(?!\/?mark>)[^>]*>/g, "");
+      return option;
+    }));
+    empty.hidden = items.children.length > 0;
+    empty.textContent = message || "No results found.";
+    highlight(0);
+  };
+
+  let run = 0;
+  const search = async () => {
+    const query = input.value.trim();
+    const id = ++run;
+    if (!query) {
+      label.textContent = "Suggested";
+      items.innerHTML = suggestions;
+      for (const option of options()) option.hidden = filter !== "all" && section(option.getAttribute("href")!) !== filter;
+      empty.hidden = true;
+      highlight(0);
+      return;
+    }
+    label.textContent = "Results";
+    const engine = await loadPagefind();
+    if (id !== run) return;
+    if (!engine) return show([], "Search works in the built site (astro build, then preview).");
+    const { results } = await engine.search(query);
+    const data = await Promise.all(results.slice(0, 10).map((r) => r.data()));
+    if (id === run) show(data);
+  };
+
+  let timer: ReturnType<typeof setTimeout>;
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") { event.preventDefault(); highlight(active + 1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); highlight(active - 1); }
+    else if (event.key === "Enter") { const current = options().filter((o) => !o.hidden)[active] ?? options()[active]; if (current) { event.preventDefault(); location.href = current.href; } }
+  });
+  items.addEventListener("pointermove", (event) => {
+    const option = (event.target as HTMLElement).closest<HTMLAnchorElement>("[data-search-item]");
+    if (option) highlight(options().indexOf(option));
+  });
+
+  dialog.querySelector(".lesx-command-filters")!.addEventListener("click", (event) => {
+    const chip = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+    if (!chip) return;
+    filter = chip.dataset.filter!;
+    for (const other of dialog.querySelectorAll("[data-filter]")) other.setAttribute("aria-pressed", String(other === chip));
+    search();
+    input.focus();
+  });
+
+  dialog.addEventListener("openchange", () => {
+    if (dialog.open) { loadPagefind(); highlight(0); }
+  });
+
+  // Ctrl/Cmd+K opens search from anywhere.
+  document.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      dialog.open = true;
+    }
+  });
+</script>
+
+<style>
+  .docs-search :global(.lesx-command-item) { text-decoration: none; }
+  .docs-search :global(.lesx-command-item-description mark) {
+    background: none;
+    color: var(--lesx-color-foreground);
+    font-weight: 600;
+  }
+  .docs-search :global(.lesx-command-group-label) { display: block; }
+  .docs-search :global([data-search-items]) { display: grid; }
+</style>

@@ -1,0 +1,137 @@
+---
+title: Table
+description: Display tabular data with optional sortable columns.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Preview from "../../../components/CatalogData.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+export const tableMarkup = `<lesx-table tabindex="0" role="region" aria-label="Monthly usage table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><button type="button" data-sort="text">Team</button></th>
+        <th scope="col"><button type="button" data-sort="text">Plan</button></th>
+        <th scope="col" data-align="end"><button type="button" data-sort="number">Requests</button></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Design</th>
+        <td>Team</td>
+        <td data-align="end" data-sort-value="1280">1,280</td>
+      </tr>
+      <tr>
+        <th scope="row">Platform</th>
+        <td>Enterprise</td>
+        <td data-align="end">320</td>
+      </tr>
+      <tr>
+        <th scope="row">Support</th>
+        <td>Team</td>
+        <td data-align="end">80</td>
+      </tr>
+    </tbody>
+  </table>
+</lesx-table>`;
+
+export const indent = (code, spaces) =>
+  code.split("\n").map((line) => " ".repeat(spaces) + line).join("\n");
+
+export const tableComponent = tableMarkup.replaceAll("lesx-table", "Table");
+
+export const tableExamples = [
+  {
+    framework: "react",
+    lang: "tsx",
+    code: `import { Table } from "lesx/react";
+import "lesx/styles";
+
+export function UsageTable() {
+  return (
+${indent(tableComponent.replace('tabindex="0"', 'tabIndex={0}'), 4)}
+  );
+}`,
+  },
+  {
+    framework: "vue",
+    lang: "vue",
+    code: `<script setup lang="ts">
+  import { Table } from "lesx/vue";
+  import "lesx/styles";
+</script>
+
+<template>
+${indent(tableComponent.replace('tabindex="0"', ':tabindex="0"'), 2)}
+</template>`,
+  },
+  {
+    framework: "svelte",
+    lang: "svelte",
+    code: `<script lang="ts">
+  import { Table } from "lesx/svelte";
+  import "lesx/styles";
+</script>
+
+${tableComponent.replace('tabindex="0"', 'tabindex={0}')}`,
+  },
+  {
+    framework: "web",
+    lang: "html",
+    code: `<script type="module">
+  import "lesx/web/table";
+  import "lesx/styles";
+</script>
+
+${tableMarkup}`,
+  },
+];
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="table" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Place a button in each sortable column header. Use `data-sort="text"` for names and `data-sort="number"` for quantities. For formatted values such as `1,280`, set the raw number with `data-sort-value="1280"`. Select a header to sort ascending, select it again for descending, then select it a third time to restore the original order. The arrow and `aria-sort` appear only on the sorted column. The scroll region can receive keyboard focus.
+
+{tableExamples.map(({ framework, lang, code }) => (
+  <div data-fw={framework}>
+    <Code lang={lang} code={code} />
+  </div>
+))}
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+### Surface
+
+Use `variant="surface"` on `<Table>` or `data-variant="surface"` on `<lesx-table>` to give the wrapper and headers a shared background.
+
+<Preview component="table" tableVariant="surface" />
+
+### Row options
+
+| Option | React and Svelte | Vue | Web |
+| --- | --- | --- | --- |
+| Alternating rows | `striped` | `:striped="true"` | `data-striped` |
+| Compact spacing | `density="compact"` | `density="compact"` | `data-density="compact"` |
+| Sticky header | `stickyHeader` | `:sticky-header="true"` | `data-sticky-header` |
+
+The inner table uses native HTML attributes in every framework. Use `data-align="end"` on numeric headers and cells.
+
+For an empty table, place a cell with `data-empty` and a `colspan` spanning all columns in the body. Sorting supports a single header row and sorts each `tbody` independently.

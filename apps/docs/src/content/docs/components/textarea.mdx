@@ -1,0 +1,42 @@
+---
+title: Textarea
+description: Collect a multiline value in a resizable field.
+---
+
+import Preview from "../../../components/FormPreview.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="textarea" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Use Field and FieldLabel for an accessible label. The shared stylesheet enables vertical resizing.
+
+```ts
+import "lesx/web/field";
+import "lesx/web/textarea";
+import "lesx/styles";
+```
+
+```html
+<ui-field name="message">
+  <ui-field-label>Message</ui-field-label>
+  <ui-textarea><textarea rows="3"></textarea></ui-textarea>
+</ui-field>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>

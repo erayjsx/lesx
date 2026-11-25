@@ -1,0 +1,51 @@
+---
+title: Tooltip
+description: Show a short hint on hover or keyboard focus.
+---
+
+import Preview from "../../../components/CatalogOverlays.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="tooltip" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Keep tooltip content brief and use a meaningful label on the trigger.
+
+```ts
+import "lesx/web/tooltip";
+import "lesx/styles";
+```
+
+```html
+<ui-tooltip>
+  <ui-tooltip-trigger>
+    <button type="button" class="lesx-button lesx-button--quiet lesx-button--md">
+      Tooltip
+    </button>
+  </ui-tooltip-trigger>
+  <ui-tooltip-content side-offset="6" hidden="true">
+    This action is available from Settings.
+  </ui-tooltip-content>
+</ui-tooltip>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Use the tooltip as a description for a named trigger or set `type="label"` when the tooltip names the trigger.

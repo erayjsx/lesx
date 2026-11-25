@@ -1,0 +1,47 @@
+---
+title: IconButton
+description: Use a compact square button for an icon action.
+---
+
+import ButtonExtras from "../../../components/ButtonExtras.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<ButtonExtras kind="icon" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+IconButton accepts the same sizes and variants as Button. Name the action with `aria-label` and hide decorative icons from assistive technology.
+
+```tsx
+import { IconButton } from "lesx/react";
+import "lesx/styles";
+
+<IconButton variant="quiet" size="sm" aria-label="Search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m16 16 4 4" />
+  </svg>
+</IconButton>
+```
+
+In HTML, use the Button markup and add `lesx-icon-button` to the native button.
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Use `sm`, `md` or `lg` with any [Button variant](/components/button/#variants-and-sizes).

@@ -1,0 +1,32 @@
+---
+title: Lesx UI
+description: A shared UI design system for React, Vue, Svelte, and Web Components.
+template: splash
+hero:
+  tagline: One system. Every framework.
+  image:
+    file: ../../assets/houston.webp
+  actions:
+    - text: Quick Start
+      link: /guides/quick-start/
+      icon: right-arrow
+    - text: Installation
+      link: /guides/installation/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Get started
+
+<CardGrid stagger>
+  <Card title="Install Lesx" icon="open-book">
+    Set up Lesx for your framework. [Installation](/guides/installation/)
+  </Card>
+  <Card title="Browse components" icon="list-format">
+    Explore live previews and usage examples. [Quick Start](/guides/quick-start/)
+  </Card>
+  <Card title="Customize the theme" icon="setting">
+    Set the corner radius and override design tokens. [Theming](/customization/theming/)
+  </Card>
+</CardGrid>

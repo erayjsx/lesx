@@ -1,0 +1,18 @@
+{
+  "name": "react-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "lesx": "workspace:^"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

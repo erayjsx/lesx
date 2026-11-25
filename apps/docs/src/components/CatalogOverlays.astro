@@ -1,0 +1,119 @@
+---
+import { buttonClass, dialogCloseIcon } from "lesx/styles";
+import { X, renderIcon } from "lesx/icons";
+import illustration from "../assets/modal-feature.png";
+import LesxPreview from "./LesxPreview.astro";
+import DialogExample from "./DialogExample.astro";
+import ToastRegion from "./ToastRegion.astro";
+import CommandMenuExample from "./CommandMenuExample.astro";
+
+const quiet = buttonClass({ variant: "quiet" });
+const primary = buttonClass();
+
+interface Props {
+  component?: string;
+  sheetVariant?: "compact" | "expandable";
+  sheetBackdrop?: "normal" | "blur";
+}
+
+const { component, sheetVariant = "compact", sheetBackdrop = "normal" } = Astro.props;
+const expandable = sheetVariant === "expandable";
+const points = expandable ? "0.35,0.6,0.8" : "0.35";
+const label = expandable ? "Expandable sheet" : "Compact sheet";
+const show = (...names: string[]) => !component || names.includes(component);
+---
+
+<LesxPreview label="Dialogs, popups, and notifications">
+  <div class="actions">
+    {show("popup") && (
+    <ui-popover>
+      <ui-popover-trigger><button type="button" class={quiet}>Popup</button></ui-popover-trigger>
+      <ui-popover-content class="lesx-popup-content" hidden>
+        <div class="lesx-popup-body">
+          <ui-popover-title class="lesx-popup-title">Newsletter</ui-popover-title>
+          <ui-popover-description class="lesx-popup-description">Get a monthly note about product updates.</ui-popover-description>
+        </div>
+        <div class="lesx-popup-actions"><ui-popover-close><button type="button" class={quiet}>Close newsletter</button></ui-popover-close></div>
+      </ui-popover-content>
+    </ui-popover>
+    )}
+
+    {show("tooltip") && (
+    <ui-tooltip>
+      <ui-tooltip-trigger><button type="button" class={quiet}>Tooltip</button></ui-tooltip-trigger>
+      <ui-tooltip-content class="lesx-tooltip" side-offset="6" hidden>This action is available from Settings.</ui-tooltip-content>
+    </ui-tooltip>
+    )}
+
+    {show("dialog") && (
+    <>
+      <DialogExample kind="confirm" sheet />
+      <DialogExample kind="media" sheet />
+    </>
+    )}
+
+    {show("command-menu") && <CommandMenuExample />}
+
+    {show("sheet") && (
+    <ui-drawer side="bottom" modal="true" driver="pointer" container="body" snap-points={points} data-lesx-sheet>
+      <ui-drawer-trigger><button type="button" class={quiet}>{label}</button></ui-drawer-trigger>
+      <ui-drawer-backdrop class:list={["lesx-sheet-backdrop", { "lesx-sheet-backdrop--blur": sheetBackdrop === "blur" }]} hidden></ui-drawer-backdrop>
+      <ui-drawer-content class="lesx-sheet-panel" hidden>
+        {expandable ? (
+          <ui-drawer-handle>
+            <button type="button" class="lesx-sheet-handle" aria-label="Resize sheet"></button>
+          </ui-drawer-handle>
+        ) : <span class="lesx-sheet-handle" aria-hidden="true"></span>}
+        <div class="lesx-sheet-header">
+          <ui-drawer-title class="lesx-sheet-title">{label}</ui-drawer-title>
+          <ui-drawer-description class="lesx-sheet-description">Browse workspace settings.</ui-drawer-description>
+        </div>
+        <div class="lesx-sheet-body">
+          <p>{expandable ? "Drag the handle to resize the panel." : "Swipe down to close the panel."}</p>
+        </div>
+        <div class="lesx-sheet-actions">
+          <ui-drawer-close><button type="button" class={quiet}>Close sheet</button></ui-drawer-close>
+        </div>
+      </ui-drawer-content>
+    </ui-drawer>
+    )}
+
+    {show("toast") && (
+    <ui-button><button type="button" class={quiet} data-add-toast>Add toast</button></ui-button>
+    )}
+  </div>
+
+    {show("toast", "command-menu") && <ToastRegion />}
+</LesxPreview>
+
+<script>
+  import "lesx/web/button";
+  import "lesx/web/command-menu";
+  import "lesx/web/dialog";
+  import "lesx/web/sheet";
+  import "lesx/web/popup";
+  import "lesx/web/tooltip";
+  import { toast } from "lesx/web/toast";
+  import type { UiCommandElement } from "lesx/web/command";
+  import type { UiDialogElement } from "lesx/web/dialog";
+  import type { UiDrawerElement } from "lesx/web/sheet";
+
+  await customElements.whenDefined("ui-drawer");
+  for (const sheet of document.querySelectorAll<UiDrawerElement>("[data-lesx-sheet]")) {
+    sheet.physics = { dampingRatio: 1, momentumDampingRatio: 1 };
+  }
+
+  document.querySelector("[data-add-toast]")?.addEventListener("click", () => {
+    toast("Preferences saved", { description: "Your changes are ready to use." });
+  });
+
+  document.querySelector<UiCommandElement>("[data-command-list]")?.addEventListener("action", (event) => {
+    const dialog = document.querySelector<UiDialogElement>("[data-command-dialog]");
+    if (dialog) dialog.open = false;
+    toast(String(event.detail.value));
+  });
+</script>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+</style>

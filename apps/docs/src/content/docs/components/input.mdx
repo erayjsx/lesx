@@ -1,0 +1,102 @@
+---
+title: Input
+description: Collect a short text value in three sizes and variants, with icons, a clear button or a floating label.
+---
+
+import Example from "../../../components/Example.astro";
+import InputExample from "../../../components/InputExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+Size and variant are attributes on the input (or on its group): `data-size` and `data-variant`. They work the same in React, Vue, Svelte and HTML.
+
+## Install
+
+<ComponentInstall />
+
+## Sizes
+
+<Example label="Input sizes" lang="html" code={`
+<ui-input><input data-size="sm" placeholder="Size sm" /></ui-input>
+<ui-input><input placeholder="Size md" /></ui-input>
+<ui-input><input data-size="lg" placeholder="Size lg" /></ui-input>`}>
+  <InputExample kind="sizes" />
+</Example>
+
+## Variants
+
+`outline` is the default. `filled` uses a soft fill and shows the border on focus; `underline` keeps only the bottom line.
+
+<Example label="Input variants" lang="html" code={`
+<ui-input><input placeholder="Outline" /></ui-input>
+<ui-input><input data-variant="filled" placeholder="Filled" /></ui-input>
+<ui-input><input data-variant="underline" placeholder="Underline" /></ui-input>`}>
+  <InputExample kind="variants" />
+</Example>
+
+## Icon and clear button
+
+Wrap the input in `ui-input-group` with `lesx-input-group`: the group draws the frame, takes `data-size` and `data-variant`, and holds icons and a clear button. The clear button hides itself while the input is empty.
+
+<Example label="Input with icon and clear button" lang="html" code={`
+<ui-input-group>
+  <span class="lesx-input-icon"><!-- search icon --></span>
+  <ui-input><input placeholder="Search components" /></ui-input>
+  <ui-input-clear>
+    <button type="button" aria-label="Clear search"><!-- x icon --></button>
+  </ui-input-clear>
+</ui-input-group>
+
+<ui-input-group data-variant="filled" data-size="lg">
+  <span class="lesx-input-icon"><!-- mail icon --></span>
+  <ui-input><input type="email" placeholder="you@example.com" /></ui-input>
+</ui-input-group>`}>
+  <InputExample kind="group" />
+</Example>
+
+## Invalid and disabled
+
+Set `aria-invalid="true"` (or mark the field `invalid`) for the danger border, and show the message in `ui-field-error`. Disabled inputs fade and block the pointer.
+
+<Example label="Invalid and disabled inputs" lang="html" code={`
+<ui-field name="handle" invalid>
+  <ui-field-label>Username</ui-field-label>
+  <ui-input><input value="ab" aria-invalid="true" /></ui-input>
+  <ui-field-error match>Use at least 3 characters.</ui-field-error>
+</ui-field>
+
+<ui-input><input placeholder="Disabled" disabled /></ui-input>`}>
+  <InputExample kind="states" />
+</Example>
+
+## Floating label
+
+The label sits inside the empty input and moves up when it has focus or a value.
+
+<Example label="Floating label input" lang="html" code={`
+<ui-field class="lesx-field lesx-input-floating" name="email">
+  <ui-field-label>Email</ui-field-label>
+  <ui-input><input type="email" placeholder=" " /></ui-input>
+</ui-field>`}>
+  <InputExample kind="floating" />
+</Example>
+
+## Notched label
+
+A second floating style: the label rests inside the empty input and, on focus or with a value, shrinks onto the top border, cutting it. The input keeps its height. Use `lesx-input-notched` instead of `lesx-input-floating`.
+
+<Example label="Notched label input" lang="html" code={`
+<ui-field class="lesx-field lesx-input-notched" name="name">
+  <ui-field-label>Full name</ui-field-label>
+  <ui-input><input placeholder=" " /></ui-input>
+</ui-field>`}>
+  <InputExample kind="notched" />
+</Example>
+
+## Attributes
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `data-variant` | `"outline" \| "filled" \| "underline"` | `"outline"` |
+| `aria-invalid` | `"true"` | |
+| `disabled` | boolean | |

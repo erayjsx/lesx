@@ -1,0 +1,27 @@
+---
+import { buttonClass, dialogCloseIcon } from "lesx/styles";
+---
+
+<!-- One region per page. Empty action/close buttons are filled from toast({ action, cancel })
+     and hidden when a toast has none; the X keeps its icon. -->
+<ui-toast-region class="lesx-toast-stack" aria-label="Notifications" data-docs-toasts>
+  <template>
+    <ui-toast class="lesx-toast">
+      <div class="lesx-toast-body">
+        <ui-toast-title></ui-toast-title>
+        <ui-toast-description></ui-toast-description>
+        <div class="lesx-toast-actions">
+          <ui-toast-close><button type="button" class={buttonClass({ variant: "quiet", size: "sm" })}></button></ui-toast-close>
+          <ui-toast-action><button type="button" class={buttonClass({ size: "sm" })}></button></ui-toast-action>
+        </div>
+      </div>
+      <ui-toast-close>
+        <button type="button" class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-toast-close")} aria-label="Dismiss notification" set:html={dialogCloseIcon} />
+      </ui-toast-close>
+    </ui-toast>
+  </template>
+</ui-toast-region>
+
+<script>
+  import "lesx/web/toast";
+</script>

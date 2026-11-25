@@ -1,0 +1,48 @@
+---
+title: Switch
+description: Turn an individual setting on or off.
+---
+
+import Preview from "../../../components/FormPreview.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="switch" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Keep the accessible label the same in both states. Set `data-size` to `sm` or `lg` on the switch field to change its size.
+
+```ts
+import "lesx/web/field";
+import "lesx/web/switch";
+import "lesx/styles";
+```
+
+```html
+<ui-field class="lesx-switch-field" name="alerts">
+  <ui-field-label class="lesx-switch-label">Enable alerts</ui-field-label>
+  <ui-switch>
+    <ui-switch-thumb></ui-switch-thumb>
+  </ui-switch>
+</ui-field>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>
+
+## Variants
+
+Use `data-size="sm"`, `"md"` or `"lg"` on the switch field.

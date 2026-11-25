@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  tabs: readonly (readonly [value: string, label: string])[];
+}
+
+const { label, tabs } = Astro.props;
+---
+
+<ui-tabs-list size="md" class="lesx-tabs-list" aria-label={label}>
+  <ui-tabs-indicator class="lesx-tabs-indicator"></ui-tabs-indicator>
+  {tabs.map(([value, text]) => (
+    <ui-tabs-tab size="md" value={value}><button type="button" class="lesx-tabs-tab">{text}</button></ui-tabs-tab>
+  ))}
+</ui-tabs-list>
+
+<script>
+  import "lesx/web/tabs";
+</script>

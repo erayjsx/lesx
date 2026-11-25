@@ -1,0 +1,74 @@
+---
+import { Check, ChevronDown, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+import { frameworkIcons, frameworks } from "../frameworks";
+---
+
+
+<div class="framework-select">
+<ui-menu data-framework-menu>
+  <ui-menu-trigger>
+    <button type="button" class={buttonClass({ variant: "quiet", size: "md" }, "lesx-menu-trigger framework-trigger")} aria-label="Framework">
+      <span class="fw-icon" data-framework-icon set:html={frameworkIcons.react} />
+      <span data-framework-label>React</span>
+      <span class="lesx-menu-chevron" aria-hidden="true" set:html={renderIcon(ChevronDown, { size: 14 })} />
+    </button>
+  </ui-menu-trigger>
+  <ui-menu-content class="lesx-menu-content framework-options" side-offset="6" align="start" hidden>
+    {frameworks.map(([value, text]) => (
+      <ui-menu-item value={value} data-framework-option={value}>
+        <span class="fw-name"><span class="fw-icon" set:html={frameworkIcons[value]} />{text}</span>
+        <span class="check" aria-hidden="true" set:html={renderIcon(Check, { size: 14 })} />
+      </ui-menu-item>
+    ))}
+  </ui-menu-content>
+</ui-menu>
+</div>
+
+<script>
+  import "lesx/web/menu";
+  import { frameworkIcons, frameworks, type Framework } from "../frameworks";
+
+  const menu = document.querySelector<HTMLElement>("[data-framework-menu]");
+  const label = menu?.querySelector("[data-framework-label]");
+  const iconSlot = menu?.querySelector("[data-framework-icon]");
+  const show = (value: string) => {
+    if (label) label.textContent = frameworks.find(([fw]) => fw === value)?.[1] ?? "React";
+    if (iconSlot) iconSlot.innerHTML = frameworkIcons[value as Framework] ?? frameworkIcons.react;
+    for (const option of menu?.querySelectorAll<HTMLElement>("[data-framework-option]") ?? []) {
+      option.toggleAttribute("data-current", option.dataset.frameworkOption === value);
+    }
+  };
+  show(document.documentElement.dataset.framework ?? "react");
+  menu?.addEventListener("action", (event) => {
+    const value = String((event as CustomEvent<{ value: unknown }>).detail.value);
+    document.documentElement.dataset.framework = value;
+    try { localStorage.setItem("lesx-docs-framework", value); } catch {}
+    show(value);
+  });
+</script>
+
+<style>
+  /* A thin divider separates the picker from the site nav. */
+  .framework-select { display: flex; align-items: center; flex: none; gap: 0.75rem; margin-inline-start: 0.75rem; }
+  .framework-select::before { content: ""; width: 1px; height: 1rem; background: var(--lesx-color-border); }
+  .framework-trigger { gap: 0.375rem; padding-inline: 0.625rem 0.5rem; }
+  @media (max-width: 767px) {
+    .framework-select { margin-inline-start: 0.375rem; }
+    .framework-select::before,
+    .framework-trigger [data-framework-label],
+    .framework-trigger .lesx-menu-chevron { display: none; }
+    .framework-trigger {
+      justify-content: center;
+      inline-size: var(--docs-header-button-width);
+      padding: 0;
+    }
+  }
+  .framework-trigger .lesx-menu-chevron { display: inline-flex; color: var(--lesx-color-muted); }
+  .framework-options { min-width: 12rem; }
+  .framework-options ui-menu-item { justify-content: space-between; }
+  .fw-icon { display: inline-flex; flex: none; }
+  .fw-name { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .check { visibility: hidden; }
+  [data-current] .check { visibility: visible; }
+</style>

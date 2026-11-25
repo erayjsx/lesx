@@ -1,0 +1,72 @@
+---
+import { ChevronDown, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+
+interface Props {
+  kind?: "account" | "share";
+}
+
+const { kind = "account" } = Astro.props;
+const chevron = renderIcon(ChevronDown, { size: 14 });
+---
+
+<ui-popover>
+  <ui-popover-trigger>
+    <button type="button" class={buttonClass({ variant: "quiet" }, "lesx-menu-trigger")}>
+      {kind === "account" ? "Account" : "Share"}
+      <span class="lesx-menu-chevron" set:html={chevron} />
+    </button>
+  </ui-popover-trigger>
+  <ui-popover-content class="lesx-dropdown-content" side-offset="6" hidden>
+    {kind === "account" ? (
+      <>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">AL</span>
+          <div>
+            <ui-popover-title class="lesx-dropdown-title">Ada Lovelace</ui-popover-title>
+            <ui-popover-description class="lesx-dropdown-description">ada@example.com · Pro plan</ui-popover-description>
+          </div>
+        </div>
+        <div class="lesx-dropdown-separator" role="separator"></div>
+        <div class="usage">
+          <span>Storage</span><span>7.2 of 10 GB</span>
+          <progress max="10" value="7.2" aria-label="Storage used"></progress>
+        </div>
+        <div class="lesx-dropdown-actions">
+          <ui-popover-close><button type="button" class={buttonClass({ variant: "quiet", size: "sm" })}>Sign out</button></ui-popover-close>
+          <ui-popover-close><button type="button" class={buttonClass({ size: "sm" })}>Upgrade</button></ui-popover-close>
+        </div>
+      </>
+    ) : (
+      <>
+        <ui-popover-title class="lesx-dropdown-title">Share this page</ui-popover-title>
+        <ui-popover-description class="lesx-dropdown-description">Anyone with the link can view it.</ui-popover-description>
+        <div class="link">
+          <input class="lesx-input" readonly value="https://lesx.dev/p/8f2a" aria-label="Page link" />
+        </div>
+        <div class="lesx-dropdown-actions">
+          <ui-popover-close><button type="button" class={buttonClass({ variant: "quiet", size: "sm" })}>Cancel</button></ui-popover-close>
+          <ui-popover-close><button type="button" class={buttonClass({ size: "sm" })}>Copy link</button></ui-popover-close>
+        </div>
+      </>
+    )}
+  </ui-popover-content>
+</ui-popover>
+
+<script>
+  import "lesx/web/button";
+  import "lesx/web/dropdown";
+</script>
+
+<style>
+  .profile { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar {
+    display: grid; place-items: center; flex: none;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--lesx-color-control); font-size: 0.75rem; font-weight: 600;
+  }
+  .usage { display: grid; grid-template-columns: 1fr auto; gap: 0.375rem; font-size: 0.8125rem; color: var(--lesx-color-muted); }
+  .usage progress { grid-column: 1 / -1; width: 100%; height: 0.375rem; accent-color: var(--lesx-color-primary); }
+  .link { margin-block-start: 0.75rem; }
+  .link input { width: 100%; }
+</style>

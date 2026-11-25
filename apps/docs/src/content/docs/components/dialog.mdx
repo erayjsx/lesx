@@ -1,0 +1,172 @@
+---
+title: Dialog
+description: A modal for forms, confirmations and media that opens as a bottom sheet on phones.
+---
+
+import Example from "../../../components/Example.astro";
+import DialogExample from "../../../components/DialogExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+<Example label="Dialog usage" code={`import {
+  Button,
+  Dialog,
+  DialogTrigger,
+  DialogBackdrop,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "lesx/react";
+import "lesx/styles";
+
+export function EditProfileDialog() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="quiet" />}>Open dialog</DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent>
+        <DialogTitle>Edit profile</DialogTitle>
+        <DialogDescription>
+          Changes are saved to your account.
+        </DialogDescription>
+        <footer>
+          <DialogClose render={<Button variant="quiet" />}>Cancel</DialogClose>
+          <DialogClose render={<Button />}>Save</DialogClose>
+        </footer>
+      </DialogContent>
+    </Dialog>
+  );
+}`}>
+  <DialogExample />
+</Example>
+
+## Mobile sheet
+
+Set `presentation="auto"` to open the dialog as a bottom sheet on phones (touch screens up to 640px wide) and centered everywhere else. Add a `lesx-dialog-handle` element to show the grab handle on the sheet. Use `presentation="sheet"` to always open as a sheet.
+
+<Example label="Dialog as mobile sheet" code={`
+<Dialog presentation="auto">
+  …
+  <DialogContent>
+    <span className="lesx-dialog-handle" aria-hidden="true" />
+    …
+  </DialogContent>
+</Dialog>`}>
+  <DialogExample sheet label="Open on a phone" />
+</Example>
+
+## Close button
+
+`DialogContent` shows an X button in the corner. Pass `closeButton={false}` to hide it, for example when the dialog already has a clear Cancel action. Set `closeLabel` to translate its accessible name.
+
+<Example label="Dialog without close button" code={`
+<DialogContent closeButton={false}>
+  …
+</DialogContent>`}>
+  <DialogExample closeButton={false} label="No close button" />
+</Example>
+
+In HTML, add the button yourself:
+
+```html
+<ui-dialog-close>
+  <button type="button" aria-label="Close" class="lesx-button lesx-button--quiet lesx-button--sm lesx-icon-button lesx-dialog-close">
+    <!-- X icon -->
+  </button>
+</ui-dialog-close>
+```
+
+## Confirm
+
+Focus the cancel action first and give the confirm action `value="confirm"`, so the `openChange` details tell you which one closed the dialog.
+
+<Example label="Confirm dialog" code={`
+<Dialog presentation="auto" onOpenChange={(open, { returnValue }) => {
+  if (!open && returnValue === "confirm") applyPreferences();
+}}>
+  <DialogTrigger render={<Button variant="quiet" />}>Confirm dialog</DialogTrigger>
+  <DialogBackdrop />
+  <DialogContent initialFocus=".lesx-dialog-cancel">
+    <span className="lesx-dialog-handle" aria-hidden="true" />
+    <DialogTitle>Apply preferences?</DialogTitle>
+    <DialogDescription>
+      Your account will use these settings.
+    </DialogDescription>
+    <div className="lesx-dialog-actions">
+      <DialogClose render={<Button variant="quiet" className="lesx-dialog-cancel" />}>Cancel</DialogClose>
+      <DialogClose value="confirm" render={<Button />}>Apply</DialogClose>
+    </div>
+  </DialogContent>
+</Dialog>`}>
+  <DialogExample kind="confirm" sheet />
+</Example>
+
+### Destructive
+
+<Example label="Destructive confirm dialog" code={`
+<DialogTrigger render={<Button variant="danger-quiet" />}>Delete project</DialogTrigger>
+…
+<DialogClose value="confirm" render={<Button variant="danger" />}>Delete</DialogClose>`}>
+  <DialogExample kind="danger" sheet />
+</Example>
+
+For a confirmation that must not close on an outside click, use `AlertDialog` from `lesx/react` instead. It cannot open as a sheet.
+
+## Media
+
+Add `lesx-dialog--media` to the content for an image cover with the title over it. Media dialogs are wider (30rem) than the others (24rem); override `--lesx-dialog-width` to change either.
+
+<Example label="Media dialog" code={`
+<DialogContent className="lesx-dialog lesx-dialog--media">
+  <span className="lesx-dialog-handle" aria-hidden="true" />
+  <div className="lesx-dialog-cover">
+    <img src="/artwork.png" alt="LegosX release artwork" />
+    <div className="lesx-dialog-cover-copy">
+      <DialogTitle>LegosX 2.3.3 is here</DialogTitle>
+      <DialogDescription>…</DialogDescription>
+    </div>
+  </div>
+  <div className="lesx-dialog-actions">
+    <DialogClose render={<Button variant="quiet" />}>Cancel</DialogClose>
+    <DialogClose render={<Button />}>Get started</DialogClose>
+  </div>
+</DialogContent>`}>
+  <DialogExample kind="media" sheet />
+</Example>
+
+## Props
+
+### Dialog
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `presentation` | `"dialog" \| "sheet" \| "auto"` | `"dialog"` |
+| `closeOnOutsidePress` | `boolean` | `false` |
+| `onOpenChange` | `(open, { returnValue }) => void` | |
+
+### DialogContent
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `closeButton` | `boolean` | `true` |
+| `closeLabel` | `string` | `"Close"` |
+
+## Classes
+
+| Class | Part |
+| --- | --- |
+| `lesx-dialog` | Content |
+| `lesx-dialog--media` | Content with an image cover |
+| `lesx-dialog-backdrop` | Backdrop |
+| `lesx-dialog-title`, `lesx-dialog-description` | Text |
+| `lesx-dialog-actions` | Button row |
+| `lesx-dialog-handle` | Sheet grab handle |
+| `lesx-dialog-cover`, `lesx-dialog-cover-copy`, `lesx-dialog-close` | Media parts |
+
+Dialogs grow out of the point that opened them (the click, or the focused control when opened from the keyboard) and shrink back there on close. Nothing to wire up: importing a Lesx dialog turns it on.

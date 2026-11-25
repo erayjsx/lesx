@@ -1,0 +1,37 @@
+---
+title: ContextMenu
+description: Open actions for an area by right-clicking or pressing Shift+F10.
+---
+
+import Example from "../../../components/Example.astro";
+import ContextMenuExample from "../../../components/ContextMenuExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+The context trigger can be any area: a canvas, a file list, a card. Right-click it, long-press on touch, or focus it and press Shift+F10. Listen for the menu's `action` event to run the chosen item.
+
+<Example wide label="Context menu" lang="html" code={`
+<ui-menu>
+  <ui-menu-context-trigger tabindex="0">
+    <!-- any area -->
+  </ui-menu-context-trigger>
+  <ui-menu-content>
+    <ui-menu-item value="copy">Copy</ui-menu-item>
+    <ui-menu-item value="paste">Paste</ui-menu-item>
+    <ui-menu-item value="rename">Rename</ui-menu-item>
+    <ui-menu-separator></ui-menu-separator>
+    <ui-menu-item value="delete">Delete</ui-menu-item>
+  </ui-menu-content>
+</ui-menu>
+
+<script type="module">
+  import "lesx/web/context-menu";
+  import "lesx/styles";
+</script>`}>
+  <ContextMenuExample />
+</Example>

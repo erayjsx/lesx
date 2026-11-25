@@ -1,0 +1,62 @@
+---
+title: Pagination
+description: Move among numbered pages of results.
+---
+
+import Preview from "../../../components/CatalogDisclosure.astro";
+
+import DocsTabList from "../../../components/DocsTabList.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
+  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+
+<Preview component="pagination" />
+
+  </ui-tabs-panel>
+  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+
+Set `total` and `page-size` on the pagination root, then render the page controls in its list.
+
+```ts
+import "lesx/web/pagination";
+import "lesx/styles";
+```
+
+```html
+<ui-pagination total="75" page-size="10" aria-label="Browse results">
+  <ui-pagination-list class="lesx-pagination">
+    <ui-pagination-item>
+      <ui-pagination-previous>
+        <button type="button" class="lesx-pagination-step" aria-label="Previous page">
+          ‹
+        </button>
+      </ui-pagination-previous>
+    </ui-pagination-item>
+    <template>
+      <ui-pagination-item>
+        <ui-pagination-link>
+          <button type="button"></button>
+        </ui-pagination-link>
+      </ui-pagination-item>
+    </template>
+    <ui-pagination-item>
+      <ui-pagination-next>
+        <button type="button" class="lesx-pagination-step" aria-label="Next page">
+          ›
+        </button>
+      </ui-pagination-next>
+    </ui-pagination-item>
+  </ui-pagination-list>
+</ui-pagination>
+```
+
+  </ui-tabs-panel>
+</ui-tabs>

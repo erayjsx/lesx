@@ -1,0 +1,85 @@
+---
+import { buttonClass } from "lesx/styles";
+import { Check, Copy, renderIcon } from "lesx/icons";
+import DocsTabList from "./DocsTabList.astro";
+const managers = [
+  ["bun", "bun", "bun add"],
+  ["npm", "npm", "npm install"],
+  ["pnpm", "pnpm", "pnpm add"],
+  ["yarn", "yarn", "yarn add"],
+] as const;
+---
+
+<p>Install the single <code>lesx</code> package with your package manager. The npm package will be available after the first release.</p>
+<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="bun">
+  <DocsTabList label="Package manager" tabs={managers.map(([value, label]) => [value, label] as const)} />
+  {managers.map(([value, label, command], index) => (
+    <ui-tabs-panel value={value} class="lesx-docs-tab-panel" hidden={index !== 0}>
+      <div class="install-command not-content">
+        <pre><code>{`${command} lesx`}</code></pre>
+        <button type="button" class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-copy-icon")} data-copy-install aria-label={`Copy ${label} install command`} title="Copy install command">
+          <span data-copy-ready aria-hidden="true" set:html={renderIcon(Copy, { size: 16 })}></span>
+          <span data-copy-done aria-hidden="true" hidden set:html={renderIcon(Check, { size: 16 })}></span>
+        </button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </ui-tabs-panel>
+  ))}
+</ui-tabs>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-install]")) {
+    const ready = button.querySelector<HTMLElement>("[data-copy-ready]");
+    const done = button.querySelector<HTMLElement>("[data-copy-done]");
+    if (!ready || !done) continue;
+    let reset: ReturnType<typeof setTimeout>;
+    button.addEventListener("click", async () => {
+      const example = button.closest(".install-command");
+      const command = example?.querySelector("code")?.textContent;
+      const status = example?.querySelector("[role=status]");
+      if (!command || !status) return;
+
+      try {
+        await navigator.clipboard.writeText(command);
+        status.textContent = "Install command copied.";
+        ready.hidden = true;
+        done.hidden = false;
+        clearTimeout(reset);
+        reset = setTimeout(() => {
+          ready.hidden = false;
+          done.hidden = true;
+        }, 1500);
+      } catch {
+        status.textContent = "Copy failed.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .install-command {
+    position: relative;
+    min-width: 0;
+    background: var(--code-background);
+    border-radius: 0.875rem;
+  }
+
+  pre {
+    overflow-x: auto;
+    margin: 0;
+    padding: 1rem 3.25rem 1rem 1rem;
+    color: var(--lesx-color-foreground);
+    font: var(--lesx-font-size-sm)/1.6 var(--__sl-font-mono, monospace);
+  }
+
+  pre > code {
+    font: inherit;
+  }
+
+  [data-copy-install] {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.5rem;
+    translate: 0 -50%;
+  }
+</style>

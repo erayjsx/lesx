@@ -1,0 +1,100 @@
+---
+title: Popup
+description: Show a small interactive panel anchored to a trigger.
+---
+
+import Example from "../../../components/Example.astro";
+import PopupExample from "../../../components/PopupExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+Popup is a Popover with Lesx's panel styles. Open it from a trigger, or render it inline in a fixed spot (the sidebar footer, a corner of the content) to announce something without blocking the page.
+
+## Install
+
+<ComponentInstall />
+
+## Information popup
+
+Opens beside its trigger and closes on an outside click or Escape.
+
+<Example label="Information popup" code={`
+<Popover>
+  <PopoverTrigger render={<Button variant="quiet" />}>Show details</PopoverTrigger>
+  <PopoverContent className="lesx-popup-content" side="bottom" align="start" sideOffset={8}>
+    <PopoverClose className="lesx-popup-close" aria-label="Close popup"><X /></PopoverClose>
+    <div className="lesx-popup-body">
+      <PopoverTitle className="lesx-popup-title">Quick information</PopoverTitle>
+      <PopoverDescription className="lesx-popup-description">
+        This panel opens beside its trigger.
+      </PopoverDescription>
+    </div>
+  </PopoverContent>
+</Popover>`}>
+  <PopupExample />
+</Example>
+
+## Above the sidebar footer
+
+Render it inline with `data-position="sidebar-footer"`, open by default and not dismissed by outside clicks. It sits in the sidebar's flow, above the footer. Press **Show on this page** to see it over this site's sidebar.
+
+<Example label="Sidebar footer popup" code={`
+<Popover defaultOpen dismissible={false}>
+  <PopoverContent className="lesx-popup-content" data-position="sidebar-footer"
+    inline initialFocus="none" finalFocus="none">
+    <PopoverClose className="lesx-popup-close" aria-label="Close popup"><X /></PopoverClose>
+    <div className="lesx-popup-body">
+      <PopoverTitle className="lesx-popup-title">Installation guide</PopoverTitle>
+      <PopoverDescription className="lesx-popup-description">Add Lesx to your project.</PopoverDescription>
+    </div>
+    <div className="lesx-popup-actions">
+      <Button variant="quiet" render={<a href="/guides/installation/" />}>Open installation</Button>
+    </div>
+  </PopoverContent>
+</Popover>`}>
+  <PopupExample kind="sidebar-footer" />
+</Example>
+
+## Left-aligned with actions
+
+`data-position="content-left"` pins it to the bottom-left of its positioned container. Add a `lesx-popup-actions` row for buttons; they share the width.
+
+<Example label="Left-aligned popup" code={`
+<Popover open={open} onOpenChange={setOpen} dismissible={false}>
+  <PopoverContent className="lesx-popup-content" data-position="content-left" inline>
+    …
+    <div className="lesx-popup-actions">
+      <PopoverClose render={<Button />}>Save</PopoverClose>
+    </div>
+  </PopoverContent>
+</Popover>`}>
+  <PopupExample kind="content-left" />
+</Example>
+
+## Right-aligned with image
+
+`data-position="content-right"` pins it to the bottom-right. Add `lesx-popup-illustrated` and a `lesx-popup-image` for a cover with the text faded over it.
+
+<Example label="Right-aligned popup with image" code={`
+<PopoverContent className="lesx-popup-content lesx-popup-illustrated" data-position="content-right" inline>
+  <img className="lesx-popup-image" src="/artwork.png" alt="" />
+  <PopoverClose className="lesx-popup-close" aria-label="Close popup"><X /></PopoverClose>
+  <div className="lesx-popup-body">
+    <PopoverTitle className="lesx-popup-title">Workspace</PopoverTitle>
+    <PopoverDescription className="lesx-popup-description">Manage your projects in one place.</PopoverDescription>
+  </div>
+  <div className="lesx-popup-actions">
+    <PopoverClose render={<Button variant="quiet" />}>Cancel</PopoverClose>
+    <PopoverClose render={<Button />}>Get started</PopoverClose>
+  </div>
+</PopoverContent>`}>
+  <PopupExample kind="content-right" />
+</Example>
+
+## Positions
+
+| `data-position` | Placement |
+| --- | --- |
+| *(none)* | Floating beside its trigger |
+| `sidebar-footer` | Inline, full width, above the sidebar footer |
+| `content-left` | Bottom-left corner of the nearest positioned container |
+| `content-right` | Bottom-right corner of the nearest positioned container |

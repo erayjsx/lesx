@@ -1,0 +1,50 @@
+---
+
+interface Props {
+  label: string;
+  /** Let the sample use the full preview width (layouts, wide components). */
+  wide?: boolean;
+}
+
+const { label, wide = false } = Astro.props;
+---
+
+<section class="not-content preview" aria-label={label} data-lesx-preview>
+  <div class="canvas">
+    <div class:list={["sample", { wide }]}>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .preview {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--lesx-color-border) 55%, transparent);
+    border-radius: 0.875rem;
+    background: var(--lesx-color-surface);
+    color: var(--lesx-color-foreground);
+  }
+
+  .preview:has(ui-navigation-menu.lesx-navigation-menu) { overflow: visible; }
+
+  .canvas {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background-color: var(--lesx-color-background);
+    background-image: radial-gradient(var(--lesx-color-border) 1px, transparent 1px);
+    background-size: 1rem 1rem;
+  }
+
+  .sample.wide { width: 100%; }
+
+  /* Wide samples (app layouts) fill the preview edge to edge. */
+  .canvas:has(> .sample.wide) { padding: 0; min-height: 0; }
+
+  .sample {
+    box-sizing: border-box;
+    width: min(100%, 27rem);
+  }
+</style>

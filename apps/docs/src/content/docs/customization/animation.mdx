@@ -1,0 +1,40 @@
+---
+title: Animation
+description: Customize Lesx component transitions and respect reduced-motion preferences.
+---
+
+Lesx components include their own state transitions. They use shared motion tokens and respect the operating system's reduced-motion preference. No additional animation package is required.
+
+## Motion tokens
+
+Override these tokens on the document or a container to adjust Lesx component transitions:
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `--lesx-duration-fast` | `140ms` | Short state changes, such as hover and focus |
+| `--lesx-duration-motion` | `260ms` | Larger transitions, such as opening a panel |
+| `--lesx-ease-standard` | `cubic-bezier(.2, .75, .25, 1)` | Shared transition easing |
+
+```css
+:root {
+  --lesx-duration-fast: 120ms;
+  --lesx-duration-motion: 220ms;
+  --lesx-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+```
+
+## Reduced motion
+
+Lesx styles reduce or remove transitions when `prefers-reduced-motion: reduce` is enabled. Apply the same preference to custom transitions you add:
+
+```css
+.custom-panel {
+  transition: opacity var(--lesx-duration-motion) var(--lesx-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-panel {
+    transition: none;
+  }
+}
+```

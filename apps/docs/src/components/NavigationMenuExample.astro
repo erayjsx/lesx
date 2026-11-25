@@ -1,0 +1,44 @@
+---
+import { ChevronDown, renderIcon } from "lesx/icons";
+
+const groups = [
+  { title: "Guides", value: "guides", links: [
+    { label: "Install Lesx", hint: "Choose a package manager", href: "/guides/installation/" },
+    { label: "Theming", hint: "Customize the design tokens", href: "/customization/theming/" },
+  ] },
+  { title: "Components", value: "components", links: [
+    { label: "Component catalog", hint: "Browse available components", href: "/guides/quick-start/" },
+    { label: "Navigation Menu", hint: "Group links into panels", href: "/components/navigation-menu/" },
+  ] },
+];
+---
+
+<ui-navigation-menu class="lesx-navigation-menu" aria-label="Documentation example">
+  <ui-navigation-menu-list class="lesx-navigation-list">
+    {groups.map(({ title, value, links }) => (
+      <ui-navigation-menu-item value={value}>
+        <ui-navigation-menu-trigger>
+          <button class="lesx-navigation-trigger" type="button">
+            {title}
+            <span aria-hidden="true" set:html={renderIcon(ChevronDown, { size: 14 })} />
+          </button>
+        </ui-navigation-menu-trigger>
+        <ui-navigation-menu-content class="lesx-navigation-panel" align="start" side-offset="6" hidden>
+          <ul class="lesx-navigation-links">
+            {links.map(({ label, hint, href }) => (
+              <li><ui-navigation-menu-link>
+                <a href={href} class="lesx-navigation-link" aria-current={Astro.url.pathname === href ? "page" : undefined}>
+                  {label}<small>{hint}</small>
+                </a>
+              </ui-navigation-menu-link></li>
+            ))}
+          </ul>
+        </ui-navigation-menu-content>
+      </ui-navigation-menu-item>
+    ))}
+  </ui-navigation-menu-list>
+</ui-navigation-menu>
+
+<script>
+  import "lesx/web/navigation-menu";
+</script>

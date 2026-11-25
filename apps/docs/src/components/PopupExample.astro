@@ -1,0 +1,112 @@
+---
+import { buttonClass, dialogCloseIcon } from "lesx/styles";
+import illustration from "../assets/modal-feature.png";
+
+interface Props {
+  kind?: "details" | "sidebar-footer" | "content-left" | "content-right";
+}
+
+const { kind = "details" } = Astro.props;
+const quiet = buttonClass({ variant: "quiet" });
+const primary = buttonClass();
+const inline = kind !== "details";
+const close = `<span aria-hidden="true">${dialogCloseIcon}</span>`;
+---
+
+{inline ? (
+  <div class="stage">
+    <ui-button><button type="button" class={quiet} data-popup-show={kind}>Show on this page</button></ui-button>
+    <ui-popover dismissible="false" data-popup-live={kind}>
+      <ui-popover-content
+        class:list={["lesx-popup-content", "docs-live-popup", { "lesx-popup-illustrated": kind === "content-right" }]}
+        data-position={kind}
+        inline
+        initial-focus="none"
+        final-focus="none"
+        hidden
+      >
+        {kind === "content-right" && <img class="lesx-popup-image" src={illustration.src} alt="" />}
+        <ui-popover-close><button type="button" class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-popup-close")} aria-label="Close popup" set:html={close} /></ui-popover-close>
+        <div class="lesx-popup-body">
+          <ui-popover-title class="lesx-popup-title">{{ "sidebar-footer": "Installation guide", "content-left": "Save your changes?", "content-right": "Workspace" }[kind]}</ui-popover-title>
+          <ui-popover-description class="lesx-popup-description">{{ "sidebar-footer": "Add Lesx to your project in two steps.", "content-left": "Your edits are kept until you leave this page.", "content-right": "Manage your projects in one place." }[kind]}</ui-popover-description>
+        </div>
+        <div class="lesx-popup-actions">
+          {kind === "sidebar-footer" && <a class={quiet} href="/guides/installation/">Open installation</a>}
+          {kind === "content-left" && <ui-popover-close><button type="button" class={primary}>Save</button></ui-popover-close>}
+          {kind === "content-right" && (
+            <>
+              <ui-popover-close><button type="button" class={quiet}>Cancel</button></ui-popover-close>
+              <ui-popover-close><button type="button" class={primary}>Get started</button></ui-popover-close>
+            </>
+          )}
+        </div>
+      </ui-popover-content>
+    </ui-popover>
+  </div>
+) : (
+  <ui-popover>
+    <ui-popover-trigger><button type="button" class={quiet}>Show details</button></ui-popover-trigger>
+    <ui-popover-content class="lesx-popup-content" side="bottom" align="start" side-offset="8" hidden>
+      <ui-popover-close><button type="button" class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-popup-close")} aria-label="Close popup" set:html={close} /></ui-popover-close>
+      <div class="lesx-popup-body">
+        <ui-popover-title class="lesx-popup-title">Quick information</ui-popover-title>
+        <ui-popover-description class="lesx-popup-description">This panel opens beside its trigger and closes on an outside click or Escape.</ui-popover-description>
+      </div>
+    </ui-popover-content>
+  </ui-popover>
+)}
+
+<script>
+  import "lesx/web/button";
+  import "lesx/web/popup";
+
+  type Live = HTMLElement & { open: boolean };
+
+  // Inline popups are shown on the real page: fixed to the bottom of the docs sidebar column,
+  // or to the bottom-left/right corner of the window. Only one is open at a time.
+  const place = (popover: Live) => {
+    const panel = popover.querySelector<HTMLElement>(".docs-live-popup")!;
+    const sidebar = document.querySelector(".sidebar")?.getBoundingClientRect();
+    if (sidebar && sidebar.width > 0) {
+      panel.style.setProperty("--live-sidebar-left", `${sidebar.left + 16}px`);
+      panel.style.setProperty("--live-sidebar-width", `${Math.max(sidebar.width - 48, 200)}px`);
+    }
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-popup-show]")) {
+    if (button.dataset.wired) continue;
+    button.dataset.wired = "";
+    const popover = document.querySelector<Live>(`[data-popup-live="${button.dataset.popupShow}"]`);
+    button.addEventListener("click", () => {
+      if (!popover) return;
+      for (const other of document.querySelectorAll<Live>("[data-popup-live]")) if (other !== popover) other.open = false;
+      place(popover);
+      popover.open = true;
+    });
+  }
+</script>
+
+<style>
+  .stage { display: grid; place-items: center; }
+
+  /* Live placement on the docs page (overrides the in-container positions from popup.css). */
+  .docs-live-popup {
+    position: fixed !important;
+    z-index: 60;
+    inset-block-end: 1.5rem !important;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
+  }
+  .docs-live-popup[data-position="sidebar-footer"] {
+    inset-inline-start: var(--live-sidebar-left, 1rem);
+    width: var(--live-sidebar-width, min(16rem, calc(100vw - 2rem)));
+    margin: 0;
+  }
+  /* The window's own corners. */
+  .docs-live-popup[data-position="content-left"] { inset-inline-start: 1.5rem !important; }
+  .docs-live-popup[data-position="content-right"] { inset-inline-end: 1.5rem !important; }
+
+  @media (max-width: 50rem) {
+    .docs-live-popup { inset-inline: 1rem !important; width: auto !important; }
+  }
+</style>

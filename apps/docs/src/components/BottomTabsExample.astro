@@ -1,0 +1,61 @@
+---
+import { LayoutDashboard, Search, Settings, renderIcon } from "lesx/icons";
+
+interface Props {
+  variant?: "pill" | "normal";
+}
+
+const { variant = "pill" } = Astro.props;
+
+const tabs = [
+  { value: "home", label: "Home", icon: LayoutDashboard, text: "Your workspace at a glance." },
+  { value: "search", label: "Search", icon: Search, text: "Find something in your workspace." },
+  { value: "settings", label: "Settings", icon: Settings, text: "Manage your workspace preferences." },
+];
+---
+
+<ui-tabs class="lesx-tabs lesx-bottom-tabs demo" data-variant={variant} default-value="home">
+  {tabs.map(({ value, label, text }, index) => (
+    <ui-tabs-panel value={value} class="lesx-tabs-panel view" hidden={index !== 0}>
+      <strong>{label}</strong>
+      <p>{text}</p>
+    </ui-tabs-panel>
+  ))}
+  <ui-tabs-list class="lesx-tabs-list lesx-bottom-tabs-list" aria-label="Workspace views">
+    <ui-tabs-indicator class="lesx-tabs-indicator"></ui-tabs-indicator>
+    {tabs.map(({ value, label, icon }) => (
+      <ui-tabs-tab value={value}>
+        <button class="lesx-tabs-tab" type="button" aria-label={label}>
+          <span class="glyph" aria-hidden="true" set:html={renderIcon(icon, { size: 18 })}></span>
+          <span class="lesx-bottom-tabs-label">{label}</span>
+        </button>
+      </ui-tabs-tab>
+    ))}
+  </ui-tabs-list>
+</ui-tabs>
+
+<script>
+  import "lesx/web/tabs";
+</script>
+
+<style>
+  .demo {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 220px);
+    aspect-ratio: 440 / 956;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 1px solid var(--lesx-color-border);
+    border-radius: 1.25rem;
+    background: var(--lesx-color-background);
+  }
+  .demo[data-variant="normal"] {
+    padding: 0;
+    overflow: hidden;
+  }
+  .demo > ui-tabs-list { margin-block-start: auto; }
+  .view { min-height: 5rem; padding: 0.75rem; }
+  .view strong { color: var(--lesx-color-foreground); }
+  .glyph { display: inline-flex; }
+</style>

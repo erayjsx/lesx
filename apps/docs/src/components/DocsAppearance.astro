@@ -1,0 +1,332 @@
+---
+import { ChevronDown, Monitor, Moon, Sun, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx/styles";
+
+const themes = [["system", "System", Monitor], ["light", "Light", Sun], ["dark", "Dark", Moon]] as const;
+const palettes = [["neutral", "Neutral"], ["blue", "Blue"], ["violet", "Violet"], ["green", "Green"], ["amber", "Amber"], ["rose", "Rose"]] as const;
+// --lesx-radius values; the docs default matches Lesx's.
+const radii = [["0rem", "0"], ["0.25rem", "S"], ["0.4375rem", "M"], ["0.625rem", "L"], ["0.875rem", "XL"]] as const;
+const quiet = buttonClass({ variant: "quiet", size: "md" });
+---
+
+<!-- Theme toggle + appearance dropdown, joined as a button group. -->
+<div class="appearance" role="group" aria-label="Appearance">
+  <ui-button>
+    <button type="button" class={`${quiet} lesx-icon-button theme-toggle`} data-theme-toggle aria-label="Theme: System" title="Theme: System (click to change)">
+      <span class="theme-icon" aria-hidden="true">
+        {themes.map(([value, , glyph]) => <span data-icon={value} set:html={renderIcon(glyph, { size: 16 })} />)}
+      </span>
+    </button>
+  </ui-button>
+  <ui-popover>
+    <ui-popover-trigger>
+      <button type="button" class={`${quiet} trigger`} aria-label="Colors and radius" title="Colors and radius">
+        <span class="swatch current-swatch" aria-hidden="true"></span>
+        <span class="caret" aria-hidden="true" set:html={renderIcon(ChevronDown, { size: 12 })} />
+      </button>
+    </ui-popover-trigger>
+    <ui-popover-content class="lesx-dropdown-content appearance-panel" align="end" side-offset="8" hidden>
+      <ui-popover-title class="lesx-dropdown-title">Color scheme</ui-popover-title>
+      <div class="choices palettes" role="group" aria-label="Color scheme">
+        {palettes.map(([value, text]) => (
+          <button type="button" class="choice" data-palette={value} aria-pressed="false">
+            <span class="swatch" data-swatch={value} aria-hidden="true"></span>
+            <span>{text}</span>
+          </button>
+        ))}
+      </div>
+      <div class="lesx-dropdown-separator" role="separator"></div>
+      <span class="lesx-dropdown-title">Radius</span>
+      <div class="choices radii" role="group" aria-label="Radius">
+        {radii.map(([value, text]) => (
+          <button type="button" class="choice" data-radius={value} aria-pressed="false" aria-label={`Radius ${text}`}>
+            <span class="corner" style={`--r: ${value}`} aria-hidden="true"></span>
+            <span>{text}</span>
+          </button>
+        ))}
+      </div>
+      <div class="lesx-dropdown-separator" role="separator"></div>
+      <label class="press-row">
+        <span>
+          <span class="lesx-dropdown-title">Press effect</span>
+          <span class="lesx-dropdown-description">Shrink buttons and controls while pressed.</span>
+        </span>
+        <input type="checkbox" class="press-switch" role="switch" data-press-toggle checked />
+      </label>
+    </ui-popover-content>
+  </ui-popover>
+</div>
+
+<script>
+  import { Check, Copy, renderIcon } from "lesx/icons";
+  import { buttonClass } from "lesx/styles";
+
+  const copyIcon = renderIcon(Copy, { size: 16 });
+  const copiedIcon = renderIcon(Check, { size: 16 });
+  // EC resets everything inside .expressive-code with `all: revert`, so the button lives in a wrapper outside it.
+  for (const block of document.querySelectorAll<HTMLElement>(".expressive-code")) {
+    const code = block.querySelector("pre code");
+    if (!code || block.parentElement?.classList.contains("lesx-code-block")) continue;
+    const frame = document.createElement("div");
+    frame.className = "lesx-code-block";
+    frame.toggleAttribute("data-single-line", code.querySelectorAll(".ec-line").length === 1);
+    block.replaceWith(frame);
+    frame.append(block);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-copy-icon lesx-code-copy");
+    button.ariaLabel = "Copy code";
+    button.title = "Copy code";
+    button.innerHTML = copyIcon;
+    button.addEventListener("click", async () => {
+      // EC renders each line as a div, so innerText keeps the line breaks.
+      await navigator.clipboard.writeText((code as HTMLElement).innerText.replace(/\n$/, ""));
+      button.innerHTML = copiedIcon;
+      button.ariaLabel = "Copied";
+      setTimeout(() => { button.innerHTML = copyIcon; button.ariaLabel = "Copy code"; }, 1500);
+    });
+    frame.append(button);
+  }
+  import "lesx/web/dropdown";
+
+  const root = document.documentElement;
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const store = (key: string, value: string | null) => {
+    try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {}
+  };
+
+  // Theme: system (default), light or dark; the left button cycles them.
+  // Starlight reads data-theme and the "starlight-theme" key ("" = follow the system).
+  const order = ["system", "light", "dark"] as const;
+  type Theme = (typeof order)[number];
+  const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const names: Record<Theme, string> = { system: "System", light: "Light", dark: "Dark" };
+  let theme: Theme = "system";
+  try {
+    const saved = localStorage.getItem("starlight-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch {}
+  const applyTheme = (next: Theme) => {
+    theme = next;
+    root.dataset.themeChoice = next;
+    root.dataset.theme = next === "system" ? (systemTheme.matches ? "dark" : "light") : next;
+    store("starlight-theme", next === "system" ? null : next);
+    if (toggle) {
+      toggle.ariaLabel = `Theme: ${names[next]}`;
+      toggle.title = `Theme: ${names[next]} (click to change)`;
+    }
+    press("[data-theme-choice]", "data-theme-choice", next);
+  };
+  toggle?.addEventListener("click", () => applyTheme(order[(order.indexOf(theme) + 1) % order.length]));
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]")) {
+    button.addEventListener("click", () => applyTheme(button.dataset.themeChoice as Theme));
+  }
+  systemTheme.addEventListener("change", () => { if (theme === "system") applyTheme("system"); });
+
+  // Palette and radius: pressed buttons in the dropdown, applied to <html> and remembered.
+  const press = (selector: string, attr: string, value: string) => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>(selector)) {
+      button.ariaPressed = String(button.getAttribute(attr) === value);
+    }
+  };
+  applyTheme(theme);
+  const palette = root.dataset.docsPalette ?? "neutral";
+  press("[data-palette]", "data-palette", palette);
+  press("[data-radius]", "data-radius", root.style.getPropertyValue("--lesx-radius").trim() || "0.4375rem");
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-palette]")) {
+    button.addEventListener("click", () => {
+      const value = button.dataset.palette!;
+      if (value === "neutral") delete root.dataset.docsPalette; else root.dataset.docsPalette = value;
+      store("lesx-docs-palette", value === "neutral" ? null : value);
+      press("[data-palette]", "data-palette", value);
+    });
+  }
+  // Press effect: --lesx-press-scale is the one switch (1 = off).
+  const pressToggle = document.querySelector<HTMLInputElement>("[data-press-toggle]");
+  if (pressToggle) {
+    pressToggle.checked = root.style.getPropertyValue("--lesx-press-scale").trim() !== "1";
+    pressToggle.addEventListener("change", () => {
+      if (pressToggle.checked) root.style.removeProperty("--lesx-press-scale");
+      else root.style.setProperty("--lesx-press-scale", "1");
+      store("lesx-docs-press", pressToggle.checked ? null : "off");
+    });
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-radius]")) {
+    button.addEventListener("click", () => {
+      const value = button.dataset.radius!;
+      root.style.setProperty("--lesx-radius", value);
+      store("lesx-docs-radius", value === "0.4375rem" ? null : value);
+      press("[data-radius]", "data-radius", value);
+    });
+  }
+</script>
+
+<style>
+  /* Joined like a ButtonGroup: 1px seam, only the outer corners rounded. */
+  .appearance {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .appearance .theme-toggle {
+    padding: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .appearance .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.5rem 0.375rem;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .theme-icon {
+    display: inline-flex;
+    inline-size: 1rem;
+  }
+
+  .theme-icon [data-icon] { display: none; }
+  :global(:root:not([data-theme-choice])) .theme-icon [data-icon="system"],
+  :global(:root[data-theme-choice="system"]) .theme-icon [data-icon="system"],
+  :global(:root[data-theme-choice="light"]) .theme-icon [data-icon="light"],
+  :global(:root[data-theme-choice="dark"]) .theme-icon [data-icon="dark"] { display: inline-flex; }
+
+  .theme-glyph { display: inline-flex; height: 1.75rem; align-items: center; }
+
+  .caret {
+    display: inline-flex;
+    color: var(--lesx-color-muted);
+    transition: rotate 0.15s;
+  }
+
+  .trigger[aria-expanded="true"] .caret {
+    rotate: 180deg;
+  }
+
+  .appearance-panel {
+    width: min(17rem, calc(100vw - 1.5rem));
+  }
+
+  .choices {
+    display: grid;
+    gap: 0.375rem;
+    margin-block: 0.625rem 0;
+  }
+
+  .palettes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .theme-glyph { display: none; }
+  .radii { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  .choice {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--lesx-radius-lg);
+    background: transparent;
+    color: var(--lesx-color-muted);
+    font: 500 0.75rem/1 var(--lesx-font-sans, sans-serif);
+    cursor: pointer;
+  }
+
+  .choice:hover { background: color-mix(in srgb, var(--lesx-color-foreground) 6%, transparent); color: var(--lesx-color-foreground); }
+  .choice:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: 1px; }
+  .choice[aria-pressed="true"] {
+    border-color: var(--lesx-color-border);
+    background: color-mix(in srgb, var(--lesx-color-foreground) 8%, transparent);
+    color: var(--lesx-color-foreground);
+  }
+
+  .press-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+  .press-row .lesx-dropdown-description { margin-block-start: 0.125rem; }
+
+  .press-switch {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border-radius: var(--lesx-radius-full);
+    background: var(--lesx-color-control);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .press-switch::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.1875rem;
+    inset-inline-start: 0.1875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--lesx-color-surface);
+    transition: translate 0.15s var(--lesx-ease-standard);
+  }
+
+  .press-switch:checked { background: var(--lesx-color-primary); }
+  .press-switch:checked::after { translate: 1rem 0; }
+  .press-switch:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: 2px; }
+
+  /* A corner of a square, drawn with the radius it applies. */
+  .corner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid currentColor;
+    border-inline-start: 0;
+    border-block-end: 0;
+    border-start-end-radius: calc(var(--r) * 1.5);
+  }
+
+  .swatch {
+    --swatch-gradient: linear-gradient(145deg, #f4f3f8, #797789 55%, #3a3945);
+    inline-size: 0.875rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--swatch-gradient);
+  }
+
+  .swatch[data-swatch="blue"],
+  :global(:root[data-docs-palette="blue"]) .current-swatch {
+    --swatch-gradient: linear-gradient(145deg, #60a5fa, #2563eb);
+  }
+
+  .swatch[data-swatch="violet"],
+  :global(:root[data-docs-palette="violet"]) .current-swatch {
+    --swatch-gradient: linear-gradient(145deg, #a78bfa, #7c3aed);
+  }
+
+  .swatch[data-swatch="green"],
+  :global(:root[data-docs-palette="green"]) .current-swatch {
+    --swatch-gradient: linear-gradient(145deg, #4ade80, #16a34a);
+  }
+
+  .swatch[data-swatch="amber"],
+  :global(:root[data-docs-palette="amber"]) .current-swatch {
+    --swatch-gradient: linear-gradient(145deg, #fbbf24, #d97706);
+  }
+
+  .swatch[data-swatch="rose"],
+  :global(:root[data-docs-palette="rose"]) .current-swatch {
+    --swatch-gradient: linear-gradient(145deg, #fb7185, #e11d48);
+  }
+
+  .choice .swatch {
+    inline-size: 1.75rem;
+  }
+</style>
