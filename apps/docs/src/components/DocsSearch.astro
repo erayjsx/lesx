@@ -14,7 +14,8 @@ const suggested = [
 ] as const;
 ---
 
-<ui-dialog class="docs-search" presentation="auto" close-on-outside-press data-docs-search>
+<!-- presentation="dialog": as a sheet the search panel collapsed to 1px on phones (ui-sdk's sheet top vs dialog.css bottom). -->
+<ui-dialog class="docs-search" presentation="dialog" close-on-outside-press data-docs-search>
   <ui-dialog-trigger>
     <button type="button" class={buttonClass({ variant: "quiet", size: "md" }, "lesx-icon-button")} data-open-modal aria-label="Search" title="Search (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" set:html={icon(Search)} />
   </ui-dialog-trigger>
@@ -198,4 +199,14 @@ const suggested = [
   }
   .docs-search :global(.lesx-command-group-label) { display: block; }
   .docs-search :global([data-search-items]) { display: grid; }
+
+  /* Phones: a near-full-width panel near the top, so the keyboard doesn't cover the results. */
+  @media (max-width: 640px) {
+    .docs-search :global(.lesx-command-panel:not([data-presentation="sheet"])) {
+      inset-block-start: 0.75rem;
+      width: calc(100% - 1.5rem);
+      max-block-size: calc(100dvh - 1.5rem);
+      transform: translate(-50%, 0);
+    }
+  }
 </style>

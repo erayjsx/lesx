@@ -11,6 +11,8 @@ import svelte from '@astrojs/svelte';
 import lucode from 'lucode-starlight';
 
 export default defineConfig({
+  // The dev toolbar sits over the mobile bottom tab bar.
+  devToolbar: { enabled: false },
   vite: {
     plugins: [{
       name: 'lesx-docs-appearance',
@@ -40,11 +42,19 @@ export default defineConfig({
           // In the header, not the sidebar: ui-sdk popups inside Lucode's sidebar lock the page in a layout loop.
           const picker = fileURLToPath(new URL('./src/components/FrameworkSelect.astro', import.meta.url));
           return readFileSync(id, 'utf8')
-            .replace('---\n', `---\nimport FrameworkSelect from ${JSON.stringify(picker)};\n`)
-            .replace('<NavBar />', '<NavBar />\n    <FrameworkSelect />')
+            .replace('---\n', `---\nimport FrameworkSelect from ${JSON.stringify(picker)};\nimport MobileTabBar from ${JSON.stringify(fileURLToPath(new URL('./src/components/MobileTabBar.astro', import.meta.url)))};\n`)
+            .replace('<NavBar />', '<NavBar />\n    <FrameworkSelect />\n    <MobileTabBar />')
             .replace('margin-left: calc(var(--spacing) * 1);', 'margin-inline-start: 0;')
             .replace('padding-left: calc(var(--spacing) * 3);', 'padding-inline-start: calc(0.5rem + 1px);')
             .replace('left: 0;', 'inset-inline-start: 0;');
+        }
+        if (id.endsWith(override + 'parts/MobileMenuToggle.astro')) {
+          // The menu toggle becomes a Lesx quiet icon button; its reset styles drop to the lowest Lesx layer.
+          return '---\nimport { buttonClass } from "lesx/styles";\nimport { Menu, renderIcon } from "lesx/icons";\n---\n' + readFileSync(id, 'utf8')
+            .replace('<button class="show-modal"', '<button class={buttonClass({ variant: "quiet", size: "md" }, "lesx-icon-button show-modal")} aria-label="Toggle menu"')
+            .replace(/<svg[\s\S]*?<\/svg>/, '<Fragment set:html={renderIcon(Menu, { size: 18 })} />')
+            .replace('<style>', '<style>\n@layer lesx.reset {')
+            .replace('</style>', '}\n</style>');
         }
         if (!id.endsWith(override + 'SocialIcons.astro')) return;
 

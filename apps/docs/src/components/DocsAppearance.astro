@@ -209,6 +209,18 @@ const quiet = buttonClass({ variant: "quiet", size: "md" });
     rotate: 180deg;
   }
 
+  /* Phones: a square swatch button (no caret) keeps the right group as narrow as the left one,
+     so the centred logo has room on both sides. */
+  @media (max-width: 767.98px) {
+    .appearance .trigger {
+      width: var(--lesx-button-height);
+      padding-inline: 0;
+    }
+    .appearance .caret {
+      display: none;
+    }
+  }
+
   .appearance-panel {
     width: min(17rem, calc(100vw - 1.5rem));
   }

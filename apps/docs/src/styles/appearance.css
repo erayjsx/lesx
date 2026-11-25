@@ -476,9 +476,9 @@ html:has(.lesx-sheet-panel[data-open]) {
    and works in both themes. The site title text stays for screen readers. */
 .site-title .title-text {
   position: relative;
-  display: inline-block;
-  width: calc(var(--docs-logo-height, 1.25rem) * 1792 / 610);
-  height: var(--docs-logo-height, 1.25rem);
+  display: inline-block !important; /* Lucode hides the title text at mid widths; the logo lives on it */
+  width: calc(var(--docs-logo-height, 1.625rem) * 1792 / 610);
+  height: var(--docs-logo-height, 1.625rem);
   overflow: hidden;
   color: transparent;
   white-space: nowrap;
@@ -491,4 +491,161 @@ html:has(.lesx-sheet-panel[data-open]) {
   background: var(--foreground);
   -webkit-mask: url("/logo.png") center / contain no-repeat;
   mask: url("/logo.png") center / contain no-repeat;
+}
+
+/* Home hero: the wordmark, large, filled with the text color like the header logo. */
+.home-logo {
+  display: block;
+  width: min(100%, 26rem);
+  aspect-ratio: 1792 / 610;
+  background: var(--foreground);
+  -webkit-mask: url("/logo.png") center / contain no-repeat;
+  mask: url("/logo.png") center / contain no-repeat;
+}
+
+/* Header layout: framework picker at the far left with the nav beside it, the logo centred. */
+@media (min-width: 768px) {
+  [data-slot="layout"] > header .container {
+    position: relative;
+  }
+  .site-title-wrapper .framework-select {
+    order: -1;
+    flex-direction: row-reverse; /* its divider now sits between the picker and the nav */
+    margin-inline-start: 0;
+    /* The nav link has 10px of its own padding, so 2px here puts the "Docs" text as far from
+       the divider (12px) as the picker is. */
+    margin-inline-end: 2px;
+  }
+  .site-title-wrapper .site-title {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    translate: -50% -50%;
+    margin: 0;
+  }
+}
+
+/* Home hero: centre the wordmark over the title. */
+.hero-html {
+  justify-content: center;
+  width: 100%;
+}
+
+/* The wordmark is the hero's title visually; keep the h1 for screen readers and search. */
+.hero h1[data-page-title] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On the home page the hero shows the big wordmark, so the header doesn't repeat it. */
+html[data-has-hero] .site-title .title-text::before {
+  visibility: hidden;
+}
+
+/* Tighter header gutters (Lucode uses 1.5rem). */
+:root [data-slot="layout"] > header > .container-wrapper {
+  padding-inline: 0.75rem !important; /* beats Lucode's nested unlayered rule */
+}
+
+/* Mobile header: menu + framework picker on the left, logo centred, search and appearance on the right. */
+@media (max-width: 767.98px) {
+  /* The logo sits at the true centre of the header, like on desktop. */
+  [data-slot="layout"] > header .container {
+    position: relative;
+  }
+  .site-title-wrapper .site-title {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    translate: -50% -50%;
+    margin: 0;
+  }
+  .site-title-wrapper .framework-select {
+    order: -1;
+    margin-inline-start: 0.25rem;
+  }
+  .site-title-wrapper .framework-select::before {
+    display: none;
+  }
+  /* Picker shows the framework mark + chevron; the name is in its accessible label. */
+  .site-title-wrapper .framework-trigger {
+    width: auto !important;
+    gap: 0.25rem;
+    padding-inline: 0.5rem 0.375rem;
+  }
+  /* GitHub moves out of the way on phones (it's still in the footer/menu), and so does its divider. */
+  header .header-nav > div:has(a[rel="me"]) {
+    display: none !important; /* Lucode shows every non-empty nav group, unlayered */
+  }
+  header .header-nav > div::before {
+    display: none !important;
+  }
+  /* No divider, so none of its spacing either: every header button is 8px from the next. */
+  header .header-nav > div {
+    padding-inline-start: 0 !important;
+  }
+  header .show-modal {
+    margin: 0 !important;
+  }
+  .site-title-wrapper .framework-select {
+    margin-inline-start: 0 !important;
+  }
+  .site-title .title-text {
+    --docs-logo-height: 1.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-title .title-text {
+    --docs-logo-height: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-title .title-text {
+    --docs-logo-height: 0.8125rem;
+  }
+}
+
+/* No blue flash on tap (mobile) and no focus ring after a mouse click; keyboard focus still shows one. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+:is(a, button, [role="button"], summary):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* The Lucode menu toggle (now a Lesx icon button) only shows below the sidebar breakpoint. */
+@media (min-width: 1024px) {
+  header .show-modal {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Framework picker on phones: a square icon button like its neighbours (framework mark only). */
+  .site-title-wrapper .framework-trigger {
+    width: var(--lesx-button-height) !important;
+    padding-inline: 0 !important;
+    justify-content: center;
+  }
+  .site-title-wrapper .framework-trigger .lesx-menu-chevron {
+    display: none !important; /* the picker's own scoped style shows it */
+  }
+}
+
+/* Phones: search lives in the bottom tab bar, so the header drops its button (the menu button
+   stays); leave room at the bottom of the page for the bar. */
+@media (max-width: 767.98px) {
+  header .docs-search > ui-dialog-trigger {
+    display: none !important;
+  }
+  /* Bar height (3.25rem tab + padding + border) + its 1.25rem gap + breathing room. */
+  body {
+    padding-block-end: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -233,3 +233,13 @@
     }
   }
 }
+
+/* iOS Safari zooms into any focused field whose text is under 16px. On touch screens, keep
+   every Lesx text field at 16px or more (pinch-zoom stays available; nothing is locked). */
+@layer lesx.utilities {
+  @media (pointer: coarse) {
+    :is(.lesx-input, .lesx-textarea, .lesx-combobox-input) { /* the command input is already 18px */
+      font-size: max(16px, 1em);
+    }
+  }
+}

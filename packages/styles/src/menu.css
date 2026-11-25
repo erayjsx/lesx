@@ -9,10 +9,21 @@
   .lesx-menu-trigger {
     gap: 0.5rem;
   }
+  /* A flex box around the icon, so it centres on the text instead of sitting on the baseline,
+     and turns around its own middle. */
   .lesx-menu-chevron {
-    transition: rotate var(--lesx-duration-fast) var(--lesx-ease-standard);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    transform-origin: center;
+    transition: rotate var(--lesx-duration-motion) var(--lesx-ease-standard);
   }
-  .lesx-menu-trigger[aria-expanded="true"] .lesx-menu-chevron {
+  .lesx-menu-chevron svg {
+    display: block;
+  }
+  .lesx-menu-trigger:is([aria-expanded="true"], [data-popup-open], [data-open]) .lesx-menu-chevron {
     rotate: 180deg;
   }
   .lesx-menu-demo .lesx-button.lesx-menu-trigger-plain,

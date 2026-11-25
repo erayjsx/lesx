@@ -1,0 +1,83 @@
+---
+import { Boxes, House, Search, renderIcon } from "lesx/icons";
+
+// Phone navigation built on Lesx's Bottom Tabs component (ui-tabs + lesx-bottom-tabs, pill variant).
+// The tabs have no panels: choosing one navigates, and "search" opens the search dialog.
+const path = Astro.url.pathname;
+const current = path === "/" ? "home" : path.startsWith("/components/") || path.startsWith("/guides/quick-start") ? "components" : "";
+const tabs = [
+  ["home", "Home", House],
+  ["components", "Components", Boxes],
+  ["search", "Search", Search],
+] as const;
+---
+
+<div class="docs-tabbar">
+  <ui-tabs class="lesx-tabs lesx-bottom-tabs" data-variant="pill" default-value={current || undefined} data-tabbar data-current={current}>
+    <ui-tabs-list class="lesx-tabs-list lesx-bottom-tabs-list" aria-label="Site">
+      <ui-tabs-indicator class="lesx-tabs-indicator"></ui-tabs-indicator>
+      {tabs.map(([value, label, glyph]) => (
+        <ui-tabs-tab value={value}>
+          <button class="lesx-tabs-tab" type="button" aria-label={label}>
+            <span class="glyph" aria-hidden="true" set:html={renderIcon(glyph, { size: 24 })} />
+            <span class="lesx-bottom-tabs-label">{label}</span>
+          </button>
+        </ui-tabs-tab>
+      ))}
+    </ui-tabs-list>
+  </ui-tabs>
+</div>
+
+<script>
+  import "lesx/web/tabs";
+
+  // Act on the tap itself, not on the tabs' valuechange: navigation starts immediately, and the
+  // search tab opens search without the selection jumping to it and back.
+  const routes: Record<string, string> = { home: "/", components: "/guides/quick-start/" };
+  document.querySelector("[data-tabbar]")?.addEventListener("click", (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>("ui-tabs-tab");
+    const value = tab?.getAttribute("value");
+    if (!value) return;
+    if (value === "search") {
+      event.preventDefault();
+      event.stopPropagation();
+      const search = document.querySelector<HTMLElement & { open: boolean }>("[data-docs-search]");
+      if (search) search.open = true;
+      return;
+    }
+    if (routes[value] && location.pathname !== routes[value]) location.href = routes[value];
+  }, true);
+</script>
+
+<style>
+  .docs-tabbar {
+    display: none;
+  }
+  @media (max-width: 767.98px) {
+    .docs-tabbar {
+      position: fixed;
+      z-index: 40;
+      inset-inline: 0;
+      inset-block-end: 0;
+      display: block;
+      pointer-events: none;
+    }
+    /* Placement and a thumb-sized scale; the look is the Bottom Tabs component's own. */
+    .docs-tabbar :global(.lesx-bottom-tabs-list) {
+      pointer-events: auto;
+      margin-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    .docs-tabbar :global(.lesx-tabs-tab) {
+      inline-size: 4.75rem;
+      flex-basis: 4.75rem;
+      min-height: 3.25rem;
+    }
+    .docs-tabbar :global(.lesx-tabs-tab svg) {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    .glyph {
+      display: inline-flex;
+    }
+  }
+</style>
