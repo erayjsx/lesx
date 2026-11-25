@@ -1,0 +1,11 @@
+# Local caches and build output: Vercel installs and builds from source.
+.turbo
+**/.turbo
+**/dist
+**/.astro
+**/.svelte-kit
+test-results
+playwright-report
+coverage
+*.tgz
+.env*
