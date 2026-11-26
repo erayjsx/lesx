@@ -34,12 +34,10 @@ const show = (...names: string[]) => !component || names.includes(component);
     {show("combobox") && (
     <div class="choice">
       {!component && <h3>Combobox</h3>}
-      <ui-combobox class="lesx-combobox">
+      <ui-combobox>
         <ui-combobox-label>Country</ui-combobox-label>
-        <div class="lesx-combobox-field">
-          <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
-          <ui-combobox-trigger><button type="button" aria-label="Show countries" set:html={renderIcon(ChevronDown, { size: 16 })} /></ui-combobox-trigger>
-        </div>
+        <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
+        <ui-combobox-trigger><button type="button" aria-label="Show countries" set:html={renderIcon(ChevronDown, { size: 16 })} /></ui-combobox-trigger>
         <ui-combobox-content hidden>
           <ui-combobox-empty>No countries found.</ui-combobox-empty>
           <ui-combobox-list>

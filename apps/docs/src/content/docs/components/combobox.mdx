@@ -23,7 +23,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Put the input and its chevron button in a `lesx-combobox-field`, and the options in a list inside the popup. Give each item a unique `value`; its `label` goes into the input when chosen.
+Put the label, the input and its chevron button in the combobox, and the options in a list inside the popup; it lays them out for you. Give each item a unique `value`; its `label` goes into the input when chosen.
 
 <div data-fw="react">
 
@@ -39,12 +39,10 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
 
 export function CountryPicker() {
   return (
-    <Combobox className="lesx-combobox">
+    <Combobox>
       <ComboboxLabel>Country</ComboboxLabel>
-      <div className="lesx-combobox-field">
-        <ComboboxInput placeholder="Search countries…" />
-        <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden /></ComboboxTrigger>
-      </div>
+      <ComboboxInput placeholder="Search countries…" />
+      <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden /></ComboboxTrigger>
       <ComboboxContent>
         <ComboboxEmpty>No countries found.</ComboboxEmpty>
         <ComboboxList>
@@ -77,12 +75,10 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
 </script>
 
 <template>
-  <Combobox class="lesx-combobox">
+  <Combobox>
     <ComboboxLabel>Country</ComboboxLabel>
-    <div class="lesx-combobox-field">
-      <ComboboxInput placeholder="Search countries…" />
-      <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
-    </div>
+    <ComboboxInput placeholder="Search countries…" />
+    <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
     <ComboboxContent>
       <ComboboxEmpty>No countries found.</ComboboxEmpty>
       <ComboboxList>
@@ -111,12 +107,10 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
   const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
 </script>
 
-<Combobox class="lesx-combobox">
+<Combobox>
   <ComboboxLabel>Country</ComboboxLabel>
-  <div class="lesx-combobox-field">
-    <ComboboxInput placeholder="Search countries…" />
-    <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
-  </div>
+  <ComboboxInput placeholder="Search countries…" />
+  <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
   <ComboboxContent>
     <ComboboxEmpty>No countries found.</ComboboxEmpty>
     <ComboboxList>
@@ -140,14 +134,12 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
   import "lesx/styles";
 </script>
 
-<ui-combobox class="lesx-combobox">
+<ui-combobox>
   <ui-combobox-label>Country</ui-combobox-label>
-  <div class="lesx-combobox-field">
-    <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
-    <ui-combobox-trigger>
-      <button type="button" aria-label="Show countries"><!-- chevron-down svg --></button>
-    </ui-combobox-trigger>
-  </div>
+  <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
+  <ui-combobox-trigger>
+    <button type="button" aria-label="Show countries"><!-- chevron-down svg --></button>
+  </ui-combobox-trigger>
   <ui-combobox-content hidden>
     <ui-combobox-empty>No countries found.</ui-combobox-empty>
     <ui-combobox-list>

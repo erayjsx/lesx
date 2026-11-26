@@ -3,11 +3,18 @@
 /* ui-sdk Combobox, styled from its data-slot parts. Markup:
    ui-combobox > label, .lesx-combobox-field (input + trigger), content > empty + list > items. */
 @layer lesx.components {
+  /* The root stacks the label over the input and lays the chevron button inside the input's end edge,
+     so no wrapper markup is needed. */
   :is(.lesx-combobox, [data-slot="combobox"]) {
     display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
     gap: 0.375rem;
     width: min(16rem, 100%);
     text-align: start;
+
+    & :is(input[data-slot="combobox-input"]) { grid-row: 2; grid-column: 1; }
+    & button[data-slot="combobox-trigger"] { grid-row: 2; grid-column: 1; justify-self: end; position: relative; inset: auto; margin-inline-end: 0.25rem; }
   }
 
   [data-slot="combobox-label"] {
@@ -16,12 +23,8 @@
     font-weight: 650;
   }
 
-  /* The input fills the field; the chevron button sits inside its end edge. */
-  .lesx-combobox-field {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
+  /* Older markup wrapped the input and button; the root now does the layout. */
+  .lesx-combobox-field { display: contents; }
 
   input[data-slot="combobox-input"] {
     box-sizing: border-box;
