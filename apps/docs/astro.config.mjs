@@ -75,6 +75,11 @@ export default defineConfig({
     // Copy buttons are rendered as Lesx IconButtons by DocsAppearance.astro.
     expressiveCode: { frames: { showCopyToClipboardButton: false } },
     head: [{
+      // Fix the cascade-layer order before any stylesheet: the build splits CSS into chunks and a
+      // lesx chunk loads first, which would otherwise rank its layers below starlight/lucode.
+      tag: 'style',
+      content: '@layer starlight, lucode, ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;',
+    }, {
       // Fetch the font with the HTML, before the CSS asks for it, so text renders in Allo on first paint.
       tag: 'link',
       attrs: { rel: 'preload', href: '/fonts/AlloVariableFriendly.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
@@ -127,6 +132,9 @@ export default defineConfig({
       lucode({
         navLinks: [
           { label: 'Docs', link: '/guides/quick-start/' },
+          { label: 'Sounds', link: '/guides/quick-start/' },
+          { label: 'Theme Editor', link: '/guides/quick-start/' },
+          { label: 'Previews', link: '/guides/quick-start/' },
         ],
       }),
     ]
