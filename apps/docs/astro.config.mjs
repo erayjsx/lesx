@@ -74,7 +74,15 @@ export default defineConfig({
     customCss: ['./src/styles/appearance.css'],
     // Copy buttons are rendered as Lesx IconButtons by DocsAppearance.astro.
     expressiveCode: { frames: { showCopyToClipboardButton: false } },
+    favicon: '/favicon-light.png',
     head: [{
+      // Light-scheme browsers get the blue mark (favicon option above), dark ones the white mark.
+      tag: 'link',
+      attrs: { rel: 'icon', type: 'image/png', href: '/favicon-light.png', media: '(prefers-color-scheme: light)' },
+    }, {
+      tag: 'link',
+      attrs: { rel: 'icon', type: 'image/png', href: '/favicon-dark.png', media: '(prefers-color-scheme: dark)' },
+    }, {
       // Fix the cascade-layer order before any stylesheet: the build splits CSS into chunks and a
       // lesx chunk loads first, which would otherwise rank its layers below starlight/lucode.
       tag: 'style',
