@@ -23,15 +23,16 @@ export function asButton(fw: Framework, part: string, text: string, attrs = "", 
 
 /** Wraps markup with each framework's imports. `body` gets the framework and returns its markup. */
 export function build(names: string[], webImports: string[], body: (fw: Framework) => string, script: Partial<Record<Framework, string>> = {}): Snippet {
-  const list = names.join(", ");
+
   const out = {} as Snippet;
   for (const fw of fws) {
     const markup = body(fw);
+    const used = names.filter((n) => new RegExp(`<${n}[\\s>/]`).test(markup)).join(", ");
     const extra = script[fw] ? `\n${script[fw]}` : "";
     out[fw] =
-      fw === "react" ? `import { ${list} } from "lesx/react";\nimport "lesx/styles";${extra}\n\n${markup}`
-      : fw === "vue" ? `<script setup lang="ts">\nimport { ${list} } from "lesx/vue";\nimport "lesx/styles";${extra}\n</script>\n\n<template>\n${pad(markup, "  ")}\n</template>`
-      : fw === "svelte" ? `<script lang="ts">\n  import { ${list} } from "lesx/svelte";\n  import "lesx/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`
+      fw === "react" ? `import { ${used} } from "lesx/react";\nimport "lesx/styles";${extra}\n\n${markup}`
+      : fw === "vue" ? `<script setup lang="ts">\nimport { ${used} } from "lesx/vue";\nimport "lesx/styles";${extra}\n</script>\n\n<template>\n${pad(markup, "  ")}\n</template>`
+      : fw === "svelte" ? `<script lang="ts">\n  import { ${used} } from "lesx/svelte";\n  import "lesx/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`
       : `<script type="module">\n${webImports.map((m) => `  import "lesx/web/${m}";`).join("\n")}\n  import "lesx/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`;
   }
   return out;
@@ -82,3 +83,34 @@ export const dialogNoClose = build(dialogNames, ["dialog"], dialog({ trigger: ["
 export const dialogConfirm = build(dialogNames, ["dialog"], dialog({ presentation: "auto", trigger: ["Confirm dialog"], title: "Apply preferences?", text: "Your account will use these settings.", cancel: "Cancel", confirm: ["Apply"], listen: true }));
 export const dialogDanger = build(dialogNames, ["dialog"], dialog({ presentation: "auto", trigger: ["Delete project", 'variant="danger-quiet"'], title: "Delete this project?", text: "This can't be undone.", cancel: "Cancel", confirm: ["Delete", 'variant="danger"'] }));
 export const dialogMedia = build(dialogNames, ["dialog"], dialog({ presentation: "auto", trigger: ["Image dialog"], title: "LegosX 2.3.3 is here", text: "Explore the updated watch party and 60 FPS playback.", cancel: "Cancel", confirm: ["Get started"], media: true }));
+
+// --- Popup: PopupContent lays out an optional img, a header (title + description) and a footer.
+const popupNames = ["Button", "Popup", "PopoverClose", "PopoverDescription", "PopoverTitle", "PopoverTrigger", "PopupContent"];
+const popup = (opts: { trigger?: string; position?: string; title: string; text: string; image?: boolean; actions?: [string, string?][]; rootAttrs?: Partial<Record<Framework, string>> }) =>
+  (fw: Framework) => {
+    const pos = opts.position ? (fw === "web" ? ` data-position="${opts.position}" inline` : ` position="${opts.position}"`) : "";
+    const content = fw === "web" ? `ui-popover-content${pos}${opts.trigger ? ' side="bottom" align="start" side-offset="8" hidden' : ""}` : `PopupContent${pos}${opts.trigger ? (fw === "vue" ? ' side="bottom" align="start" :side-offset="8"' : ' side="bottom" align="start" sideOffset={8}') : ""}`;
+    const close = fw === "web" ? `\n  <ui-popover-close><button type="button" data-variant="quiet" data-size="sm" aria-label="Close"><!-- x icon --></button></ui-popover-close>` : "";
+    const img = opts.image ? `\n  <img src="/artwork.png" alt="" />` : "";
+    const head = `\n  <header>\n    ${el(fw, "PopoverTitle", opts.title)}\n    ${el(fw, "PopoverDescription", opts.text)}\n  </header>`;
+    const foot = opts.actions ? `\n  <footer>\n${pad(opts.actions.map(([t, v]) => asButton(fw, "PopoverClose", t, "", v ?? "")).join("\n"), "    ")}\n  </footer>` : "";
+    const panel = `<${content}>${close}${img}${head}${foot}\n</${content.split(" ")[0]}>`;
+    const trigger = opts.trigger ? asButton(fw, "PopoverTrigger", opts.trigger, "", 'variant="quiet"') + "\n" : "";
+    const root = fw === "web" ? "ui-popover" : "Popup";
+    return `<${root}${opts.rootAttrs?.[fw] ?? ""}>\n${pad(trigger + panel, "  ")}\n</${root}>`;
+  };
+const popupWebImports = ["popover"];
+
+export const popupInfo = build(popupNames, popupWebImports, popup({ trigger: "Show details", title: "Quick information", text: "This panel opens beside its trigger and closes on an outside click or Escape." }));
+export const popupSidebar = build(popupNames, popupWebImports, popup({
+  position: "sidebar-footer", title: "Installation guide", text: "Add Lesx to your project.", actions: [["Open installation", 'variant="quiet"']],
+  rootAttrs: { react: " defaultOpen dismissible={false}", vue: ' default-open :dismissible="false"', svelte: " defaultOpen dismissible={false}", web: ' default-open dismissible="false"' },
+}));
+export const popupLeft = build(popupNames, popupWebImports, popup({
+  position: "content-left", title: "Save your changes?", text: "Your edits stay on this device until you save them.", actions: [["Later", 'variant="quiet"'], ["Save"]],
+  rootAttrs: { react: " defaultOpen dismissible={false}", vue: ' default-open :dismissible="false"', svelte: " defaultOpen dismissible={false}", web: ' default-open dismissible="false"' },
+}));
+export const popupRight = build(popupNames, popupWebImports, popup({
+  position: "content-right", title: "Workspace", text: "Manage your projects in one place.", image: true, actions: [["Cancel", 'variant="quiet"'], ["Get started"]],
+  rootAttrs: { react: " defaultOpen dismissible={false}", vue: ' default-open :dismissible="false"', svelte: " defaultOpen dismissible={false}", web: ' default-open dismissible="false"' },
+}));

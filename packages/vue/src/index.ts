@@ -25,7 +25,7 @@ export * from "./layout.js";
 export { CommandMenu } from "./command-menu.js";
 export { ContextMenu } from "./context-menu.js";
 export { MobileMenu } from "./mobile-menu.js";
-export { Popup } from "./popup.js";
+export { Popup, PopupContent } from "./popup.js";
 export { ScrollShadow } from "./scroll-shadow.js";
 export * from "./data.js";
 export * from "./icon-button.js";

@@ -1,88 +1,75 @@
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
+/* Popup: a popover panel laid out by role. A header holds the title and description, an optional
+   img becomes the artwork (the header fades over it), and a footer holds the actions.
+   PopupContent adds the class; in HTML, any popover content with a header gets the look. */
 @layer lesx.components {
-  .lesx-popup-content {
-    max-width: 100%;
-  }
-  .lesx-popup-content[data-position="sidebar-footer"] {
-    position: relative;
-    box-sizing: border-box;
-    width: 100%;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    padding: 0.75rem;
-    background: var(
-      --lesx-color-muted-surface,
-      color-mix(
-        in srgb,
-        var(--lesx-color-primary) 9%,
-        var(--lesx-color-surface)
-      )
-    );
-    transform-origin: bottom left;
-  }
-  .lesx-popup-content[data-position="sidebar-footer"]
-    :is(.lesx-popup-body, .lesx-popup-actions) {
-    padding: 0;
-  }
-  .lesx-popup-content[data-position="sidebar-footer"] .lesx-popup-close {
-    inset: 0.25rem 0.25rem auto auto;
-  }
-  .lesx-popup-content:is(
-    [data-position="content-left"],
-    [data-position="content-right"]
-  ) {
-    position: absolute;
-    inset-block-end: 0;
-    z-index: 30;
-  }
-  .lesx-popup-content[data-position="content-left"] {
-    inset-inline-start: 0;
-    transform-origin: bottom left;
-  }
-  .lesx-popup-content[data-position="content-right"] {
-    inset-inline-end: 0;
-    transform-origin: bottom right;
-  }
-  .lesx-popup-content {
+  :is(.lesx-popup-content, [data-slot="popover-content"]:has(> header)) {
     z-index: 30;
     display: grid;
     width: min(18rem, calc(100vw - 2rem));
+    max-width: 100%;
     overflow: hidden;
     padding: 0;
     border: 0;
     border-radius: var(--lesx-radius-2xl);
     background: var(--lesx-color-surface);
     color: var(--lesx-color-foreground);
-    box-shadow: none;
+    scale: 1;
+    transform-origin: var(--transform-origin, top left);
+    transition: opacity var(--lesx-duration-fast) ease, scale var(--lesx-duration-motion) var(--lesx-ease-standard);
+
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: 0.26; }
+    &[data-ending-style] { transition-duration: calc(var(--lesx-duration-motion) * 0.75); }
+
+    & > :is(header, .lesx-popup-body) { display: grid; gap: 0.25rem; padding: 1rem; }
+    & > :is(header, .lesx-popup-body):has(+ :is(footer, .lesx-popup-actions)) { padding-bottom: 0.875rem; }
+    /* Explicit margins, so page content styles (e.g. Starlight's `* + *` spacing) can't widen them. */
+    & :is([data-slot="popover-title"], .lesx-popup-title) { margin: 0; padding-inline-end: 1.75rem; font-size: 0.875rem; font-weight: 680; }
+    & :is([data-slot="popover-description"], .lesx-popup-description) { margin: 0; color: var(--lesx-color-muted); font-size: 0.75rem; line-height: 1.55; }
+
+    & > :is(footer, .lesx-popup-actions) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0 1rem 1rem;
+      /* ui-popover-close is display: contents, so stretch the buttons and links inside it too. */
+      & > *, & > * > :is(button, a) { flex: 1 1 0; min-width: 0; text-decoration: none; }
+    }
+
+    /* With artwork: the header sits over the image's lower part on a fade. */
+    & > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    &:has(> img) > :is(img, header, .lesx-popup-body) { grid-area: 1 / 1; }
+    &:has(> img) > :is(header, .lesx-popup-body) {
+      align-self: stretch;
+      align-content: end;
+      padding-top: 2rem;
+      background: linear-gradient(0deg, var(--lesx-color-surface) 0%, color-mix(in srgb, var(--lesx-color-surface) 86%, transparent) 18%, color-mix(in srgb, var(--lesx-color-surface) 46%, transparent) 45%, transparent 100%) bottom / 100% 82% no-repeat;
+    }
+
+    /* Placement (position prop / data-position). */
+    &[data-position="sidebar-footer"] {
+      position: relative;
+      box-sizing: border-box;
+      width: 100%;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding: 0.75rem;
+      background: color-mix(in srgb, var(--lesx-color-primary) 9%, var(--lesx-color-surface));
+      transform-origin: bottom left;
+      & > :is(header, footer, .lesx-popup-body, .lesx-popup-actions) { padding: 0; }
+      & .lesx-popup-close { inset: 0.25rem 0.25rem auto auto; }
+    }
+    &:is([data-position="content-left"], [data-position="content-right"]) { position: absolute; inset-block-end: 0; z-index: 30; }
+    &[data-position="content-left"] { inset-inline-start: 0; transform-origin: bottom left; }
+    &[data-position="content-right"] { inset-inline-end: 0; transform-origin: bottom right; }
   }
-  .lesx-popup-body {
-    display: grid;
-    gap: 0.25rem;
-    padding: 1rem;
-  }
-  .lesx-popup-image {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-  /* Explicit margins, so page content styles (e.g. Starlight's `* + *` spacing) can't widen them. */
-  .lesx-popup-title {
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 680;
-  }
-  .lesx-popup-description {
-    margin: 0;
-    color: var(--lesx-color-muted);
-    font-size: 0.75rem;
-    line-height: 1.55;
-  }
-  .lesx-popup-title {
-    padding-inline-end: 1.75rem;
-  }
-  .lesx-popup-close {
+
+  /* In HTML, a close button written first in the panel goes to the corner. */
+  :is(.lesx-popup-close, :is(.lesx-popup-content, [data-slot="popover-content"]:has(> header)) > ui-popover-close:first-child > button) {
     position: absolute;
+    z-index: 1;
     inset: 0.5rem 0.5rem auto auto;
     display: grid;
     place-items: center;
@@ -94,83 +81,10 @@
     color: var(--lesx-color-foreground);
     cursor: pointer;
   }
-  .lesx-popup-close:hover,
-  .lesx-popup-close:active {
-    background: transparent;
-  }
-  /* Text to buttons: 0.875rem; buttons to the edge: 1rem, same as the sides. */
-  .lesx-popup-body:has(+ .lesx-popup-actions) {
-    padding-bottom: 0.875rem;
-  }
-  .lesx-popup-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0 1rem 1rem;
-  }
-  /* ui-popover-close is display: contents, so stretch the buttons/links inside it too. */
-  .lesx-popup-actions > :is(button, a),
-  .lesx-popup-actions > * > :is(button, a),
-  .lesx-popup-actions > * {
-    flex: 1 1 0;
-    min-width: 0;
-    text-decoration: none;
-  }
-  .lesx-popup-illustrated :is(.lesx-popup-image, .lesx-popup-body) {
-    grid-area: 1 / 1;
-  }
-  .lesx-popup-illustrated .lesx-popup-body {
-    align-self: stretch;
-    align-content: end;
-    padding-top: 2rem;
-    background: linear-gradient(
-      0deg,
-      var(--lesx-color-surface) 0%,
-      color-mix(in srgb, var(--lesx-color-surface) 96%, transparent) 8%,
-      color-mix(in srgb, var(--lesx-color-surface) 86%, transparent) 18%,
-      color-mix(in srgb, var(--lesx-color-surface) 68%, transparent) 31%,
-      color-mix(in srgb, var(--lesx-color-surface) 46%, transparent) 45%,
-      color-mix(in srgb, var(--lesx-color-surface) 27%, transparent) 59%,
-      color-mix(in srgb, var(--lesx-color-surface) 13%, transparent) 73%,
-      color-mix(in srgb, var(--lesx-color-surface) 5%, transparent) 87%,
-      transparent 100%
-    );
-    background-position: bottom;
-    background-size: 100% 82%;
-    background-repeat: no-repeat;
-  }
-  .lesx-popup-close {
-    z-index: 1;
-  }
-  .lesx-popup-content {
-    scale: 1;
-    transform-origin: var(--transform-origin, top left);
-    transition:
-      opacity var(--lesx-duration-fast) ease,
-      scale var(--lesx-duration-motion) var(--lesx-ease-standard);
-  }
-  .lesx-popup-content:is([data-starting-style], [data-ending-style]) {
-    opacity: 0;
-    scale: 0.26;
-  }
-  .lesx-popup-content[data-ending-style] {
-    transition-duration: calc(var(--lesx-duration-motion) * 0.75);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lesx-popup-content {
-      transition: none;
-    }
-  }
+  .lesx-popup-image { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .lesx-popup-illustrated > .lesx-popup-image { grid-area: 1 / 1; }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(
-      .lesx-popup,
-      .lesx-popup-content,
-      .lesx-popup-panel,
-      .lesx-popup-backdrop
-    ) {
-      transition: none;
-    }
+    :is(.lesx-popup-content, [data-slot="popover-content"]:has(> header)) { transition: none; }
   }
 }
