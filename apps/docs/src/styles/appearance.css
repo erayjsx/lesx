@@ -649,3 +649,8 @@ html {
     padding-block-end: calc(6.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Splash pages (no sidebar) have no side gutter on phones in Lucode. */
+@media (max-width: 49.99rem) {
+  html:not([data-has-sidebar]) main[data-pagefind-body] { padding-inline: 1rem !important; }
+}

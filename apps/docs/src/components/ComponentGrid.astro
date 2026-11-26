@@ -48,60 +48,64 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
 ---
 
 <div class="component-grid not-content">
-  {pages.map((page) => {
+  {pages.map((page, i) => {
     const slug = page.id.replace(/^components\//, "").replace(/\.mdx?$/, "");
     return (
-      <a class="component-card" href={`/components/${slug}/`}>
+      <a class:list={["component-card", { tall: i % 3 === 1 }]} href={`/components/${slug}/`} title={page.data.description}>
         <span class="sketch" aria-hidden="true" inert set:html={sketches[slug] ?? fallback} />
-        <span class="meta">
-          <span class="name">{page.data.title}</span>
-          <span class="desc">{page.data.description}</span>
-        </span>
+        <span class="name">{page.data.title}</span>
       </a>
     );
   })}
 </div>
 
 <style is:global>
+  /* Full-bleed masonry of large tiles; each sketch loops a small animation of its component. */
   .component-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-auto-rows: 8.625rem;
+    grid-auto-flow: dense;
     gap: 0.75rem;
-    margin-block: 1.5rem;
+    margin-block: 2rem;
   }
 
   .component-card {
     --ink: var(--lesx-color-foreground);
     --fill: color-mix(in srgb, var(--ink) 9%, transparent);
     --soft: color-mix(in srgb, var(--ink) 5%, transparent);
+    position: relative;
     display: grid;
-    grid-template-rows: 8.5rem auto;
+    grid-row: span 2;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--lesx-color-border) 70%, transparent);
-    border-radius: 0.875rem;
+    border-radius: 1.5rem;
     background: var(--lesx-color-surface);
     color: var(--ink);
     text-decoration: none;
-    transition: border-color 0.15s, translate 0.15s;
+    transition: background-color 0.2s;
   }
-
-  .component-card:hover { border-color: var(--lesx-color-border); translate: 0 -2px; }
+  .component-card.tall { grid-row: span 3; }
+  .component-card:hover { background: color-mix(in srgb, var(--lesx-color-surface), var(--ink) 3%); }
   .component-card:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: 2px; }
 
   .component-card .sketch {
     display: grid;
     place-items: center;
-    padding: 1rem 1.25rem;
-    background-color: var(--lesx-color-background);
-    background-image: radial-gradient(color-mix(in srgb, var(--lesx-color-border) 70%, transparent) 1px, transparent 1px);
-    background-size: 0.875rem 0.875rem;
     overflow: hidden;
     pointer-events: none;
   }
+  .component-grid .component-card .sketch > * { width: 13rem; max-width: 13rem; zoom: 1.5; }
 
-  .component-card .meta { display: grid; gap: 0.25rem; padding: 0.75rem 0.875rem 0.875rem; border-top: 1px solid color-mix(in srgb, var(--lesx-color-border) 50%, transparent); }
-  .component-card .name { font-size: 0.875rem; font-weight: 600; }
-  .component-card .desc { overflow: hidden; color: var(--lesx-color-muted); font-size: 0.75rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .component-card .name {
+    position: absolute;
+    inset-inline-start: 0.875rem;
+    inset-block-end: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 99px;
+    background: var(--fill);
+    font-size: 0.8125rem;
+    font-weight: 550;
+  }
 
   /* Sketch vocabulary */
   .sketch .row { display: flex; align-items: center; gap: 0.375rem; width: 100%; justify-content: center; }
@@ -163,5 +167,48 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
   .sketch .tab.on { background: var(--lesx-color-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 15%); }
   .sketch .shimmer { background: linear-gradient(90deg, var(--soft), var(--fill), var(--soft)); background-size: 200% 100%; animation: sketch-shimmer 1.6s linear infinite; }
   @keyframes sketch-shimmer { to { background-position: -200% 0; } }
-  @media (prefers-reduced-motion: reduce) { .sketch .shimmer { animation: none; } }
+
+  /* Looping demo motion: each state plays, holds, and returns. */
+  .sketch .btn.solid, .sketch .icon.solid { animation: sk-press 2.4s ease-in-out infinite; }
+  .sketch .switch::after { animation: sk-knob 3s ease-in-out infinite; }
+  .sketch .switch.on::after { animation-direction: reverse; }
+  .sketch .switch { animation: sk-track 3s ease-in-out infinite; }
+  .sketch .switch.on { animation-direction: reverse; }
+  .sketch .check, .sketch .radio { animation: sk-tick 3s steps(1) infinite; }
+  .sketch .check.on, .sketch .radio.on { animation-delay: -1.5s; }
+  .sketch .seg .tab.on { animation: sk-seg 4.5s ease-in-out infinite; }
+  .sketch .pop, .sketch .panel, .sketch .tip { transform-origin: top center; animation: sk-pop 3.2s cubic-bezier(.2,.8,.2,1) infinite; }
+  .sketch .tip { transform-origin: bottom center; }
+  .sketch .toast:not(.back1, .back2) { animation: sk-toast 3.6s cubic-bezier(.2,.8,.2,1) infinite; }
+  .sketch .progress > span { animation: sk-progress 2.8s ease-in-out infinite; }
+  .sketch .slide { animation: sk-slide 3.6s ease-in-out infinite; }
+  .sketch .tag { animation: sk-float 3s ease-in-out infinite; }
+  .sketch .tag:nth-child(2) { animation-delay: -1s; }
+  .sketch .tag:nth-child(3) { animation-delay: -2s; }
+  .sketch .row > .icon:not(.solid), .sketch .btn.sq, .sketch .btn.sq-l, .sketch .btn.sq-r { animation: sk-hover 3s steps(1) infinite; }
+  .sketch .row > :nth-child(2) { animation-delay: -1s; }
+  .sketch .row > :nth-child(3) { animation-delay: -2s; }
+  .sketch .row > :nth-child(4) { animation-delay: -0.5s; }
+  .sketch .field { animation: sk-focus 3s ease-in-out infinite; }
+  .sketch .side { animation: sk-side 4s ease-in-out infinite; }
+  .sketch .fade { animation: sk-scroll 4s ease-in-out infinite alternate; }
+  .sketch .media { animation: sk-shine 3s ease-in-out infinite; background-size: 200% 100%; }
+
+  @keyframes sk-press { 0%, 40%, 60%, 100% { scale: 1; } 50% { scale: 0.92; } }
+  @keyframes sk-knob { 0%, 35% { translate: 0; } 50%, 85% { translate: 1rem; } 100% { translate: 0; } }
+  @keyframes sk-track { 0%, 35%, 100% { background: var(--fill); } 50%, 85% { background: var(--ink); } }
+  @keyframes sk-tick { 0% { background: var(--soft); border-color: var(--fill); } 50% { background: var(--ink); border-color: var(--ink); } }
+  @keyframes sk-seg { 0%, 25% { translate: 0; } 33%, 58% { translate: calc(100% + 0.125rem); } 66%, 92% { translate: calc(200% + 0.25rem); } 100% { translate: 0; } }
+  @keyframes sk-pop { 0%, 8% { opacity: 0; scale: 0.92; } 22%, 78% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 0.96; } }
+  @keyframes sk-toast { 0%, 5% { opacity: 0; translate: 0 1.5rem; } 20%, 75% { opacity: 1; translate: 0; } 90%, 100% { opacity: 0; translate: 120% 0; } }
+  @keyframes sk-progress { 0% { width: 0; } 70% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+  @keyframes sk-slide { 0%, 30% { translate: 0; } 45%, 80% { translate: -3.75rem; } 95%, 100% { translate: 0; } }
+  @keyframes sk-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.25rem; } }
+  @keyframes sk-hover { 0%, 100% { background: var(--fill); } 33% { background: color-mix(in srgb, var(--ink) 22%, transparent); } 66% { background: var(--fill); } }
+  @keyframes sk-focus { 0%, 30%, 100% { box-shadow: none; } 45%, 85% { box-shadow: 0 0 0 2px var(--fill); border-color: var(--ink); } }
+  @keyframes sk-side { 0%, 30%, 100% { width: 32%; } 45%, 85% { width: 12%; } }
+  @keyframes sk-scroll { to { translate: 0 -1.25rem; } }
+  @keyframes sk-shine { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+
+  @media (prefers-reduced-motion: reduce) { .component-grid .sketch * { animation: none !important; } }
 </style>
