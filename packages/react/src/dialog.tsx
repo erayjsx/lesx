@@ -10,11 +10,14 @@ export type DialogContentProps = ComponentProps<typeof Content> & {
   /** Show the X button in the corner. */
   closeButton?: boolean;
   closeLabel?: string;
+  /** "media": put an image and the title in a <header> for a cover with the copy laid over it. */
+  variant?: "default" | "media";
 };
 
 export function DialogContent({
   closeButton = true,
   closeLabel = "Close",
+  variant,
   children,
   ...props
 }: DialogContentProps) {
@@ -26,7 +29,7 @@ export function DialogContent({
     />
   );
   return (
-    <Content {...props}>
+    <Content {...props} data-variant={variant}>
       {typeof children === "function"
         ? (state) => (
             <>

@@ -1,7 +1,7 @@
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
 @layer lesx.components {
-  :is(.lesx-button, [data-slot="button"]) {
+  :is(.lesx-button, [data-slot="button"], button[data-variant]) {
     --lesx-button-danger-quiet-hover: color-mix(
       in srgb,
       var(--lesx-color-danger) 16%,
@@ -55,67 +55,67 @@
       scale var(--lesx-duration-fast) var(--lesx-ease-standard);
   }
 
-  :is(.lesx-button--sm, [data-slot="button"][data-size="sm"]) {
+  :is(.lesx-button--sm, :is([data-slot="button"], button[data-variant])[data-size="sm"]) {
     min-height: var(--lesx-button-height-sm);
     padding: 0.1875rem 0.625rem;
     font-size: var(--lesx-font-size-xs);
   }
 
-  :is(.lesx-button--lg, [data-slot="button"][data-size="lg"]) {
+  :is(.lesx-button--lg, :is([data-slot="button"], button[data-variant])[data-size="lg"]) {
     min-height: var(--lesx-button-height-lg);
     padding: 0.5rem 1rem;
     font-size: var(--lesx-font-size-md);
   }
 
-  :is(.lesx-button--quiet, [data-slot="button"][data-variant="quiet"]) {
+  :is(.lesx-button--quiet, :is([data-slot="button"], button)[data-variant="quiet"]) {
     --lesx-button-bg: var(--lesx-button-quiet);
     --lesx-button-hover: var(--lesx-button-quiet-hover);
     --lesx-button-fg: var(--lesx-color-foreground);
   }
 
-  :is(.lesx-button--danger, [data-slot="button"][data-variant="danger"]) {
+  :is(.lesx-button--danger, :is([data-slot="button"], button)[data-variant="danger"]) {
     --lesx-button-bg: var(--lesx-color-danger);
     --lesx-button-hover: var(--lesx-button-danger-hover);
     --lesx-button-fg: var(--lesx-color-on-danger);
   }
 
-  :is(.lesx-button--danger-quiet, [data-slot="button"][data-variant="danger-quiet"]) {
+  :is(.lesx-button--danger-quiet, :is([data-slot="button"], button)[data-variant="danger-quiet"]) {
     --lesx-button-bg: var(--lesx-button-danger-quiet);
     --lesx-button-hover: var(--lesx-button-danger-quiet-hover);
     --lesx-button-fg: var(--lesx-color-danger);
   }
 
-  :is(.lesx-button--outline, [data-slot="button"][data-variant="outline"]) {
+  :is(.lesx-button--outline, :is([data-slot="button"], button)[data-variant="outline"]) {
     --lesx-button-bg: transparent;
     --lesx-button-hover: var(--lesx-button-quiet);
     --lesx-button-fg: var(--lesx-color-primary);
     border: 1px solid var(--lesx-color-border);
   }
 
-  :is(.lesx-button, [data-slot="button"]):where(:not([data-disabled], [data-pending])):is(
+  :is(.lesx-button, [data-slot="button"], button[data-variant]):where(:not([data-disabled], [data-pending])):is(
       :hover,
       :active
     ) {
     background: var(--lesx-button-hover, var(--lesx-button-primary-hover));
   }
 
-  :is(.lesx-button, [data-slot="button"])[data-disabled] {
+  :is(.lesx-button, [data-slot="button"], button[data-variant])[data-disabled] {
     opacity: 0.5;
     cursor: default;
   }
 
-  :is(.lesx-button, [data-slot="button"])[data-pending] {
+  :is(.lesx-button, [data-slot="button"], button[data-variant])[data-pending] {
     cursor: wait;
   }
 
-  :is(.lesx-button, [data-slot="button"]):focus-visible {
+  :is(.lesx-button, [data-slot="button"], button[data-variant]):focus-visible {
     outline: 2px solid var(--lesx-color-focus);
     outline-offset: 2px;
     background: var(--lesx-button-quiet);
     color: var(--lesx-color-foreground);
   }
 
-  :is(.lesx-button, [data-slot="button"]):is(
+  :is(.lesx-button, [data-slot="button"], button[data-variant]):is(
       .lesx-button--quiet,
       .lesx-button--danger-quiet
     ):focus-visible {
@@ -124,7 +124,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.lesx-button, [data-slot="button"]) {
+    :is(.lesx-button, [data-slot="button"], button[data-variant]) {
       transition: none;
     }
   }

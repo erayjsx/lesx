@@ -11,10 +11,12 @@ export const DialogContent = defineComponent({
     /** Show the X button in the corner. */
     closeButton: { type: Boolean, default: true },
     closeLabel: { type: String, default: "Close" },
+    /** "media": put an image and the title in a <header> for a cover with the copy laid over it. */
+    variant: String as () => "default" | "media",
   },
   setup(props, { attrs, slots }) {
     return () =>
-      h(Content as any, attrs, {
+      h(Content as any, { ...attrs, "data-variant": props.variant }, {
         ...slots,
         default: (scope: unknown) => [
           slots.default?.(scope),

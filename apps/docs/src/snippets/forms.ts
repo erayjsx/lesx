@@ -417,14 +417,13 @@ import "lesx/styles";
   <TooltipContent>This action is available from Settings.</TooltipContent>
 </Tooltip>`,
   web: `<script type="module">
-  import "lesx/web/button";
   import "lesx/web/tooltip";
   import "lesx/styles";
 </script>
 
 <ui-tooltip>
   <ui-tooltip-trigger>
-    <ui-button><button type="button" data-variant="quiet">Tooltip</button></ui-button>
+    <button type="button" data-variant="quiet">Tooltip</button>
   </ui-tooltip-trigger>
   <ui-tooltip-content side-offset="6" hidden>This action is available from Settings.</ui-tooltip-content>
 </ui-tooltip>`,
@@ -476,14 +475,13 @@ import "lesx/styles";
   </MenuContent>
 </Menu>`,
   web: `<script type="module">
-  import "lesx/web/button";
   import "lesx/web/menu";
   import "lesx/styles";
 </script>
 
 <ui-menu>
   <ui-menu-trigger>
-    <ui-button><button type="button" data-variant="quiet">Account actions</button></ui-button>
+    <button type="button" data-variant="quiet">Account actions</button>
   </ui-menu-trigger>
   <ui-menu-content hidden>
     <ui-menu-item value="profile">Profile</ui-menu-item>
