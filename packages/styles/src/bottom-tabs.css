@@ -1,87 +1,56 @@
 @import "./tabs.css";
 
+/* Bottom Tabs: Tabs with placement="bottom". Each tab holds an icon and a text label;
+   the pill variant (default) shows only the icons, "normal" shows both. */
 @layer lesx.components {
-  .lesx-bottom-tabs {
+  :is(.lesx-bottom-tabs, [data-slot="tabs"][data-placement="bottom"]) {
     width: 100%;
-  }
 
-  .lesx-bottom-tabs-list {
-    width: 100%;
-    box-sizing: border-box;
-    padding-block-end: max(0.25rem, env(safe-area-inset-bottom));
-  }
+    & [data-slot="tabs-list"] {
+      box-sizing: border-box;
+      width: 100%;
+      padding-block-end: max(0.25rem, env(safe-area-inset-bottom));
+    }
+    & :is([data-slot="tabs-list"], [data-slot="tabs-tab"], [data-slot="tabs-indicator"]) { border-radius: 999px; }
 
-  .lesx-bottom-tabs-list .lesx-tabs-tab {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 0.25rem;
-    flex: 1 1 0;
-    min-inline-size: 0;
-    min-height: 3rem;
-    box-sizing: border-box;
-    padding-inline: 0.25rem;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+    & [data-slot="tabs-tab"] {
+      box-sizing: border-box;
+      display: grid;
+      flex: 1 1 0;
+      justify-items: center;
+      align-content: center;
+      gap: 0.25rem;
+      min-inline-size: 0;
+      min-height: 3rem;
+      padding-inline: 0.25rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
 
-  .lesx-bottom-tabs-list .lesx-tabs-tab > svg {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
+      & > svg { width: 1.125rem; height: 1.125rem; }
+      &:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: -2px; }
+    }
 
-  .lesx-bottom-tabs-list .lesx-tabs-tab:focus-visible {
-    outline: 2px solid var(--lesx-color-focus);
-    outline-offset: -2px;
-  }
+    /* Pill: a compact rounded bar of icons; the text stays as the tab's accessible name. */
+    &:not([data-variant="normal"]) {
+      & [data-slot="tabs-tab"] > :not(svg, [aria-hidden="true"]) { display: none; }
+      & [data-slot="tabs-list"] {
+        width: fit-content;
+        margin-inline: auto;
+        margin-block-end: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+        padding: 0.1875rem;
+        border: 1px solid color-mix(in srgb, var(--lesx-color-foreground) 12%, transparent);
+      }
+      & [data-slot="tabs-tab"] { flex: 0 1 3.25rem; inline-size: 3.25rem; min-height: 2.25rem; }
+    }
 
-  .lesx-bottom-tabs :is(.lesx-bottom-tabs-list, .lesx-tabs-tab, .lesx-tabs-indicator) {
-    border-radius: 999px;
-  }
-
-  .lesx-bottom-tabs:not([data-variant="normal"]) .lesx-bottom-tabs-label {
-    display: none;
-  }
-
-  .lesx-bottom-tabs:not([data-variant="normal"]) .lesx-bottom-tabs-list {
-    width: fit-content;
-    margin-inline: auto;
-    margin-block-end: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-    padding: 0.1875rem;
-    border: 1px solid color-mix(in srgb, var(--lesx-color-foreground) 12%, transparent);
-  }
-
-  .lesx-bottom-tabs:not([data-variant="normal"]) .lesx-tabs-tab {
-    flex: 0 1 3.25rem;
-    inline-size: 3.25rem;
-    min-height: 2.25rem;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-bottom-tabs-list {
-    gap: 0;
-    padding: 0 0 env(safe-area-inset-bottom);
-    border-radius: 0;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-tabs-tab {
-    border-radius: 0;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-tabs-tab:focus-visible {
-    background: transparent;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-tabs-indicator {
-    display: none;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-bottom-tabs-label {
-    font-size: 0.625rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-
-  .lesx-bottom-tabs[data-variant="normal"] .lesx-tabs-tab:not([data-selected]) {
-    opacity: 0.7;
+    /* Normal: a full-width bar with labels under the icons. */
+    &[data-variant="normal"] {
+      & [data-slot="tabs-list"] { gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-radius: 0; }
+      & [data-slot="tabs-tab"] { border-radius: 0; }
+      & [data-slot="tabs-tab"]:focus-visible { background: transparent; }
+      & [data-slot="tabs-tab"]:not([data-selected]) { opacity: 0.7; }
+      & [data-slot="tabs-tab"] > :not(svg, [aria-hidden="true"]) { font-size: 0.625rem; font-weight: 600; line-height: 1.2; }
+      & [data-slot="tabs-indicator"] { display: none; }
+    }
   }
 }

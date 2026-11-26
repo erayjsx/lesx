@@ -10,10 +10,10 @@ export const Badge: FunctionalComponent<
     slots.default?.(),
   );
 
-export const Card: FunctionalComponent<HTMLAttributes> = (props, { slots }) =>
+export const Card: FunctionalComponent<HTMLAttributes & { variant?: "default" | "cover" }> = ({ variant, ...props }, { slots }) =>
   h(
     "article",
-    { ...props, class: ["lesx-card", props.class] },
+    { ...props, class: ["lesx-card", props.class], "data-variant": variant },
     slots.default?.(),
   );
 

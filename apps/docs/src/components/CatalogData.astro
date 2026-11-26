@@ -22,12 +22,12 @@ const show = (...names: string[]) => !component || names.includes(component);
     )}
     {show("card") && (
     <article class="lesx-card">
-      <div class="lesx-card-body">
+      <div>
         <h3>Billing</h3>
         <p>Manage billing and review invoices.</p>
         <div><span class="lesx-badge" data-tone="accent">Active</span></div>
-        <footer class="lesx-card-actions"><button type="button" class={buttonClass({ variant: "quiet" })}>View account</button></footer>
       </div>
+      <footer><button type="button" class={buttonClass({ variant: "quiet" })}>View account</button></footer>
     </article>
     )}
 

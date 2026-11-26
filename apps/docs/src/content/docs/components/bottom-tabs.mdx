@@ -5,40 +5,8 @@ description: Switch between mobile views with icon tabs at the bottom.
 
 import Example from "../../../components/Example.astro";
 import BottomTabsExample from "../../../components/BottomTabsExample.astro";
+import { bottomTabsPill, bottomTabsNormal } from "../../../snippets/content";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
-
-export const bottomTabsCode = `
-<script type="module">
-  import "lesx/web/tabs";
-  import "lesx/styles";
-</script>
-
-<ui-tabs class="lesx-tabs lesx-bottom-tabs" default-value="home">
-  <ui-tabs-panel value="home">Your workspace at a glance.</ui-tabs-panel>
-  <ui-tabs-panel value="search" hidden>Find something in your workspace.</ui-tabs-panel>
-  <ui-tabs-panel value="settings" hidden>Manage your workspace preferences.</ui-tabs-panel>
-  <ui-tabs-list class="lesx-tabs-list lesx-bottom-tabs-list" aria-label="Workspace views">
-    <ui-tabs-indicator class="lesx-tabs-indicator"></ui-tabs-indicator>
-    <ui-tabs-tab value="home">
-      <button class="lesx-tabs-tab" type="button" aria-label="Home">
-        <span aria-hidden="true">⌂</span>
-        <span class="lesx-bottom-tabs-label">Home</span>
-      </button>
-    </ui-tabs-tab>
-    <ui-tabs-tab value="search">
-      <button class="lesx-tabs-tab" type="button" aria-label="Search">
-        <span aria-hidden="true">⌕</span>
-        <span class="lesx-bottom-tabs-label">Search</span>
-      </button>
-    </ui-tabs-tab>
-    <ui-tabs-tab value="settings">
-      <button class="lesx-tabs-tab" type="button" aria-label="Settings">
-        <span aria-hidden="true">⚙</span>
-        <span class="lesx-bottom-tabs-label">Settings</span>
-      </button>
-    </ui-tabs-tab>
-  </ui-tabs-list>
-</ui-tabs>`;
 
 ## Install
 
@@ -46,9 +14,9 @@ export const bottomTabsCode = `
 
 ## Usage
 
-Place the tab list after the panels so it appears below the active view. Give each tab an accessible name and mark decorative icons with `aria-hidden="true"`.
+Set `placement="bottom"` on Tabs and place the tab list after the panels so it appears below the active view. Give each tab an accessible name and mark decorative icons with `aria-hidden="true"`.
 
-<Example label="Bottom tabs" lang="html" code={bottomTabsCode}>
+<Example label="Bottom tabs" code={bottomTabsPill}>
   <BottomTabsExample />
 </Example>
 
@@ -58,9 +26,9 @@ Use Bottom Tabs for panels on the same page. For links to different pages, use a
 
 ### Pill
 
-The default variant shows icons in a fully rounded bar. Each icon keeps its accessible name.
+The default `variant="pill"` shows icons in a fully rounded bar. Each icon keeps its accessible name.
 
-<Example label="Pill bottom tabs" lang="html" code={bottomTabsCode.replace('default-value="home"', 'data-variant="pill" default-value="home"')}>
+<Example label="Pill bottom tabs" code={bottomTabsPill}>
   <BottomTabsExample variant="pill" />
 </Example>
 
@@ -68,6 +36,6 @@ The default variant shows icons in a fully rounded bar. Each icon keeps its acce
 
 Tabs share a single background and keep their label weight as selection changes. Inactive tabs appear muted.
 
-<Example label="Normal bottom tabs" lang="html" code={bottomTabsCode.replace('default-value="home"', 'data-variant="normal" default-value="home"')}>
+<Example label="Normal bottom tabs" code={bottomTabsNormal}>
   <BottomTabsExample variant="normal" />
 </Example>

@@ -11,8 +11,8 @@ export function Badge({
   );
 }
 
-export function Card({ className = "", ...props }: ComponentProps<"article">) {
-  return <article {...props} className={`lesx-card ${className}`} />;
+export function Card({ className = "", variant, ...props }: ComponentProps<"article"> & { variant?: "default" | "cover" }) {
+  return <article {...props} className={`lesx-card ${className}`} data-variant={variant} />;
 }
 
 export function Header({ className = "", ...props }: ComponentProps<"header">) {
