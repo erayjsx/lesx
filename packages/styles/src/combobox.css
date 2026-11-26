@@ -81,7 +81,9 @@
     overflow: auto;
     border: 1px solid var(--lesx-color-border);
     border-radius: var(--lesx-radius-xl);
-    background: var(--lesx-color-surface);
+    background: var(--lesx-popup-surface, var(--lesx-color-surface));
+    -webkit-backdrop-filter: var(--lesx-popup-blur);
+    backdrop-filter: var(--lesx-popup-blur);
     color: var(--lesx-color-foreground);
     box-shadow: 0 0.75rem 2rem -0.75rem rgb(0 0 0 / 22%);
     transform-origin: top;

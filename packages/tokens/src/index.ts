@@ -46,6 +46,9 @@ export const primitiveTokens = {
   /** How far clickable components shrink while pressed; 1 turns the effect off. */
   "press-scale": ".97",
   "duration-fast": "140ms",
+  /** Floating panels (menus, dropdowns, popovers, selects): a translucent surface over a strong blur. */
+  "popup-surface": "color-mix(in srgb, var(--lesx-color-surface) 72%, transparent)",
+  "popup-blur": "blur(24px) saturate(1.8)",
   "duration-motion": "260ms",
   "ease-standard": "cubic-bezier(.2, .75, .25, 1)",
   /** A light spring with a small overshoot, for things that move into place (thumbs, indicators). */
@@ -59,7 +62,8 @@ export const lightTokens = {
   "color-surface": alias("white"),
   "color-primary": alias("black"),
   "color-on-primary": alias("white"),
-  "color-border": alias("zinc200"),
+  /** A translucent hairline: it sits lightly on any surface. */
+  "color-border": "color-mix(in srgb, var(--lesx-color-foreground) 9%, transparent)",
   "color-control": alias("zinc500"),
   "color-danger": alias("rose700"),
   "color-on-danger": alias("white"),
@@ -73,7 +77,7 @@ export const darkTokens = {
   "color-surface": alias("zinc900"),
   "color-primary": alias("zinc100"),
   "color-on-primary": alias("zinc900"),
-  "color-border": alias("zinc700"),
+  "color-border": "color-mix(in srgb, var(--lesx-color-foreground) 10%, transparent)",
   "color-control": alias("zinc400"),
   "color-danger": alias("rose300"),
   "color-on-danger": alias("rose950"),

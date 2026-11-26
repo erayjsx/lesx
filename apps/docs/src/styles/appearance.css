@@ -321,6 +321,7 @@
   --lesx-color-primary: var(--docs-action);
   --lesx-color-on-primary: var(--docs-on-action, var(--docs-surface));
   --lesx-color-focus: var(--docs-action);
+  --border: color-mix(in srgb, var(--foreground) 9%, transparent);
   --lesx-color-border: var(--border);
   --lesx-color-muted: var(--gray-3);
   --lesx-color-control: var(--gray-4);

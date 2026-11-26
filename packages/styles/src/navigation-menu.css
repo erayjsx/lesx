@@ -70,7 +70,9 @@
     box-sizing: border-box;
     border: 1px solid var(--lesx-color-border);
     border-radius: var(--lesx-radius-xl);
-    background: var(--lesx-color-surface);
+    background: var(--lesx-popup-surface, var(--lesx-color-surface));
+    -webkit-backdrop-filter: var(--lesx-popup-blur);
+    backdrop-filter: var(--lesx-popup-blur);
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 16%);
     transform-origin: top center;
     transition:
