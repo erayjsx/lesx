@@ -24,7 +24,7 @@ const slides = [
 ---
 
 <ui-carousel
-  class:list={["lesx-carousel", `lesx-carousel--${effect}`, { "lesx-carousel--multi": perPage > 1 }]}
+  data-effect={effect === "slide" && perPage > 1 ? "multi" : effect}
   style={`--lesx-carousel-per-view: ${perPage}`}
   aria-label="Featured collections"
   loop={loop || undefined}
@@ -33,12 +33,11 @@ const slides = [
   slides-per-page={perPage}
   align={align}
 >
-  <div class="lesx-carousel-track">
-    {arrows && <ui-carousel-previous><button type="button" class="lesx-carousel-arrow" aria-label="Previous slide" set:html={renderIcon(ChevronLeft, { size: 16 })} /></ui-carousel-previous>}
-    <ui-carousel-viewport class="lesx-carousel-viewport">
-      <ui-carousel-content class="lesx-carousel-content">
+    {arrows && <ui-carousel-previous><button type="button" aria-label="Previous slide" set:html={renderIcon(ChevronLeft, { size: 16 })} /></ui-carousel-previous>}
+    <ui-carousel-viewport>
+      <ui-carousel-content>
         {slides.map((slide) => (
-          <ui-carousel-item class="lesx-carousel-item">
+          <ui-carousel-item>
             <article class="lesx-carousel-slide" data-image style={`--lesx-carousel-image: ${slide.art}`}>
               <span class="lesx-carousel-eyebrow">{slide.eyebrow}</span>
               <h3>{slide.title}</h3>
@@ -48,12 +47,11 @@ const slides = [
         ))}
       </ui-carousel-content>
     </ui-carousel-viewport>
-    {arrows && <ui-carousel-next><button type="button" class="lesx-carousel-arrow" aria-label="Next slide" set:html={renderIcon(ChevronRight, { size: 16 })} /></ui-carousel-next>}
-  </div>
+    {arrows && <ui-carousel-next><button type="button" aria-label="Next slide" set:html={renderIcon(ChevronRight, { size: 16 })} /></ui-carousel-next>}
   {indicators && (
-    <ui-carousel-indicator-group class="lesx-carousel-indicators" aria-label="Choose a slide">
+    <ui-carousel-indicator-group aria-label="Choose a slide">
       {slides.map((_, index) => (
-        <ui-carousel-indicator page={index + 1}><button type="button" class="lesx-carousel-indicator" aria-label={`Go to slide ${index + 1}`}></button></ui-carousel-indicator>
+        <ui-carousel-indicator page={index + 1}><button type="button" aria-label={`Go to slide ${index + 1}`}></button></ui-carousel-indicator>
       ))}
     </ui-carousel-indicator-group>
   )}

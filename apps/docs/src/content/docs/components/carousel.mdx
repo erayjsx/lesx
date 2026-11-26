@@ -7,7 +7,7 @@ import Example from "../../../components/Example.astro";
 import CarouselExample from "../../../components/CarouselExample.astro";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Swipe, drag, use the arrows, the indicators or the arrow keys to move between slides. The effect is a class on the root (`lesx-carousel--slide`, `--fade`, `--scale`); everything else is a prop.
+Swipe, drag, use the arrows, the indicators or the arrow keys to move between slides. Choose the look with the `effect` prop (`slide`, `fade` or `scale`); everything else is a prop too. The parts are styled for you, so no classes are needed.
 
 ## Install
 
@@ -18,24 +18,18 @@ Swipe, drag, use the arrows, the indicators or the arrow keys to move between sl
 The default: slides move sideways. `loop` wraps from the last slide back to the first.
 
 <Example label="Slide carousel" code={`
-<Carousel className="lesx-carousel lesx-carousel--slide" loop aria-label="Featured collections">
-  <div className="lesx-carousel-track">
+<Carousel loop aria-label="Featured collections">
     <CarouselPrevious aria-label="Previous slide"><ChevronLeft /></CarouselPrevious>
     <CarouselViewport>
       <CarouselContent>
         {slides.map((slide) => (
           <CarouselItem key={slide.title}>
-            <article className="lesx-carousel-slide">
-              <span className="lesx-carousel-eyebrow">{slide.eyebrow}</span>
-              <h3>{slide.title}</h3>
-              <p>{slide.text}</p>
-            </article>
+            <img src={slide.image} alt={slide.title} />
           </CarouselItem>
         ))}
       </CarouselContent>
     </CarouselViewport>
     <CarouselNext aria-label="Next slide"><ChevronRight /></CarouselNext>
-  </div>
   <CarouselIndicatorGroup aria-label="Choose a slide">
     {slides.map((_, i) => (
       <CarouselIndicator key={i} page={i + 1} aria-label={"Go to slide " + (i + 1)} />
@@ -47,10 +41,10 @@ The default: slides move sideways. `loop` wraps from the last slide back to the 
 
 ## Fade with autoplay
 
-`lesx-carousel--fade` dims the slides that aren't active. `defaultPlaying` starts autoplay; `interval` sets the delay in ms. Autoplay pauses while the pointer or focus is inside.
+`effect="fade"` dims the slides that aren't active. `defaultPlaying` starts autoplay; `interval` sets the delay in ms. Autoplay pauses while the pointer or focus is inside.
 
 <Example label="Fade carousel with autoplay" code={`
-<Carousel className="lesx-carousel lesx-carousel--fade" loop defaultPlaying interval={3000}>
+<Carousel effect="fade" loop defaultPlaying interval={3000}>
   …
 </Carousel>`}>
   <CarouselExample effect="fade" loop autoplay interval={3000} />
@@ -58,11 +52,10 @@ The default: slides move sideways. `loop` wraps from the last slide back to the 
 
 ## Scale
 
-`lesx-carousel--scale` shows the neighbours peeking in, smaller and dimmed, and grows the active slide into place. Use a fractional `slidesPerPage` and `align="center"`.
+`effect="scale"` shows the neighbours peeking in, smaller and dimmed, and grows the active slide into place. Use a fractional `slidesPerPage` and `align="center"`.
 
 <Example label="Scale carousel" code={`
-<Carousel className="lesx-carousel lesx-carousel--scale" loop slidesPerPage={1.3} align="center"
-  style={{ "--lesx-carousel-per-view": 1.3 }}>
+<Carousel effect="scale" loop slidesPerPage={1.3} align="center">
   …
 </Carousel>`}>
   <CarouselExample effect="scale" loop perPage={1.3} align="center" />
@@ -70,11 +63,10 @@ The default: slides move sideways. `loop` wraps from the last slide back to the 
 
 ## Multiple slides
 
-Show several slides at once with `slidesPerPage`, and set `--lesx-carousel-per-view` to the same number. Arrows are optional; drag or use the indicators.
+Show several slides at once with `slidesPerPage`; slide widths follow it. Arrows are optional; drag or use the indicators.
 
 <Example label="Multiple slides" code={`
-<Carousel className="lesx-carousel lesx-carousel--multi" slidesPerPage={2}
-  style={{ "--lesx-carousel-per-view": 2 }}>
+<Carousel slidesPerPage={2}>
   …
 </Carousel>`}>
   <CarouselExample perPage={2} arrows={false} />
@@ -106,10 +98,6 @@ import "lesx/styles";
 | `drag` | `boolean` | `true` |
 | `dragFree` | `boolean`, momentum instead of snapping | `false` |
 | `defaultPage` / `page` | `number` | `1` |
+| `effect` | `"slide" \| "fade" \| "scale"` | `"slide"` |
 
-| Class | Effect |
-| --- | --- |
-| `lesx-carousel--slide` | Slides move sideways |
-| `lesx-carousel--fade` | Inactive slides fade out |
-| `lesx-carousel--scale` | Neighbours peek in smaller; the active slide grows |
-| `lesx-carousel--multi` | Several slides per page |
+In plain HTML, set the effect with `data-effect` on `ui-carousel`.
