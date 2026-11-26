@@ -81,6 +81,10 @@ export const dialogCloseClass = buttonClass(
   { variant: "quiet", size: "sm" },
   "lesx-icon-button lesx-dialog-close",
 );
+/** Classes the Toaster gives each toast's buttons. */
+export const toastCancelClass = buttonClass({ variant: "quiet", size: "sm" });
+export const toastActionClass = buttonClass({ size: "sm" });
+export const toastCloseClass = buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-toast-close");
 /** The popup's close (X) button class; it uses the same glyph as the dialog. */
 export const popupCloseClass = buttonClass(
   { variant: "quiet", size: "sm" },

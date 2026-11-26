@@ -7,14 +7,16 @@
     closeButton = true,
     closeLabel = "Close",
     variant,
-    children,
+    children: content,
     ...props
   }: ComponentProps<typeof Content> & { closeButton?: boolean; closeLabel?: string; variant?: "default" | "media" } = $props();
 </script>
 
 <Content {...props} data-variant={variant}>
-  {@render children?.()}
-  {#if closeButton}
-    <DialogClose class={dialogCloseClass} aria-label={closeLabel}>{@html dialogCloseIcon}</DialogClose>
-  {/if}
+  {#snippet children(state)}
+    {@render content?.(state)}
+    {#if closeButton}
+      <DialogClose class={dialogCloseClass} aria-label={closeLabel}>{@html dialogCloseIcon}</DialogClose>
+    {/if}
+  {/snippet}
 </Content>

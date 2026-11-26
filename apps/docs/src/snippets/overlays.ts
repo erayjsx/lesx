@@ -114,3 +114,74 @@ export const popupRight = build(popupNames, popupWebImports, popup({
   position: "content-right", title: "Workspace", text: "Manage your projects in one place.", image: true, actions: [["Cancel", 'variant="quiet"'], ["Get started"]],
   rootAttrs: { react: " defaultOpen dismissible={false}", vue: ' default-open :dismissible="false"', svelte: " defaultOpen dismissible={false}", web: ' default-open dismissible="false"' },
 }));
+
+// --- Toast: place the Toaster once, then call toast() from anywhere.
+const toastCall = `toast({
+  title: "Preferences saved",
+  description: "Your changes are ready to use.",
+})`;
+export const toastUsage: Snippet = {
+  react: `import { Button, Toaster, toast } from "lesx/react";
+import "lesx/styles";
+
+export function App() {
+  return (
+    <>
+      <Button variant="quiet" onClick={() => ${pad(toastCall, "      ").trimStart()}}>
+        Show toast
+      </Button>
+      <Toaster />
+    </>
+  );
+}`,
+  vue: `<script setup lang="ts">
+import { Button, Toaster, toast } from "lesx/vue";
+import "lesx/styles";
+
+const save = () => ${toastCall};
+</script>
+
+<template>
+  <Button variant="quiet" @click="save">Show toast</Button>
+  <Toaster />
+</template>`,
+  svelte: `<script lang="ts">
+  import { Button, Toaster, toast } from "lesx/svelte";
+  import "lesx/styles";
+
+  const save = () => ${pad(toastCall, "  ").trimStart()};
+</script>
+
+<Button variant="quiet" onclick={save}>Show toast</Button>
+<Toaster />`,
+  web: `<script type="module">
+  import { toast } from "lesx/web/toast";
+  import "lesx/styles";
+
+  document.querySelector("#save").addEventListener("click", () => ${pad(toastCall, "  ").trimStart()});
+</script>
+
+<ui-button><button type="button" id="save" data-variant="quiet">Show toast</button></ui-button>
+<!-- Once per page: the styled toast stack. -->
+<lesx-toaster></lesx-toaster>`,
+};
+
+/** The same toast() call in every framework; only the import differs. */
+const toastOnly = (call: string): Snippet => ({
+  react: `import { toast } from "lesx/react";\n\n${call};`,
+  vue: `import { toast } from "lesx/vue";\n\n${call};`,
+  svelte: `import { toast } from "lesx/svelte";\n\n${call};`,
+  web: `import { toast } from "lesx/web/toast";\n\n${call};`,
+});
+export const toastActions = toastOnly(`toast({
+  title: "File deleted",
+  description: "report-q3.pdf was moved to the trash.",
+  action: { label: "Undo", onAction: () => restoreFile() },
+  cancel: { label: "Close" },
+})`);
+export const toastPersistent = toastOnly(`toast({
+  title: "Update available",
+  description: "Restart to install version 2.4.",
+  duration: Infinity,
+  action: { label: "Restart", onAction: restart },
+})`);

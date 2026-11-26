@@ -9,7 +9,7 @@
     closeLabel = "Close",
     inline,
     class: className,
-    children,
+    children: content,
     ...props
   }: ComponentProps<typeof PopoverContent> & {
     position?: "sidebar-footer" | "content-left" | "content-right";
@@ -19,8 +19,10 @@
 </script>
 
 <PopoverContent {...props} inline={inline ?? (position ? true : undefined)} data-position={position} class={["lesx-popup-content", className]}>
-  {#if closeButton}
-    <PopoverClose class={popupCloseClass} aria-label={closeLabel}>{@html dialogCloseIcon}</PopoverClose>
-  {/if}
-  {@render children?.()}
+  {#snippet children(state)}
+    {#if closeButton}
+      <PopoverClose class={popupCloseClass} aria-label={closeLabel}>{@html dialogCloseIcon}</PopoverClose>
+    {/if}
+    {@render content?.(state)}
+  {/snippet}
 </PopoverContent>

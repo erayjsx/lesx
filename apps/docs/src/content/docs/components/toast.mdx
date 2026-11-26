@@ -6,6 +6,7 @@ description: Announce the result of a completed action.
 import Example from "../../../components/Example.astro";
 import ToastExample from "../../../components/ToastExample.astro";
 import ToastRegion from "../../../components/ToastRegion.astro";
+import { toastUsage, toastActions, toastPersistent } from "../../../snippets/overlays";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Render one toast region in your layout, then call `toast()` from anywhere. Toasts stack in the region; hover or focus the stack to expand it. Each one closes with its X button, a swipe or Escape, and slides out to the right.
@@ -16,20 +17,7 @@ Render one toast region in your layout, then call `toast()` from anywhere. Toast
 
 ## Usage
 
-<Example label="Toast" lang="html" code={`
-<button type="button" id="show-toast">Show toast</button>
-
-<script type="module">
-  import { toast } from "lesx/web/toast";
-  import "lesx/styles";
-
-  document.querySelector("#show-toast").addEventListener("click", () => {
-    toast({
-      title: "Preferences saved",
-      description: "Your changes are ready to use.",
-    });
-  });
-</script>`}>
+<Example label="Toast" code={toastUsage}>
   <ToastExample />
 </Example>
 
@@ -37,13 +25,7 @@ Render one toast region in your layout, then call `toast()` from anywhere. Toast
 
 Pass `action` for a button that does something, like Undo, and `cancel` for a button that just closes the toast. Pressing either closes it; set `dismiss: false` on the action to keep it open. If `onAction` returns a Promise, the button shows as pending until it settles.
 
-<Example label="Toast with actions" code={`
-toast({
-  title: "File deleted",
-  description: "report-q3.pdf was moved to the trash.",
-  action: { label: "Undo", onAction: () => restoreFile() },
-  cancel: { label: "Close" },
-});`} lang="ts">
+<Example label="Toast with actions" code={toastActions}>
   <ToastExample kind="action" />
 </Example>
 
@@ -51,13 +33,7 @@ toast({
 
 Toasts close after 5 seconds. Set `duration: Infinity` to keep one on screen until the user closes it. Set `dismissible: false` too if only your code should close it, with `toast.dismiss(id)`.
 
-<Example label="Persistent toast" code={`
-toast({
-  title: "Update available",
-  description: "Restart to install version 2.4.",
-  duration: Infinity,
-  action: { label: "Restart", onAction: restart },
-});`} lang="ts">
+<Example label="Persistent toast" code={toastPersistent}>
   <ToastExample kind="persistent" />
 </Example>
 
@@ -75,30 +51,8 @@ toast({
 | `id` | `string`, updates a toast that is still showing | |
 | `onDismiss` | `(details) => void` | |
 
-## Region markup
+## Region
 
-The empty buttons inside `lesx-toast-actions` are filled from `action` and `cancel`, and hidden when a toast has none.
-
-```html
-<ui-toast-region class="lesx-toast-stack" aria-label="Notifications">
-  <template>
-    <ui-toast class="lesx-toast">
-      <div class="lesx-toast-body">
-        <ui-toast-title></ui-toast-title>
-        <ui-toast-description></ui-toast-description>
-        <div class="lesx-toast-actions">
-          <ui-toast-close><button type="button" class="lesx-button lesx-button--quiet lesx-button--sm"></button></ui-toast-close>
-          <ui-toast-action><button type="button" class="lesx-button lesx-button--primary lesx-button--sm"></button></ui-toast-action>
-        </div>
-      </div>
-      <ui-toast-close>
-        <button type="button" aria-label="Dismiss notification" class="lesx-button lesx-button--quiet lesx-button--sm lesx-icon-button lesx-toast-close">
-          <!-- X icon -->
-        </button>
-      </ui-toast-close>
-    </ui-toast>
-  </template>
-</ui-toast-region>
-```
+`<Toaster />` (or `<lesx-toaster>` in HTML) draws the styled stack: title, description, the action and cancel buttons, and an X. Place it once, near the root of your app.
 
 <ToastRegion />
