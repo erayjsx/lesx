@@ -19,8 +19,8 @@
 :root {
   --sl-font: "Allo", system-ui, sans-serif;
   --lesx-font-sans: var(--sl-font);
-  --container-max-width: 80rem;
-  --content-max-width: 38rem;
+  --container-max-width: 96rem;
+  --content-max-width: 50rem;
   --docs-header-button-width: var(--lesx-button-height);
 }
 
@@ -362,7 +362,7 @@
 
 html,
 body {
-  max-width: var(--container-max-width);
+  max-width: 96rem;
   width: 100%;
   margin: auto;
 }

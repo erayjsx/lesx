@@ -1,5 +1,6 @@
 ---
 import { buttonClass } from "lesx/styles";
+import { Check, ChevronDown, renderIcon } from "lesx/icons";
 import LesxPreview from "./LesxPreview.astro";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { component } = Astro.props;
+const countries = [["canada", "Canada"], ["germany", "Germany"], ["japan", "Japan"], ["turkiye", "Türkiye"], ["united-kingdom", "United Kingdom"]];
 const show = (...names: string[]) => !component || names.includes(component);
 ---
 
@@ -32,18 +34,21 @@ const show = (...names: string[]) => !component || names.includes(component);
     {show("combobox") && (
     <div class="choice">
       {!component && <h3>Combobox</h3>}
-      <ui-combobox class="lesx-combobox-demo">
-        <ui-combobox-label class="lesx-combobox-label">Country</ui-combobox-label>
-        <div class="lesx-combobox-row">
-          <ui-combobox-input><input class="lesx-combobox-input" placeholder="Search countries…" /></ui-combobox-input>
-          <ui-combobox-trigger><button class="lesx-combobox-trigger" type="button" aria-label="Show countries">⌄</button></ui-combobox-trigger>
+      <ui-combobox class="lesx-combobox">
+        <ui-combobox-label>Country</ui-combobox-label>
+        <div class="lesx-combobox-field">
+          <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
+          <ui-combobox-trigger><button type="button" aria-label="Show countries" set:html={renderIcon(ChevronDown, { size: 16 })} /></ui-combobox-trigger>
         </div>
-        <ui-combobox-content class="lesx-combobox-content">
-          <ui-combobox-empty class="lesx-combobox-empty">No countries found.</ui-combobox-empty>
+        <ui-combobox-content hidden>
+          <ui-combobox-empty>No countries found.</ui-combobox-empty>
           <ui-combobox-list>
-            <ui-combobox-item class="lesx-combobox-item" value="canada">Canada</ui-combobox-item>
-            <ui-combobox-item class="lesx-combobox-item" value="japan">Japan</ui-combobox-item>
-            <ui-combobox-item class="lesx-combobox-item" value="turkiye">Türkiye</ui-combobox-item>
+            {countries.map(([value, label]) => (
+              <ui-combobox-item value={value} label={label}>
+                {label}
+                <ui-combobox-item-indicator set:html={renderIcon(Check, { size: 14 })} />
+              </ui-combobox-item>
+            ))}
           </ui-combobox-list>
         </ui-combobox-content>
       </ui-combobox>

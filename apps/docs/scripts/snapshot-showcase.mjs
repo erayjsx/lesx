@@ -16,7 +16,7 @@ const open = {
   dropdown: ["main [data-lesx-preview] ui-popover-trigger button", "click", ["main [data-lesx-preview] ui-popover-trigger", ".lesx-dropdown-content:not([hidden])"]],
   tooltip: ["main [data-lesx-preview] ui-tooltip-trigger button", "hover", [".lesx-tooltip:not([hidden])", "main [data-lesx-preview] ui-tooltip-trigger"]],
   select: ["main [data-lesx-preview] .lesx-select-trigger", "click", ["main [data-lesx-preview] ui-select-trigger", ".lesx-select-content:not([hidden])"]],
-  combobox: ["main [data-lesx-preview] .lesx-combobox-trigger", "click", ["main [data-lesx-preview] .lesx-combobox-row", ".lesx-combobox-content:not([hidden])"]],
+  combobox: ["main [data-lesx-preview] [data-slot=combobox-trigger]", "click", ["main [data-lesx-preview] .lesx-combobox-field", ".lesx-combobox-content:not([hidden])"]],
   "command-menu": ["main [data-lesx-preview] ui-dialog-trigger button", "click", [".lesx-command-panel:not([hidden])"]],
   sheet: ["main [data-lesx-preview] ui-drawer-trigger button", "click", [".lesx-sheet-panel:not([hidden])"]],
   "context-menu": ["main [data-lesx-preview] ui-menu-context-trigger", "contextmenu", [".lesx-context-content:not([hidden])"]],

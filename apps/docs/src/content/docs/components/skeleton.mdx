@@ -3,39 +3,136 @@ title: Skeleton
 description: Reserve space while content loads.
 ---
 
-import Preview from "../../../components/CatalogData.astro";
-
-import DocsTabList from "../../../components/DocsTabList.astro";
+import Example from "../../../components/Example.astro";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
 
 <ComponentInstall />
 
-## Preview
+## Usage
 
-<ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="preview">
-  <DocsTabList label="Component example" tabs={[["preview", "Preview"], ["code", "Code"]]} />
-  <ui-tabs-panel class="lesx-docs-tab-panel" value="preview">
+Compose skeletons in the shape of the content that is loading. They are hidden from assistive technology, so announce loading on the container (for example with `aria-busy`).
 
-<Preview component="skeleton" />
+<Example label="Profile placeholder" code={{ react: `import { Skeleton } from "lesx/react";
 
-  </ui-tabs-panel>
-  <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
+<div aria-busy="true" style={{ display: "flex", gap: 12, alignItems: "center" }}>
+  <Skeleton variant="circle" />
+  <div style={{ width: 200 }}>
+    <Skeleton variant="text" width="60%" />
+    <Skeleton variant="text" />
+  </div>
+</div>`, vue: `<script setup lang="ts">
+import { Skeleton } from "lesx/vue";
+</script>
 
-Apply width and height to match the final content and keep the placeholder hidden from assistive technology.
+<template>
+  <div aria-busy="true" style="display: flex; gap: 12px; align-items: center">
+    <Skeleton variant="circle" />
+    <div style="width: 200px">
+      <Skeleton variant="text" width="60%" />
+      <Skeleton variant="text" />
+    </div>
+  </div>
+</template>`, svelte: `<script lang="ts">
+  import { Skeleton } from "lesx/svelte";
+</script>
 
-```ts
-import "lesx/styles";
-```
-
-```html
-<span class="lesx-skeleton" style="width: 12rem" aria-hidden="true"></span>
-```
-
-  </ui-tabs-panel>
-</ui-tabs>
+<div aria-busy="true" style="display: flex; gap: 12px; align-items: center">
+  <Skeleton variant="circle" />
+  <div style="width: 200px">
+    <Skeleton variant="text" width="60%" />
+    <Skeleton variant="text" />
+  </div>
+</div>`, web: `<div aria-busy="true" style="display: flex; gap: 12px; align-items: center">
+  <span class="lesx-skeleton" data-variant="circle" aria-hidden="true"></span>
+  <div style="width: 200px">
+    <span class="lesx-skeleton" data-variant="text" style="width: 60%" aria-hidden="true"></span>
+    <span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+  </div>
+</div>` }}>
+  <div style="display: flex; gap: 12px; align-items: center">
+    <span class="lesx-skeleton" data-variant="circle" aria-hidden="true"></span>
+    <div style="width: 200px">
+      <span class="lesx-skeleton" data-variant="text" style="width: 60%" aria-hidden="true"></span>
+      <span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+    </div>
+  </div>
+</Example>
 
 ## Variants
 
-Set width and height to match the content being loaded. Use several short placeholders for a block of text.
+### Text
+
+A line of text, as tall as the surrounding text. Stack a few with a shorter last line for a paragraph.
+
+<Example label="Text skeleton" code={{ react: `<Skeleton variant="text" />
+<Skeleton variant="text" />
+<Skeleton variant="text" width="70%" />`, vue: `<Skeleton variant="text" />
+<Skeleton variant="text" />
+<Skeleton variant="text" width="70%" />`, svelte: `<Skeleton variant="text" />
+<Skeleton variant="text" />
+<Skeleton variant="text" width="70%" />`, web: `<span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-variant="text" style="width: 70%" aria-hidden="true"></span>` }}>
+  <div style="width: 16rem">
+    <span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+    <span class="lesx-skeleton" data-variant="text" aria-hidden="true"></span>
+    <span class="lesx-skeleton" data-variant="text" style="width: 70%" aria-hidden="true"></span>
+  </div>
+</Example>
+
+### Circle
+
+An avatar or icon. Set `width` to change the size; the height follows.
+
+<Example label="Circle skeletons" code={{ react: `<Skeleton variant="circle" width={32} />
+<Skeleton variant="circle" />
+<Skeleton variant="circle" width={56} />`, vue: `<Skeleton variant="circle" :width="32" />
+<Skeleton variant="circle" />
+<Skeleton variant="circle" :width="56" />`, svelte: `<Skeleton variant="circle" width={32} />
+<Skeleton variant="circle" />
+<Skeleton variant="circle" width={56} />`, web: `<span class="lesx-skeleton" data-variant="circle" style="width: 32px" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-variant="circle" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-variant="circle" style="width: 56px" aria-hidden="true"></span>` }}>
+  <span class="lesx-skeleton" data-variant="circle" style="width: 32px" aria-hidden="true"></span>
+  <span class="lesx-skeleton" data-variant="circle" aria-hidden="true"></span>
+  <span class="lesx-skeleton" data-variant="circle" style="width: 56px" aria-hidden="true"></span>
+</Example>
+
+### Rect
+
+An image, card or chart.
+
+<Example label="Rect skeleton" code={{ react: `<Skeleton variant="rect" width={240} />`, vue: `<Skeleton variant="rect" :width="240" />`, svelte: `<Skeleton variant="rect" width={240} />`, web: `<span class="lesx-skeleton" data-variant="rect" style="width: 240px" aria-hidden="true"></span>` }}>
+  <span class="lesx-skeleton" data-variant="rect" style="width: 240px" aria-hidden="true"></span>
+</Example>
+
+## Animation
+
+The default is a soft `pulse`. Use `shimmer` for a light sweep, or `none` to keep it still.
+
+<Example label="Skeleton animations" code={{ react: `<Skeleton animation="pulse" width={120} />
+<Skeleton animation="shimmer" width={120} />
+<Skeleton animation="none" width={120} />`, vue: `<Skeleton animation="pulse" :width="120" />
+<Skeleton animation="shimmer" :width="120" />
+<Skeleton animation="none" :width="120" />`, svelte: `<Skeleton animation="pulse" width={120} />
+<Skeleton animation="shimmer" width={120} />
+<Skeleton animation="none" width={120} />`, web: `<span class="lesx-skeleton" style="width: 120px" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-animation="shimmer" style="width: 120px" aria-hidden="true"></span>
+<span class="lesx-skeleton" data-animation="none" style="width: 120px" aria-hidden="true"></span>` }}>
+  <span class="lesx-skeleton" style="width: 120px" aria-hidden="true"></span>
+  <span class="lesx-skeleton" data-animation="shimmer" style="width: 120px" aria-hidden="true"></span>
+  <span class="lesx-skeleton" data-animation="none" style="width: 120px" aria-hidden="true"></span>
+</Example>
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"text" \| "circle" \| "rect"` | block, 1rem tall |
+| `animation` | `"pulse" \| "shimmer" \| "none"` | `"pulse"` |
+| `width` | `string \| number` (numbers are pixels) | `100%` |
+| `height` | `string \| number` | set by the variant |
+
+Animations stop when the user prefers reduced motion.

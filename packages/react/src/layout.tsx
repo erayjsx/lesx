@@ -1,4 +1,4 @@
-import type { BadgeOptions, SidebarVariant } from "@lesx/core";
+import { skeletonStyle, type BadgeOptions, type SidebarVariant, type SkeletonOptions } from "@lesx/core";
 import type { ComponentProps, ReactNode } from "react";
 
 export function Badge({
@@ -66,11 +66,14 @@ export function Nav({
   );
 }
 
-export function Skeleton({ className = "", ...props }: ComponentProps<"span">) {
+export function Skeleton({ className = "", variant, animation, width, height, style, ...props }: ComponentProps<"span"> & SkeletonOptions) {
   return (
     <span
       {...props}
       className={`lesx-skeleton ${className}`}
+      data-variant={variant}
+      data-animation={animation}
+      style={{ ...skeletonStyle({ width, height }), ...style }}
       aria-hidden="true"
     />
   );

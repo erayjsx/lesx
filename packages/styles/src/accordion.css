@@ -6,113 +6,70 @@
     display: block;
     width: min(26rem, 100%);
     border: 1px solid var(--lesx-color-border);
-    border-radius: var(--lesx-radius-xl, 0.75rem);
+    border-radius: var(--lesx-radius-xl);
     background: var(--lesx-color-surface);
     overflow: clip;
-    color: var(--lesx-color-foreground);
-  }
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-item"] {
-    display: block;
-  }
 
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-item"] + [data-slot="accordion-item"] {
-    border-block-start: 1px solid var(--lesx-color-border);
-  }
+    & [data-slot="accordion-item"] { display: block; }
+    & [data-slot="accordion-item"] + [data-slot="accordion-item"] { border-block-start: 1px solid var(--lesx-color-border); }
+    & [data-slot="accordion-header"] { margin: 0; }
 
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-header"] {
-    margin: 0;
-  }
+    & [data-slot="accordion-trigger"] {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: 650 var(--lesx-font-size-sm)/1.4 var(--lesx-font-sans);
+      text-align: start;
+      cursor: pointer;
+      transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard);
 
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"] {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 0.875rem;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    font: 650 var(--lesx-font-size-sm)/1.4 var(--lesx-font-sans);
-    text-align: start;
-    cursor: pointer;
-  }
-
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]::after {
-    content: "";
-    flex: none;
-    inline-size: 0.45rem;
-    block-size: 0.45rem;
-    margin-inline-end: 0.25rem;
-    border-inline-end: 1.5px solid currentColor;
-    border-block-end: 1.5px solid currentColor;
-    color: var(--lesx-color-muted);
-    rotate: 45deg;
-    transition: rotate var(--lesx-duration-fast) var(--lesx-ease-standard);
-  }
-
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"][data-open]::after {
-    rotate: 225deg;
-  }
-
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]:not(:disabled):is(:hover, [data-open]) {
-    background: color-mix(
-      in srgb,
-      var(--lesx-color-primary) 9%,
-      var(--lesx-color-surface)
-    );
-  }
-
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]:focus-visible {
-    outline: 2px solid var(--lesx-color-focus);
-    outline-offset: -2px;
-  }
-  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) {
-    box-sizing: border-box;
-    height: var(--accordion-panel-height);
-    overflow: hidden;
-    padding-block-end: 0;
-    transition: height var(--lesx-duration-motion) var(--lesx-ease-standard);
-  }
-  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]):is([data-starting-style], [data-ending-style]) {
-    height: 0;
-  }
-  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) > :is(p, .lesx-accordion-body) {
-    margin: 0;
-    padding: 0.75rem 0.875rem 0.875rem;
-    font-size: var(--lesx-font-size-sm);
-    line-height: 1.55;
-    color: var(--lesx-color-muted);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :is(.lesx-accordion-panel, [data-slot="accordion-panel"]),
-    :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]::after {
-      transition: none;
+      /* Chevron drawn with borders; it turns with a spring when the item opens. */
+      &::after {
+        content: "";
+        flex: none;
+        width: 0.45rem;
+        height: 0.45rem;
+        margin-inline-end: 0.25rem;
+        border: solid var(--lesx-color-muted);
+        border-width: 0 1.5px 1.5px 0;
+        rotate: 45deg;
+        transition: rotate var(--lesx-duration-spring) var(--lesx-ease-spring);
+      }
+      &[data-open]::after { rotate: 225deg; }
+      &:not(:disabled):is(:hover, [data-open]) { background: color-mix(in srgb, var(--lesx-color-primary) 6%, transparent); }
+      &:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: -2px; }
+      &:disabled { opacity: 0.55; cursor: default; }
     }
   }
-}
 
-/* Motion: the panel text fades in as the panel opens; the chevron turns with a spring. */
-@layer lesx.components {
-  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) > * {
-    transition: opacity var(--lesx-duration-motion) var(--lesx-ease-standard), translate var(--lesx-duration-motion) var(--lesx-ease-standard);
+  /* The panel animates its height; its text fades in as it opens. */
+  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height var(--lesx-duration-motion) var(--lesx-ease-standard);
+
+    & > * {
+      margin: 0;
+      padding: 0.75rem 0.875rem 0.875rem;
+      color: var(--lesx-color-muted);
+      font-size: var(--lesx-font-size-sm);
+      line-height: 1.55;
+      transition: opacity var(--lesx-duration-motion) var(--lesx-ease-standard);
+    }
+    &:is([data-starting-style], [data-ending-style]) { height: 0; }
+    &:is([data-starting-style], [data-ending-style]) > * { opacity: 0; }
   }
-  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]):is([data-starting-style], [data-ending-style]) > * {
-    opacity: 0;
-    translate: 0 -0.25rem;
-  }
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]::after {
-    transition: rotate var(--lesx-duration-spring) var(--lesx-ease-spring);
-  }
-  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"] {
-    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard);
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-accordion, [data-slot="accordion"]) *,
+    :is(.lesx-accordion, [data-slot="accordion"]) *::after { transition: none; }
   }
 }

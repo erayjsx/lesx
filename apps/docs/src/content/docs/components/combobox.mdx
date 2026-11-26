@@ -23,40 +23,145 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Put the input and popup list inside the same combobox and give each item a unique value.
+Put the input and its chevron button in a `lesx-combobox-field`, and the options in a list inside the popup. Give each item a unique `value`; its `label` goes into the input when chosen.
 
-```ts
-import "lesx/web/combobox";
+<div data-fw="react">
+
+```tsx
+import {
+  Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
+  ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
+} from "lesx/react";
+import { Check, ChevronDown } from "lucide-react";
 import "lesx/styles";
+
+const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
+
+export function CountryPicker() {
+  return (
+    <Combobox className="lesx-combobox">
+      <ComboboxLabel>Country</ComboboxLabel>
+      <div className="lesx-combobox-field">
+        <ComboboxInput placeholder="Search countries…" />
+        <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden /></ComboboxTrigger>
+      </div>
+      <ComboboxContent>
+        <ComboboxEmpty>No countries found.</ComboboxEmpty>
+        <ComboboxList>
+          {countries.map(([value, label]) => (
+            <ComboboxItem key={value} value={value} label={label}>
+              {label}
+              <ComboboxItemIndicator><Check aria-hidden /></ComboboxItemIndicator>
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
 ```
 
+</div>
+<div data-fw="vue">
+
+```vue
+<script setup lang="ts">
+import {
+  Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
+  ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
+} from "lesx/vue";
+import { Check, ChevronDown } from "lucide-vue-next";
+import "lesx/styles";
+
+const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
+</script>
+
+<template>
+  <Combobox class="lesx-combobox">
+    <ComboboxLabel>Country</ComboboxLabel>
+    <div class="lesx-combobox-field">
+      <ComboboxInput placeholder="Search countries…" />
+      <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
+    </div>
+    <ComboboxContent>
+      <ComboboxEmpty>No countries found.</ComboboxEmpty>
+      <ComboboxList>
+        <ComboboxItem v-for="[value, label] in countries" :key="value" :value="value" :label="label">
+          {{ label }}
+          <ComboboxItemIndicator><Check aria-hidden="true" /></ComboboxItemIndicator>
+        </ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</template>
+```
+
+</div>
+<div data-fw="svelte">
+
+```svelte
+<script lang="ts">
+  import {
+    Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
+    ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
+  } from "lesx/svelte";
+  import { Check, ChevronDown } from "@lucide/svelte";
+  import "lesx/styles";
+
+  const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
+</script>
+
+<Combobox class="lesx-combobox">
+  <ComboboxLabel>Country</ComboboxLabel>
+  <div class="lesx-combobox-field">
+    <ComboboxInput placeholder="Search countries…" />
+    <ComboboxTrigger aria-label="Show countries"><ChevronDown aria-hidden="true" /></ComboboxTrigger>
+  </div>
+  <ComboboxContent>
+    <ComboboxEmpty>No countries found.</ComboboxEmpty>
+    <ComboboxList>
+      {#each countries as [value, label] (value)}
+        <ComboboxItem {value} {label}>
+          {label}
+          <ComboboxItemIndicator><Check aria-hidden="true" /></ComboboxItemIndicator>
+        </ComboboxItem>
+      {/each}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+</div>
+<div data-fw="web">
+
 ```html
-<ui-combobox class="lesx-combobox-demo">
+<script type="module">
+  import "lesx/web/combobox";
+  import "lesx/styles";
+</script>
+
+<ui-combobox class="lesx-combobox">
   <ui-combobox-label>Country</ui-combobox-label>
-  <div class="lesx-combobox-row">
-    <ui-combobox-input>
-      <input placeholder="Search countries…" />
-    </ui-combobox-input>
+  <div class="lesx-combobox-field">
+    <ui-combobox-input><input placeholder="Search countries…" /></ui-combobox-input>
     <ui-combobox-trigger>
-      <button type="button" aria-label="Show countries">
-        ⌄
-      </button>
+      <button type="button" aria-label="Show countries"><!-- chevron-down svg --></button>
     </ui-combobox-trigger>
   </div>
-  <ui-combobox-content>
+  <ui-combobox-content hidden>
     <ui-combobox-empty>No countries found.</ui-combobox-empty>
     <ui-combobox-list>
-      <ui-combobox-item value="canada">
+      <ui-combobox-item value="canada" label="Canada">
         Canada
+        <ui-combobox-item-indicator><!-- check svg --></ui-combobox-item-indicator>
       </ui-combobox-item>
-      <ui-combobox-item value="japan">Japan</ui-combobox-item>
-      <ui-combobox-item value="turkiye">
-        Türkiye
-      </ui-combobox-item>
+      <ui-combobox-item value="japan" label="Japan">Japan …</ui-combobox-item>
     </ui-combobox-list>
   </ui-combobox-content>
 </ui-combobox>
 ```
+
+</div>
 
   </ui-tabs-panel>
 </ui-tabs>

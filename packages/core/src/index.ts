@@ -17,7 +17,8 @@ export const buttonDefaults = {
   size: "md",
 } as const satisfies Required<ButtonAppearance>;
 export type { ChartData } from "./chart.js";
-export type { BadgeOptions, BadgeSize, BadgeTone, BadgeVariant, SidebarVariant, TableOptions } from "./layout.js";
+export type { BadgeOptions, BadgeSize, BadgeTone, BadgeVariant, SidebarVariant, SkeletonAnimation, SkeletonOptions, SkeletonVariant, TableOptions } from "./layout.js";
+export { skeletonStyle } from "./layout.js";
 
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 export type TabsSize = (typeof buttonSizes)[number];

@@ -1,4 +1,4 @@
-import type { BadgeOptions, SidebarVariant } from "@lesx/core";
+import { skeletonStyle, type BadgeOptions, type SidebarVariant, type SkeletonOptions } from "@lesx/core";
 import { h, type FunctionalComponent, type HTMLAttributes } from "vue";
 
 export const Badge: FunctionalComponent<
@@ -60,10 +60,13 @@ export const Nav: FunctionalComponent<HTMLAttributes> = (
     slots.default?.(),
   );
 
-export const Skeleton: FunctionalComponent<HTMLAttributes> = (props) =>
+export const Skeleton: FunctionalComponent<HTMLAttributes & SkeletonOptions> = ({ variant, animation, width, height, ...props }) =>
   h("span", {
     ...props,
     class: ["lesx-skeleton", props.class],
+    "data-variant": variant,
+    "data-animation": animation,
+    style: [skeletonStyle({ width, height }), props.style],
     "aria-hidden": "true",
   });
 
