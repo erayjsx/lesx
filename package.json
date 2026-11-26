@@ -10,7 +10,7 @@
     "test": "turbo run test",
     "test:browser": "playwright test",
     "changeset": "changeset",
-    "pack:lesx": "turbo run build --filter=lesx && cd packages/lesx && bun pm pack --destination ../.."
+    "pack:lesx": "turbo run build --filter=lesx-ui && cd packages/lesx && bun pm pack --destination ../.."
   },
   "devDependencies": {
     "prettier": "3.9.6",

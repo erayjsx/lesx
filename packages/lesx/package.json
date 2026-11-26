@@ -1,11 +1,36 @@
 {
-  "name": "lesx",
+  "name": "lesx-ui",
   "version": "0.0.1",
   "type": "module",
-  "description": "One UI system for React, Vue, Svelte, and Web Components.",
+  "description": "One minimal, accessible UI system for React, Vue, Svelte, and Web Components.",
   "license": "Apache-2.0",
+  "homepage": "https://github.com/erayjsx/lesx#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/erayjsx/lesx.git",
+    "directory": "packages/lesx"
+  },
+  "bugs": {
+    "url": "https://github.com/erayjsx/lesx/issues"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "design-system",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "accessible",
+    "css-layers"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css",
@@ -98,6 +123,38 @@
       "types": "./dist/react/layout.d.ts",
       "default": "./dist/react/layout.js"
     },
+    "./react/avatar": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/alert": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/progress": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/separator": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/kbd": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/breadcrumb": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/slider": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
+    "./react/spinner": {
+      "types": "./dist/react/primitives.d.ts",
+      "default": "./dist/react/primitives.js"
+    },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
       "default": "./dist/vue/index.js"
@@ -126,13 +183,47 @@
       "types": "./dist/vue/layout.d.ts",
       "default": "./dist/vue/layout.js"
     },
+    "./vue/avatar": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/alert": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/progress": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/separator": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/kbd": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/breadcrumb": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/slider": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
+    "./vue/spinner": {
+      "types": "./dist/vue/primitives.d.ts",
+      "default": "./dist/vue/primitives.js"
+    },
     "./svelte": {
       "types": "./dist/svelte/index.d.ts",
-      "svelte": "./dist/svelte/index.js"
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
     },
     "./svelte/*": {
       "types": "./dist/svelte/*.d.ts",
-      "svelte": "./dist/svelte/*.js"
+      "svelte": "./dist/svelte/*.js",
+      "default": "./dist/svelte/*.js"
     },
     "./svelte/badge": {
       "types": "./dist/svelte/layout.d.ts",
@@ -154,13 +245,46 @@
       "types": "./dist/svelte/layout.d.ts",
       "svelte": "./dist/svelte/layout.js"
     },
+    "./svelte/avatar": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/alert": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/progress": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/separator": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/kbd": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/breadcrumb": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/slider": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
+    "./svelte/spinner": {
+      "types": "./dist/svelte/primitives.d.ts",
+      "svelte": "./dist/svelte/primitives.js"
+    },
     "./web/dropdown": {
-      "types": "./dist/web/popover.d.ts",
-      "default": "./dist/web/popover.js"
+      "types": "./dist/web/dropdown.d.ts",
+      "default": "./dist/web/dropdown.js"
     }
   },
   "scripts": {
-    "build": "bun scripts/build.mjs"
+    "build": "bun scripts/build.mjs",
+    "prepublishOnly": "bun run build"
   },
   "devDependencies": {
     "@lesx/core": "workspace:*",
@@ -175,7 +299,6 @@
   "dependencies": {
     "@ui-sdk/web": "0.1.0-beta.17",
     "@ui-sdk/core": "0.1.0-beta.17",
-    "echarts": "^6.1.0",
     "@ui-sdk/react": "0.1.0-beta.17",
     "@ui-sdk/vue": "0.1.0-beta.17",
     "@ui-sdk/svelte": "0.1.0-beta.17",
@@ -185,7 +308,9 @@
     "react": ">=19",
     "react-dom": ">=19",
     "vue": ">=3.5",
-    "svelte": ">=5.33"
+    "svelte": ">=5.33",
+    "echarts": "^6.0.0",
+    "plotly.js-geo-dist-min": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -198,6 +323,12 @@
       "optional": true
     },
     "svelte": {
+      "optional": true
+    },
+    "echarts": {
+      "optional": true
+    },
+    "plotly.js-geo-dist-min": {
       "optional": true
     }
   }

@@ -1,3 +1,4 @@
+@import "./tabs.css";
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
 @layer lesx.components {
@@ -47,33 +48,5 @@
 
     &[data-trend="up"] { background: color-mix(in srgb, #18a889 16%, transparent); color: color-mix(in srgb, #18a889 80%, var(--lesx-color-foreground)); }
     &[data-trend="down"] { background: color-mix(in srgb, var(--lesx-color-danger) 14%, transparent); color: var(--lesx-color-danger); }
-  }
-
-  /* Range filters: a compact segmented control, like Tabs. */
-  .lesx-chart-filters {
-    display: inline-flex;
-    gap: 0.125rem;
-    padding: 0.1875rem;
-    border-radius: calc(var(--lesx-radius-md) + 0.1875rem);
-    background: color-mix(in srgb, var(--lesx-color-primary) 8%, var(--lesx-color-surface));
-  }
-  .lesx-chart-filter {
-    min-height: 1.75rem;
-    padding: 0.125rem 0.625rem;
-    border: 0;
-    border-radius: var(--lesx-radius-md);
-    background: transparent;
-    color: var(--lesx-color-muted);
-    font: 600 0.75rem/1 var(--lesx-font-sans);
-    cursor: pointer;
-    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard), box-shadow var(--lesx-duration-fast) var(--lesx-ease-standard);
-
-    &:hover { color: var(--lesx-color-foreground); }
-    &[aria-pressed="true"] { background: var(--lesx-color-surface); color: var(--lesx-color-foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }
-    &:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: 1px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .lesx-chart-filter { transition: none; }
   }
 }

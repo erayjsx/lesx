@@ -45,13 +45,13 @@
     z-index: 35;
     min-width: 11rem;
     padding: 0.3rem;
-    border: 1px solid var(--lesx-color-border);
+    border: 1px solid var(--lesx-popup-border, var(--lesx-color-border));
     border-radius: var(--lesx-radius-xl);
     background: var(--lesx-popup-surface, var(--lesx-color-surface));
     -webkit-backdrop-filter: var(--lesx-popup-blur);
     backdrop-filter: var(--lesx-popup-blur);
     color: var(--lesx-color-foreground);
-    box-shadow: none;
+    box-shadow: var(--lesx-popup-shadow);
     opacity: 1;
     scale: 1;
     transform-origin: top left;

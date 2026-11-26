@@ -1,8 +1,34 @@
 ---
 title: Choropleth Map
-description: Support status for choropleth map in Lesx.
+description: Color geographic regions by a numeric value.
 ---
 
-A choropleth needs geographic boundaries and values keyed to regions. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated choropleth map type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import boundaries from "../../../central-europe.geojson.json";
 
-[Horizontal bars](/charts/bar-chart/#horizontal-bars) can compare values by region. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+Pass a GeoJSON FeatureCollection of polygons or multipolygons to `map.geoJSON`. Each entry in `labels` matches a feature's `properties.name` by default and takes the corresponding entry from `values`. Regions with missing values use a neutral color.
+
+<ChartDocsExample label="Delivery coverage in Central Europe. Germany 96%, Austria 83%, Czechia 67%, Poland 54%, Slovakia 38%. Hungary has no data." vars={{ "map.geoJSON": "boundaries" }} data={{
+  type: "choropleth",
+  topojsonURL: "/charts/",
+  height: 340,
+  map: { name: "central-europe", geoJSON: boundaries },
+  labels: ["Germany", "Austria", "Czechia", "Poland", "Slovakia"],
+  values: [0.96, 0.83, 0.67, 0.54, 0.38],
+  min: 0,
+  max: 1,
+  numberFormat: { style: "percent" },
+}} />
+
+Use a distinct `map.name` for each boundary dataset so the chart knows when to reset its view. Use `map.nameProperty` to match labels by a property such as a region code.
+
+Set `min` and `max` to compare maps on the same scale. Pass at least two `colors` to set the gradient. Hover over a region to see its name and value or a “No data” label. Click a region with a value to emit `chart-select`. A measured zero is shown as a value.
+
+Boundary data from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/).

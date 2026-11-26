@@ -33,3 +33,4 @@ export * from "./button-group.js";
 export { Dropdown } from "./dropdown.js";
 export * from "./step-player.js";
 export * from "./sheet.js";
+export * from "./primitives.js";

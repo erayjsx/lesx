@@ -47,8 +47,10 @@ export const primitiveTokens = {
   "press-scale": ".97",
   "duration-fast": "140ms",
   /** Floating panels (menus, dropdowns, popovers, selects): a translucent surface over a strong blur. */
-  "popup-surface": "color-mix(in srgb, var(--lesx-color-surface) 72%, transparent)",
-  "popup-blur": "blur(24px) saturate(1.8)",
+  "popup-surface": "color-mix(in srgb, var(--lesx-color-surface) 52%, transparent)",
+  "popup-border": "color-mix(in srgb, var(--lesx-color-foreground) 5%, transparent)",
+  "popup-shadow": "0 2px 5px -2px rgb(23 22 29 / 12%), 0 12px 28px -10px rgb(23 22 29 / 17%)",
+  "popup-blur": "blur(40px) saturate(1.8)",
   "duration-motion": "260ms",
   "ease-standard": "cubic-bezier(.2, .75, .25, 1)",
   /** A light spring with a small overshoot, for things that move into place (thumbs, indicators). */

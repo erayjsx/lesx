@@ -178,6 +178,42 @@
     "./tooltip": {
       "types": "./dist/tooltip.d.ts",
       "svelte": "./dist/tooltip.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./avatar": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./alert": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./progress": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./separator": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./kbd": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./slider": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
+    },
+    "./spinner": {
+      "types": "./dist/primitives.d.ts",
+      "svelte": "./dist/primitives.js"
     }
   },
   "scripts": {

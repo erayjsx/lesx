@@ -19,8 +19,8 @@ Pass a new data object when a measurement arrives and keep a window of recent po
 
 <FwCode code={{
   react: `import { useEffect, useState } from "react";
-import { Chart } from "lesx/react";
-import "lesx/styles";
+import { Chart } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function LiveRequests({ read }: { read: () => number }) {
   const [points, setPoints] = useState<{ time: string; value: number }[]>([]);
@@ -42,8 +42,8 @@ export function LiveRequests({ read }: { read: () => number }) {
 }`,
   vue: `<script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
-import { Chart } from "lesx/vue";
-import "lesx/styles";
+import { Chart } from "lesx-ui/vue";
+import "lesx-ui/styles";
 
 const props = defineProps<{ read: () => number }>();
 const points = ref<{ time: string; value: number }[]>([]);
@@ -64,8 +64,8 @@ const data = computed(() => ({
   <Chart label="Requests per second" :data="data" />
 </template>`,
   svelte: `<script lang="ts">
-  import { Chart } from "lesx/svelte";
-  import "lesx/styles";
+  import { Chart } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 
   let { read }: { read: () => number } = $props();
   let points = $state<{ time: string; value: number }[]>([]);
@@ -85,8 +85,8 @@ const data = computed(() => ({
   web: `<lesx-chart aria-label="Requests per second"></lesx-chart>
 
 <script type="module">
-  import "lesx/web/chart";
-  import "lesx/styles";
+  import "lesx-ui/web/chart";
+  import "lesx-ui/styles";
 
   const chart = document.querySelector("lesx-chart");
   const labels = [], values = [];

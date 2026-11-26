@@ -46,3 +46,5 @@ yarn-error.log*
 
 /lesx-*.tgz
 .env*
+/packages/lesx/README.md
+/packages/lesx/LICENSE

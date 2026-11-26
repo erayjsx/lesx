@@ -11,12 +11,13 @@
     max-width: 100%;
     overflow: hidden;
     padding: 0;
-    border: 0;
+    border: 1px solid var(--lesx-popup-border, var(--lesx-color-border));
     border-radius: var(--lesx-radius-2xl);
     background: var(--lesx-popup-surface, var(--lesx-color-surface));
     -webkit-backdrop-filter: var(--lesx-popup-blur);
     backdrop-filter: var(--lesx-popup-blur);
     color: var(--lesx-color-foreground);
+    box-shadow: var(--lesx-popup-shadow);
     scale: 1;
     transform-origin: var(--transform-origin, top left);
     transition: opacity var(--lesx-duration-fast) ease, scale var(--lesx-duration-motion) var(--lesx-ease-standard);
@@ -42,6 +43,7 @@
 
     /* With artwork: the header sits over the image's lower part on a fade. */
     & > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    &:has(> img, > .lesx-popup-image) { background: var(--lesx-color-surface); }
     &:has(> img) > :is(img, header, .lesx-popup-body) { grid-area: 1 / 1; }
     &:has(> img) > :is(header, .lesx-popup-body) {
       align-self: stretch;

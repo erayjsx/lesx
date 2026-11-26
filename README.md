@@ -2,7 +2,7 @@
 
 One system. Every framework.
 
-Lesx is a UI library for React, Vue, Svelte, and Web Components. Button, Checkbox, Input, Textarea, Switch, and RadioGroup are available in all four targets, with the same Kripto-inspired styles. Vercel UI SDK provides focus, keyboard, form, and async action behavior. Lesx supplies the styling and theme.
+Lesx is a minimal, tree-shakeable UI library for React, Vue, Svelte, and Web Components. Built on Vercel UI SDK (`0.1.0-beta.17`) for focus, keyboard, form, and async action behavior, Lesx provides a unified design system, typed props (`size`, `variant`, `invalid`, `tone`), and static CSS cascade layers across all four targets.
 
 ## Develop
 
@@ -22,11 +22,11 @@ The React, Vue, Svelte, and Web playgrounds run on ports 4173 through 4176. Use 
 
 ## Use in an app
 
-Install the single `lesx` package with `npm install lesx` after its first npm release. For React, Vue, and Svelte, import from `lesx/react`, `lesx/vue`, or `lesx/svelte`. Import `lesx/styles` once in your app entry.
+Install the single `lesx-ui` package with `npm install lesx-ui` after its first npm release. For React, Vue, and Svelte, import from `lesx-ui/react`, `lesx-ui/vue`, or `lesx-ui/svelte`. Import `lesx-ui/styles` once in your app entry.
 
 ```tsx
-import { Button, Checkbox } from "lesx/react";
-import "lesx/styles";
+import { Button, Checkbox } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="outline" size="lg" onClick={() => savePreferences()}>
   Save preferences
@@ -42,25 +42,25 @@ Button variants are `primary`, `quiet`, `danger`, `danger-quiet`, and `outline`.
 
 ### Form fields
 
-Compose `Field` and `FieldLabel` with `Input`, `Textarea`, or `Switch` to link the control to its label and form name. For example, in React:
+Compose `Field` and `FieldLabel` with `Input`, `InputGroup`, `Textarea`, `Checkbox`, `Switch`, `RadioGroup`, or `Select`. In React, Vue, and Svelte, pass typed props directly (`size="sm" | "md" | "lg"`, `variant`, `invalid`, `resize`, `labelStyle`):
 
 ```tsx
-import { Field, FieldLabel, Input } from "lesx/react";
+import { Field, FieldLabel, Input } from "lesx-ui/react";
 
-<Field className="lesx-field lesx-input-floating" name="email">
+<Field labelStyle="floating" name="email">
   <FieldLabel className="lesx-field-label">Email</FieldLabel>
-  <Input className="lesx-input" type="email" placeholder=" " />
+  <Input type="email" placeholder=" " size="md" variant="outline" />
 </Field>;
 ```
 
-Use `lesx-textarea` for a multiline field. For a switch, use `lesx-switch-field` on `Field`, `lesx-switch-label` on `FieldLabel`, and `lesx-switch-track` and `lesx-switch-thumb` on the respective parts. Set `data-size="sm"` or `data-size="lg"` on the switch field to change its size.
+In plain HTML, use the corresponding `data-size`, `data-variant`, `data-label`, and `aria-invalid="true"` attributes.
 
 ### Vanilla JavaScript
 
 ```js
-import "lesx/web/button";
-import "lesx/web/checkbox";
-import "lesx/styles";
+import "lesx-ui/web/button";
+import "lesx-ui/web/checkbox";
+import "lesx-ui/styles";
 ```
 
 ```html
@@ -83,24 +83,26 @@ The Web adapter registers UI SDK's light-DOM elements. Set Button behavior attri
 
 ### Themes and smaller CSS imports
 
-Import `lesx/styles` for all component styles. The default theme follows the OS. Set `data-lesx-theme="light|dark|system"` on the document or a container to pick a theme. Override `--lesx-*` variables in your own stylesheet to customize a subtree. The opt-in `lesx/styles/reset.css` applies box sizing under `data-lesx-reset`.
+Import `lesx-ui/styles` for all component styles. The default theme follows the OS. Set `data-lesx-theme="light|dark|system"` on the document or a container to pick a theme. Override `--lesx-*` variables in your own stylesheet to customize a subtree. The opt-in `lesx-ui/styles/reset.css` applies box sizing under `data-lesx-reset`.
 
-`lesx/tokens` holds typed design values and generates the bundled token CSS. `lesx/core` holds the shared component contracts. `lesx/styles` exposes the typed `recipe` and `buttonClass` functions and uses static CSS cascade layers.
+`lesx-ui/tokens` holds typed design values and generates the bundled token CSS. `lesx-ui/core` holds the shared component contracts. `lesx-ui/styles` exposes the typed `recipe` and `buttonClass` functions and uses static CSS cascade layers.
 
 UI SDK is pinned to `0.1.0-beta.17` across the four adapters. [UI SDK source and license](https://github.com/vercel-labs/ui)
 
-`lesx/icons` exposes framework-independent Lucide icon data and `renderIcon` for SVG output.
+`lesx-ui/icons` exposes framework-independent Lucide icon data and `renderIcon` for SVG output.
 
 ## Kripto component catalog
 
-The docs [Quick Start](apps/docs/src/content/docs/guides/quick-start.mdx) at `/guides/quick-start/` lists every component; each component page has live examples. In React, Vue and Svelte, import the named components from the framework adapter. In plain HTML, register the corresponding `lesx/web/<entry>` module and render its parts. Import `lesx/styles` once for all components.
+The docs [Preview](apps/docs/src/content/docs/preview.mdx) at `/preview/` lists every component; each component page has live examples. In React, Vue and Svelte, import the named components from the framework adapter. In plain HTML, register the corresponding `lesx-ui/web/<entry>` module and render its parts. Import `lesx-ui/styles` once for all components.
 
 | Group           | Components                                                                                    |
 | --------------- | --------------------------------------------------------------------------------------------- |
-| Form controls   | Button, Checkbox, Input, Radio, Select, Switch, Textarea, Combobox                            |
-| Navigation      | Accordion, Carousel, Header, MobileMenu, NavigationMenu, Pagination, Sidebar, Tabs            |
-| Overlays        | CommandMenu, ContextMenu, Dialog, Menu, Popup, Toast, Tooltip |
-| Layout and data | Badge, Card, Chart, RouteProgress, ScrollShadow, Skeleton, Table                              |
+| Form controls   | Button, ButtonGroup, IconButton, Checkbox, Field, Input, Radio, Select, Slider, Switch, Textarea, Combobox |
+| Navigation      | Accordion, Breadcrumb, Carousel, Header, MobileMenu, NavigationMenu, Pagination, Sidebar, Tabs |
+| Overlays        | AlertDialog, CommandMenu, ContextMenu, Dialog, Dropdown, Menu, Popup, Sheet, Toast, Tooltip   |
+| Layout and data | Alert, Avatar, Badge, Card, Chart, Kbd, Progress, RouteProgress, ScrollShadow, Separator, Skeleton, Spinner, Table |
+
+Chart engines (`echarts` and `plotly.js-geo-dist-min`) are optional peer dependencies loaded dynamically only when `<Chart>` is rendered, keeping UI-only installs minimal. Import individual stylesheets (e.g. `lesx-ui/styles/tokens.css` and `lesx-ui/styles/button.css`) if you only need a subset of styles.
 
 Nuxt-specific examples are now composed with SDK parts or native markup. CommandMenu combines Dialog and Command. MobileMenu uses Drawer, Popup uses Popover, and ScrollShadow uses ScrollArea. Badge, Card, Header, Sidebar, and Skeleton also have native HTML examples that only require CSS.
 

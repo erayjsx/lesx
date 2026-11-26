@@ -23,8 +23,18 @@ import {
   AccordionPanel,
   AccordionTrigger,
   Chart,
-} from "lesx/vue";
-import "lesx/styles";
+  Avatar,
+  AvatarGroup,
+  Alert,
+  Progress,
+  Separator,
+  Kbd,
+  Breadcrumb,
+  BreadcrumbItem,
+  Slider,
+  Spinner,
+} from "lesx-ui/vue";
+import "lesx-ui/styles";
 
 createApp(() => [
   h("h1", "Lesx · Vue"),
@@ -121,4 +131,33 @@ createApp(() => [
     label: "Delivery chart",
     data: { type: "bar", labels: ["Mon", "Tue"], values: [3, 5], height: 140 },
   }),
+  h("section", { "aria-label": "New primitives" }, [
+    h(AvatarGroup, { "aria-label": "Team members" }, () => [
+      h(Avatar, { alt: "Ada Lovelace", fallback: "AL", status: "online" }),
+      h(Avatar, {
+        alt: "Grace Hopper",
+        fallback: "GH",
+        size: "lg",
+        shape: "square",
+      }),
+    ]),
+    h(
+      Alert,
+      { tone: "warning", title: "Scheduled maintenance" },
+      () => "Systems will be briefly offline at midnight.",
+    ),
+    h(Progress, {
+      "aria-label": "Upload progress",
+      value: 65,
+      tone: "success",
+    }),
+    h(Separator, { label: "or" }),
+    h("p", ["Press ", h(Kbd, {}, () => "⌘"), " ", h(Kbd, {}, () => "K"), " to search"]),
+    h(Breadcrumb, {}, () => [
+      h(BreadcrumbItem, {}, () => h("a", { href: "#home" }, "Home")),
+      h(BreadcrumbItem, { current: true }, () => "Settings"),
+    ]),
+    h(Slider, { "aria-label": "Volume", min: 0, max: 100, value: 40 }),
+    h(Spinner, { tone: "primary", label: "Syncing" }),
+  ]),
 ]).mount("#app");

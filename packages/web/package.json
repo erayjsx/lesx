@@ -153,6 +153,7 @@
     "@ui-sdk/core": "0.1.0-beta.17",
     "@lesx/core": "workspace:^",
     "echarts": "^6.1.0",
+    "plotly.js-geo-dist-min": "^4.3.0",
     "@lesx/styles": "workspace:^"
   },
   "license": "Apache-2.0"

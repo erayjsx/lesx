@@ -3,8 +3,8 @@ title: ButtonGroup
 description: Join related Lesx buttons into one control.
 ---
 
-import { ChevronDown, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { ChevronDown, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 import Example from "../../../components/Example.astro";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
@@ -17,8 +17,8 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Group buttons that act on the same item. Use one variant for every button in the group.
 
-<Example label="Button group usage" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import "lesx/styles";
+<Example label="Button group usage" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function TextAlignment() {
   return (
@@ -29,8 +29,8 @@ export function TextAlignment() {
     </ButtonGroup>
   );
 }`, vue: `<script setup lang="ts">
-  import { Button, ButtonGroup } from "lesx/vue";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/vue";
+  import "lesx-ui/styles";
 </script>
 
 <template>
@@ -40,8 +40,8 @@ export function TextAlignment() {
     <Button variant="quiet">Right</Button>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Text alignment">
@@ -49,8 +49,8 @@ export function TextAlignment() {
   <Button variant="quiet">Center</Button>
   <Button variant="quiet">Right</Button>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Text alignment">
@@ -75,16 +75,16 @@ export function TextAlignment() {
 
 ### Quiet
 
-<Example label="Quiet button group" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import "lesx/styles";
+<Example label="Quiet button group" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ButtonGroup label="Pages">
   <Button variant="quiet">Previous</Button>
   <Button variant="quiet">Next</Button>
 </ButtonGroup>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import { ButtonGroup } from "lesx/vue/button-group";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import { ButtonGroup } from "lesx-ui/vue/button-group";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -93,16 +93,16 @@ import "lesx/styles";
     <Button variant="quiet">Next</Button>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Pages">
   <Button variant="quiet">Previous</Button>
   <Button variant="quiet">Next</Button>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Pages">
@@ -121,16 +121,16 @@ import "lesx/styles";
 
 ### Outline
 
-<Example label="Outline button group" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import "lesx/styles";
+<Example label="Outline button group" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ButtonGroup label="Pages">
   <Button variant="outline">Previous</Button>
   <Button variant="outline">Next</Button>
 </ButtonGroup>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import { ButtonGroup } from "lesx/vue/button-group";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import { ButtonGroup } from "lesx-ui/vue/button-group";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -139,16 +139,16 @@ import "lesx/styles";
     <Button variant="outline">Next</Button>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Pages">
   <Button variant="outline">Previous</Button>
   <Button variant="outline">Next</Button>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Pages">
@@ -167,16 +167,16 @@ import "lesx/styles";
 
 ### Primary
 
-<Example label="Primary button group" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import "lesx/styles";
+<Example label="Primary button group" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ButtonGroup label="Pages">
   <Button variant="primary">Previous</Button>
   <Button variant="primary">Next</Button>
 </ButtonGroup>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import { ButtonGroup } from "lesx/vue/button-group";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import { ButtonGroup } from "lesx-ui/vue/button-group";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -185,16 +185,16 @@ import "lesx/styles";
     <Button variant="primary">Next</Button>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Pages">
   <Button variant="primary">Previous</Button>
   <Button variant="primary">Next</Button>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Pages">
@@ -215,18 +215,18 @@ import "lesx/styles";
 
 Pair an action with an icon button that opens more options.
 
-<Example label="Split button" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import { IconButton } from "lesx/react";
-import "lesx/styles";
+<Example label="Split button" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import { IconButton } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ButtonGroup label="Publish">
   <Button>Publish</Button>
   <IconButton aria-label="More publish options"><ChevronDown /></IconButton>
 </ButtonGroup>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import { ButtonGroup } from "lesx/vue/button-group";
-import { IconButton } from "lesx/vue/icon-button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import { ButtonGroup } from "lesx-ui/vue/button-group";
+import { IconButton } from "lesx-ui/vue/icon-button";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -235,17 +235,17 @@ import "lesx/styles";
     <IconButton aria-label="More publish options"><ChevronDown /></IconButton>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import { IconButton } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import { IconButton } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Publish">
   <Button>Publish</Button>
   <IconButton aria-label="More publish options"><ChevronDown /></IconButton>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Publish">
@@ -264,17 +264,17 @@ import "lesx/styles";
 
 ## Vertical
 
-<Example label="Vertical button group" code={{ react: `import { Button, ButtonGroup } from "lesx/react";
-import "lesx/styles";
+<Example label="Vertical button group" code={{ react: `import { Button, ButtonGroup } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ButtonGroup label="Document" orientation="vertical">
   <Button variant="outline">Rename</Button>
   <Button variant="outline">Duplicate</Button>
   <Button variant="outline">Move</Button>
 </ButtonGroup>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import { ButtonGroup } from "lesx/vue/button-group";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import { ButtonGroup } from "lesx-ui/vue/button-group";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -284,8 +284,8 @@ import "lesx/styles";
     <Button variant="outline">Move</Button>
   </ButtonGroup>
 </template>`, svelte: `<script lang="ts">
-  import { Button, ButtonGroup } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, ButtonGroup } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ButtonGroup label="Document" orientation="vertical">
@@ -293,8 +293,8 @@ import "lesx/styles";
   <Button variant="outline">Duplicate</Button>
   <Button variant="outline">Move</Button>
 </ButtonGroup>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <lesx-button-group role="group" aria-label="Document" data-orientation="vertical">

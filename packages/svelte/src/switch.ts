@@ -1,5 +1,2 @@
-export {
-  Switch,
-  SwitchThumb,
-  createSwitchController,
-} from "@ui-sdk/svelte/switch";
+export * from "@ui-sdk/svelte/switch";
+export { default as Switch } from "./Switch.svelte";

@@ -34,4 +34,12 @@ Use an associated label and a name to include the checked value in form submissi
 
 ## Variants
 
-Use the standard row, or set `data-variant="card"` on its label for a card. The control also supports an indeterminate state.
+Use the standard row, or set `data-variant="card"` on its label for a card. The control also supports an indeterminate state, `size` (`"sm" | "md" | "lg"`), and `invalid`.
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `invalid` | `aria-invalid="true"` | boolean | `false` |
+| `disabled` | `disabled` | boolean | `false` |

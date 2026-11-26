@@ -3,7 +3,7 @@ title: Button
 description: Try Lesx button variants and sizes.
 ---
 
-import { buttonClass } from "lesx/styles";
+import { buttonClass } from "lesx-ui/styles";
 import Example from "../../../components/Example.astro";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
@@ -14,28 +14,28 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Usage
 
-<Example label="Button usage" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Button usage" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function SavePreferences() {
   return (
     <Button>Save preferences</Button>
   );
 }`, vue: `<script setup lang="ts">
-  import { Button } from "lesx/vue";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/vue";
+  import "lesx-ui/styles";
 </script>
 
 <template>
   <Button>Save preferences</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button>Save preferences</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -50,24 +50,24 @@ export function SavePreferences() {
 
 The main action.
 
-<Example label="Primary button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Primary button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="primary">Primary</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button variant="primary">Primary</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button variant="primary">Primary</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -80,24 +80,24 @@ import "lesx/styles";
 
 A secondary action with a subtle fill.
 
-<Example label="Quiet button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Quiet button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="quiet">Quiet</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button variant="quiet">Quiet</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button variant="quiet">Quiet</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -110,24 +110,24 @@ import "lesx/styles";
 
 A secondary action with a visible border.
 
-<Example label="Outline button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Outline button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="outline">Outline</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button variant="outline">Outline</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button variant="outline">Outline</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -140,24 +140,24 @@ import "lesx/styles";
 
 A destructive action with a red fill.
 
-<Example label="Danger button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Danger button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="danger">Danger</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button variant="danger">Danger</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button variant="danger">Danger</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -170,24 +170,24 @@ import "lesx/styles";
 
 A lower-emphasis destructive action.
 
-<Example label="Danger quiet button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Danger quiet button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button variant="danger-quiet">Danger quiet</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button variant="danger-quiet">Danger quiet</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button variant="danger-quiet">Danger quiet</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -202,24 +202,24 @@ The Neutral, Soft and Contrast palettes keep the semantic danger colors.
 
 ### Small
 
-<Example label="Small button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Small button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button size="sm">Small</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button size="sm">Small</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button size="sm">Small</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -230,24 +230,24 @@ import "lesx/styles";
 
 ### Medium
 
-<Example label="Medium button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Medium button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button size="md">Medium</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button size="md">Medium</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button size="md">Medium</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -258,24 +258,24 @@ import "lesx/styles";
 
 ### Large
 
-<Example label="Large button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Large button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button size="lg">Large</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button size="lg">Large</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button size="lg">Large</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button>
@@ -286,24 +286,24 @@ import "lesx/styles";
 
 ## Disabled
 
-<Example label="Disabled button" code={{ react: `import { Button } from "lesx/react";
-import "lesx/styles";
+<Example label="Disabled button" code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Button disabled>Disabled</Button>`, vue: `<script setup lang="ts">
-import { Button } from "lesx/vue/button";
-import "lesx/styles";
+import { Button } from "lesx-ui/vue/button";
+import "lesx-ui/styles";
 </script>
 
 <template>
   <Button disabled>Disabled</Button>
 </template>`, svelte: `<script lang="ts">
-  import { Button } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Button disabled>Disabled</Button>`, web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <ui-button disabled>

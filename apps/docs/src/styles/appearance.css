@@ -4,7 +4,7 @@
 
 /* All Lesx styles, global and render-blocking, so previews, header controls and search
    are styled on first paint on every page (not when a component's CSS chunk arrives). */
-@import "lesx/styles.css";
+@import "lesx-ui/styles.css";
 
 /* Allo (variable, upright). Served from /fonts with a stable URL so the <head> can preload it
    (see astro.config.mjs); obliques are synthesized. */
@@ -543,7 +543,8 @@ html:has(.lesx-sheet-panel[data-open]) {
 }
 
 /* On the home page the hero shows the big wordmark, so the header doesn't repeat it. */
-html[data-has-hero] .site-title .title-text::before {
+html[data-has-hero] .site-title .title-text::before,
+html[data-has-hero] .site-title .docs-beta-badge {
   visibility: hidden;
 }
 

@@ -1,0 +1,77 @@
+---
+title: Alert
+description: Surface a concise inline message for status updates, warnings, or errors.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { alertTones, alertVariants } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Tones
+
+<Example label="Alert tones" code={alertTones}>
+  <div style="display: grid; gap: 0.625rem; width: min(28rem, 100%);">
+    <div class="lesx-alert" role="status" data-tone="info">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">New version available</p>
+        <div class="lesx-alert-description">Lesx 0.1 includes six new primitives across all four frameworks.</div>
+      </div>
+    </div>
+    <div class="lesx-alert" role="status" data-tone="success">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Deployment complete</p>
+        <div class="lesx-alert-description">Your production build is live.</div>
+      </div>
+    </div>
+    <div class="lesx-alert" role="alert" data-tone="warning">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Scheduled maintenance</p>
+        <div class="lesx-alert-description">Systems will be briefly offline at midnight.</div>
+      </div>
+    </div>
+    <div class="lesx-alert" role="alert" data-tone="danger">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Payment failed</p>
+        <div class="lesx-alert-description">Update your billing method to avoid service interruption.</div>
+      </div>
+    </div>
+  </div>
+</Example>
+
+## Variants
+
+<Example label="Alert variants" code={alertVariants}>
+  <div style="display: grid; gap: 0.625rem; width: min(28rem, 100%);">
+    <div class="lesx-alert" role="status" data-tone="info">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Subtle</p>
+        <div class="lesx-alert-description">Soft tinted background.</div>
+      </div>
+    </div>
+    <div class="lesx-alert" role="status" data-tone="info" data-variant="outline">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Outline</p>
+        <div class="lesx-alert-description">Transparent surface with tinted border.</div>
+      </div>
+    </div>
+    <div class="lesx-alert" role="alert" data-tone="danger" data-variant="solid">
+      <div class="lesx-alert-body">
+        <p class="lesx-alert-title">Solid</p>
+        <div class="lesx-alert-description">High-emphasis solid banner.</div>
+      </div>
+    </div>
+  </div>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `tone` | `data-tone` | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"neutral"` |
+| `variant` | `data-variant` | `"subtle" \| "outline" \| "solid"` | `"subtle"` |
+| `title` | `.lesx-alert-title` | string | |
+| `icon` / `action` | `.lesx-alert-icon` / `.lesx-alert-action` | slot / node | |

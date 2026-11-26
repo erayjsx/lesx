@@ -2,7 +2,7 @@ import { same } from "./util";
 
 // --- Badge
 export const badge = same(["Badge"], `<Badge tone="accent">Active</Badge>`,
-  `<link rel="stylesheet" href="lesx/styles/index.css" />\n\n<span class="lesx-badge" data-tone="accent">Active</span>`);
+  `<link rel="stylesheet" href="lesx-ui/styles/index.css" />\n\n<span class="lesx-badge" data-tone="accent">Active</span>`);
 
 export const badgeOutline = same(["Badge"], `<Badge variant="outline">Beta</Badge>`,
   `<span class="lesx-badge" data-variant="outline">Beta</span>`);
@@ -57,9 +57,9 @@ export const cardCover = same(["Button", "Card"], cardBody(' variant="cover"'), 
 
 // --- Bottom Tabs: Tabs with placement="bottom". Each tab is an icon plus its label.
 const bottomTabs = (variant: string) => ({
-  react: `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/react";
+  react: `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/react";
 import { House, Search, Settings } from "lucide-react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 <Tabs placement="bottom" variant="${variant}" defaultValue="home">
   <TabsPanel value="home">Your workspace at a glance.</TabsPanel>
@@ -73,9 +73,9 @@ import "lesx/styles";
   </TabsList>
 </Tabs>`,
   vue: `<script setup lang="ts">
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/vue";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/vue";
 import { House, Search, Settings } from "lucide-vue-next";
-import "lesx/styles";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -92,9 +92,9 @@ import "lesx/styles";
   </Tabs>
 </template>`,
   svelte: `<script lang="ts">
-  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/svelte";
+  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/svelte";
   import { House, Search, Settings } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 </script>
 
 <Tabs placement="bottom" variant="${variant}" defaultValue="home">
@@ -109,8 +109,8 @@ import "lesx/styles";
   </TabsList>
 </Tabs>`,
   web: `<script type="module">
-  import "lesx/web/tabs";
-  import "lesx/styles";
+  import "lesx-ui/web/tabs";
+  import "lesx-ui/styles";
 </script>
 
 <ui-tabs data-placement="bottom" data-variant="${variant}" default-value="home">

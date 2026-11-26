@@ -24,6 +24,7 @@ await mkdir(output);
 for (const workspace of workspaces.values()) {
   await cp(join(workspace.root, "dist"), join(output, workspace.module), {
     recursive: true,
+    filter: (src) => !src.endsWith(".map"),
   });
 }
 
@@ -61,6 +62,25 @@ await writeFile(
   join(output, "styles", "with-css.js"),
   'import "./index.css";\nexport * from "./index.js";\n',
 );
+
+// Sync README and LICENSE from repo root into the publishable package.
+const repoRoot = join(packageRoot, "..", "..");
+await cp(join(repoRoot, "README.md"), join(packageRoot, "README.md"));
+await cp(join(repoRoot, "LICENSE"), join(packageRoot, "LICENSE"));
+
+// Verify every explicit export target exists on disk before packing/publishing.
+const { access } = await import("node:fs/promises");
+for (const [subpath, entry] of Object.entries(manifest.exports ?? {})) {
+  if (subpath.includes("*")) continue;
+  const targets = typeof entry === "string" ? [entry] : Object.values(entry);
+  for (const target of targets) {
+    try {
+      await access(join(packageRoot, target));
+    } catch {
+      throw new Error(`Missing export target for "${subpath}": ${target}`);
+    }
+  }
+}
 
 async function readManifest(folder) {
   return JSON.parse(await readFile(join(folder, "package.json"), "utf8"));

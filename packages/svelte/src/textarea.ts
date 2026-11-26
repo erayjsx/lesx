@@ -1,1 +1,2 @@
-export { Textarea } from "@ui-sdk/svelte/textarea";
+export * from "@ui-sdk/svelte/textarea";
+export { default as Textarea } from "./Textarea.svelte";

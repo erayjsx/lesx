@@ -23,6 +23,28 @@ Pass `series` instead of `values`: each has a name, its values and an optional c
 
 <ChartDocsExample label="Visitors and signups per month" data={{ type: "line", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [{ name: "Visitors", values: [820, 932, 901, 1290, 1330, 1520] }, { name: "Signups", values: [320, 402, 381, 534, 590, 720] }] }} />
 
+## Missing measurements
+
+Use `null` in `values` or `series[].values` to leave a gap while keeping the corresponding label. This works for line charts, area charts, sparklines and line series in mixed charts. Set `connectNulls: true` to draw a continuous line across gaps.
+
+<ChartDocsExample label="Daily requests with no Wednesday measurement" data={{ type: "line", labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], values: [120, 145, null, 132, 160] }} />
+
+## Compare billing periods
+
+Use steps for a value that stays fixed until its next change. The dotted line marks the contracted limit. Choose a quarter to filter both series together.
+
+<ChartDocsExample label="Reserved capacity and contracted limit by month" data={{
+  type: "line", title: "Reserved capacity", step: "end",
+  labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  series: [
+    { name: "Reserved", values: [20, 20, 30, 30, 35, 40] },
+    { name: "Limit", stroke: "dotted", values: [30, 30, 40, 40, 50, 50] },
+  ],
+  filters: [{ label: "Q1", last: 3, offset: 3 }, { label: "Q2", last: 3 }, { label: "All" }],
+}} />
+
+A filter's `offset` skips points from the end before `last` sets the window size. These counts refer to data points, so three points represent a quarter when each point is a month.
+
 ## Mixed bars and lines
 
 Give a series `type: "bar"` or `"line"` to combine them on one axis.
@@ -65,14 +87,15 @@ Two percentiles over 48 hours against a 300 ms objective. The slider under the c
 
 | Option | Type | Default |
 | --- | --- | --- |
-| `type` | `"line" \| "area" \| "bar" \| "horizontal-bar" \| "pie" \| "donut" \| "radar" \| "scatter" \| "heatmap" \| "candlestick" \| "gauge" \| "sparkline" \| "treemap"` | |
+| `type` | `"line" \| "area" \| "bar" \| "horizontal-bar" \| "pie" \| "donut" \| "radar" \| "scatter" \| "heatmap" \| "candlestick" \| "gauge" \| "sparkline" \| "treemap" \| "choropleth" \| "globe"` | |
 | `labels` | `string[]` | |
-| `values` | `number[]`, a single series | |
+| `values` | `(number \| null)[]` for a single line series | |
 | `series` | `{ name, values, color?, type? }[]` | |
 | `colors` | `string[]` | theme colors |
 | `height` | `number` (px) | `240` |
 | `stacked` | `boolean` | `false` |
 | `smooth` | `boolean` | `true` |
+| `connectNulls` | `boolean`, connect across missing line or area points | `false` |
 | `legend` | `boolean \| "top" \| "bottom"` | on for several series |
 | `axes` | `boolean` | `true` |
 | `min`, `max` | `number` | automatic |

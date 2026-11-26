@@ -28,6 +28,56 @@
       var(--lesx-color-surface)
     );
   }
+  /* Sizes: data-size="sm" | "md" (default) | "lg". */
+  :is(.lesx-textarea, [data-slot="textarea"])[data-size="sm"] {
+    min-height: 4rem;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-size="lg"] {
+    min-height: 6.5rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+  }
+  /* Variants: data-variant="outline" (default) | "filled" | "underline". */
+  :is(.lesx-textarea, [data-slot="textarea"])[data-variant="filled"] {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--lesx-color-foreground) 6%, transparent);
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-variant="filled"]:focus-visible {
+    border-color: var(--lesx-color-control);
+    background: var(--lesx-color-surface);
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-variant="underline"] {
+    border-width: 0 0 1.5px;
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 0;
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-variant="underline"]:focus-visible {
+    background: transparent;
+  }
+  /* Resize modes */
+  :is(.lesx-textarea, [data-slot="textarea"])[data-resize="none"] {
+    resize: none;
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-resize="vertical"] {
+    resize: vertical;
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-resize="horizontal"] {
+    resize: horizontal;
+  }
+  :is(.lesx-textarea, [data-slot="textarea"])[data-resize="both"] {
+    resize: both;
+  }
+  /* States */
+  :is(.lesx-textarea, [data-slot="textarea"]):is([aria-invalid="true"], [data-invalid]) {
+    border-color: var(--lesx-color-danger);
+  }
+  :is(.lesx-textarea, [data-slot="textarea"]):is(:disabled, [data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
   @media (prefers-reduced-motion: reduce) {
     :is(.lesx-textarea, [data-slot="textarea"]) {
       transition: none;

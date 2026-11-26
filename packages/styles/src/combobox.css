@@ -45,6 +45,23 @@
       border-color: var(--lesx-color-control);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--lesx-color-focus) 12%, transparent);
     }
+    &[data-size="sm"] {
+      height: var(--lesx-input-height-sm);
+      padding-inline: 0.5rem 2rem;
+      font-size: 0.75rem;
+    }
+    &[data-size="lg"] {
+      height: var(--lesx-input-height-lg);
+      padding-inline: 0.875rem 2.5rem;
+      font-size: 0.9375rem;
+    }
+    &:is([aria-invalid="true"], [data-invalid]) {
+      border-color: var(--lesx-color-danger);
+    }
+    &:is(:disabled, [data-disabled]) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 
   button[data-slot="combobox-trigger"] {
@@ -79,7 +96,7 @@
     max-height: min(18rem, var(--available-height));
     padding: 0.25rem;
     overflow: auto;
-    border: 1px solid var(--lesx-color-border);
+    border: 1px solid var(--lesx-popup-border, var(--lesx-color-border));
     border-radius: var(--lesx-radius-xl);
     background: var(--lesx-popup-surface, var(--lesx-color-surface));
     -webkit-backdrop-filter: var(--lesx-popup-blur);

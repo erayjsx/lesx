@@ -15,3 +15,27 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 Each value is `[open, close, low, high]`. Rising periods use the second theme color and falling ones the fourth; set `colors` to change them.
 
 <ChartDocsExample label="Daily price for one week" data={{ type: "candlestick", labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], series: [{ name: "Price", values: [[20, 34, 10, 38], [34, 35, 30, 50], [35, 31, 28, 40], [31, 38, 30, 42], [38, 44, 36, 48]] }] }} />
+
+## Read a candle
+
+The body spans the opening and closing prices. Its wicks extend to the period's low and high. For example, `[100, 104, 98, 106]` opens at 100, closes at 104 and trades between 98 and 106. When adapting a feed, map the fields by name to preserve this order.
+
+## Compare closing prices
+
+Hollow rising candles and filled falling candles distinguish direction by shape. The dashed line connects each session's close. Use the range tabs to focus on the last five sessions, or drag the zoom handles for a narrower window. Hover over a candle to inspect its prices with the crosshair.
+
+<ChartDocsExample label="Ten illustrative sessions with closing prices between 101 and 110 dollars" data={{
+  type: "candlestick", title: "Session prices", description: "Illustrative daily prices · USD",
+  labels: ["Mon 1", "Tue 2", "Wed 3", "Thu 4", "Fri 5", "Mon 8", "Tue 9", "Wed 10", "Thu 11", "Fri 12"],
+  series: [{ name: "Price", values: [
+    [100,104,98,106], [104,102,101,105], [102,102,99,104], [102,105,100,107], [105,101,99,106],
+    [101,106,100,108], [106,108,105,110], [108,104,103,109], [104,107,102,108], [107,110,106,112],
+  ] }],
+  candles: { hollow: true, closeLine: true },
+  reference: [{ value: 100, label: "First open" }],
+  numberFormat: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+  filters: [{ label: "5 sessions", last: 5 }, { label: "All" }],
+  zoom: "slider", height: 300,
+}} />
+
+Use `candles.upColor` and `candles.downColor` to override the candle colors independently of the chart palette. In hollow mode the rising color applies to the outline and wick.

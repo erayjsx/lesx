@@ -1,0 +1,37 @@
+---
+title: Progress
+description: Display determinate or indeterminate completion progress for a task.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { progressBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Progress bars" code={progressBasic}>
+  <div style="display: grid; gap: 0.875rem; width: min(24rem, 100%);">
+    <div class="lesx-progress" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+      <div class="lesx-progress-bar" style="--lesx-progress-value: 65%"></div>
+    </div>
+    <div class="lesx-progress" role="progressbar" aria-label="Completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-tone="success" data-size="lg">
+      <div class="lesx-progress-bar" style="--lesx-progress-value: 100%"></div>
+    </div>
+    <div class="lesx-progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" data-indeterminate>
+      <div class="lesx-progress-bar"></div>
+    </div>
+  </div>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `value` | `aria-valuenow` / `--lesx-progress-value` | `number \| null` | indeterminate |
+| `max` | `aria-valuemax` | number | `100` |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `tone` | `data-tone` | `"primary" \| "success" \| "warning" \| "danger"` | `"primary"` |

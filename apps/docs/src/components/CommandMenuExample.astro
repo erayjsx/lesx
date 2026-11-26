@@ -1,6 +1,6 @@
 ---
-import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, Settings, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, Settings, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 
 const icon = (glyph: typeof Search, size = 16) => renderIcon(glyph, { size });
 const filters = [["all", "All"], ["components", "Components"], ["guides", "Guides"]] as const;
@@ -69,7 +69,7 @@ const groups = [
 </ui-dialog>
 
 <script>
-  import "lesx/web/command-menu";
+  import "lesx-ui/web/command-menu";
 
   for (const filters of document.querySelectorAll<HTMLElement>(".lesx-command-filters")) {
     const command = filters.closest("ui-command")!;

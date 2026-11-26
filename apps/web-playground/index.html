@@ -114,6 +114,35 @@
         </ui-accordion-item>
       </ui-accordion>
       <lesx-chart role="img" aria-label="Delivery chart"></lesx-chart>
+      <section aria-label="New primitives">
+        <div class="lesx-avatar-group" role="group" aria-label="Team members">
+          <span class="lesx-avatar" role="img" aria-label="Ada Lovelace" data-status="online">AL</span>
+          <span class="lesx-avatar" role="img" aria-label="Grace Hopper" data-size="lg" data-shape="square">GH</span>
+        </div>
+        <div class="lesx-alert" role="alert" data-tone="warning">
+          <div class="lesx-alert-body">
+            <p class="lesx-alert-title">Scheduled maintenance</p>
+            <div class="lesx-alert-description">Systems will be briefly offline at midnight.</div>
+          </div>
+        </div>
+        <div class="lesx-progress" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" data-tone="success">
+          <div class="lesx-progress-bar" style="--lesx-progress-value: 65%"></div>
+        </div>
+        <div class="lesx-separator" role="separator" aria-orientation="horizontal" data-labeled>or</div>
+        <p>Press <kbd class="lesx-kbd">⌘</kbd> <kbd class="lesx-kbd">K</kbd> to search</p>
+        <nav class="lesx-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li class="lesx-breadcrumb-item"><a href="#home">Home</a></li>
+            <li class="lesx-breadcrumb-item" aria-current="page" data-current>Settings</li>
+          </ol>
+        </nav>
+        <div class="lesx-slider" style="--lesx-slider-ratio: 0.4">
+          <span class="lesx-slider-fill" aria-hidden="true"></span>
+          <span class="lesx-slider-thumb" aria-hidden="true"></span>
+          <input type="range" aria-label="Volume" min="0" max="100" value="40" oninput="this.parentElement.style.setProperty('--lesx-slider-ratio', String((this.value - this.min) / (this.max - this.min)))" />
+        </div>
+        <span class="lesx-spinner" role="status" aria-label="Syncing" data-tone="primary"></span>
+      </section>
     </main>
     <script type="module" src="/main.ts"></script>
   </body>

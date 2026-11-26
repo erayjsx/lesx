@@ -1,5 +1,5 @@
 ---
-import { buttonClass } from "lesx/styles";
+import { buttonClass } from "lesx-ui/styles";
 import LesxPreview from "./LesxPreview.astro";
 
 interface Props {
@@ -100,12 +100,12 @@ const show = (...names: string[]) => !component || names.includes(component);
 </LesxPreview>
 
 <script>
-  import "lesx/web/chart";
-  import "lesx/web/route-progress";
-  import "lesx/web/scroll-shadow";
-  import "lesx/web/table";
-  import type { ChartElement } from "lesx/web/chart";
-  import type { RouteProgressElement } from "lesx/web/route-progress";
+  import "lesx-ui/web/chart";
+  import "lesx-ui/web/route-progress";
+  import "lesx-ui/web/scroll-shadow";
+  import "lesx-ui/web/table";
+  import type { ChartElement } from "lesx-ui/web/chart";
+  import type { RouteProgressElement } from "lesx-ui/web/route-progress";
 
   await customElements.whenDefined("lesx-chart");
   const chart = document.querySelector<ChartElement>("[data-catalog-chart]");

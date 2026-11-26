@@ -18,8 +18,8 @@ A full-height, sticky side column. The header and footer stay put; only the cont
 
 A basic sidebar on the surface color.
 
-<Example wide label="Normal sidebar" code={{ react: `import { Sidebar } from "lesx/react";
-import "lesx/styles";
+<Example wide label="Normal sidebar" code={{ react: `import { Sidebar } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Sidebar aria-label="Example navigation"
   header={<strong>Brand</strong>}
@@ -30,8 +30,8 @@ import "lesx/styles";
     <a href="#settings">Settings</a>
   </nav>
 </Sidebar>`, vue: `<script setup lang="ts">
-import { Sidebar } from "lesx/vue/layout";
-import "lesx/styles";
+import { Sidebar } from "lesx-ui/vue/layout";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -45,8 +45,8 @@ import "lesx/styles";
     <template #footer><span>Footer</span></template>
   </Sidebar>
 </template>`, svelte: `<script lang="ts">
-  import { Sidebar } from "lesx/svelte";
-  import "lesx/styles";
+  import { Sidebar } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Sidebar aria-label="Example navigation">
@@ -75,8 +75,8 @@ import "lesx/styles";
 
 The tinted surface wraps the whole app: the sidebar blends into it and the page content sits inset as a rounded panel. Put the sidebar and a `<main>` side by side in one parent; that parent becomes the frame.
 
-<Example wide label="Inside sidebar" code={{ react: `import { Sidebar } from "lesx/react";
-import "lesx/styles";
+<Example wide label="Inside sidebar" code={{ react: `import { Sidebar } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Sidebar variant="inside" aria-label="Example navigation"
   header={<strong>Brand</strong>}
@@ -87,8 +87,8 @@ import "lesx/styles";
     <a href="#settings">Settings</a>
   </nav>
 </Sidebar>`, vue: `<script setup lang="ts">
-import { Sidebar } from "lesx/vue/layout";
-import "lesx/styles";
+import { Sidebar } from "lesx-ui/vue/layout";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -102,8 +102,8 @@ import "lesx/styles";
     <template #footer><span>Footer</span></template>
   </Sidebar>
 </template>`, svelte: `<script lang="ts">
-  import { Sidebar } from "lesx/svelte";
-  import "lesx/styles";
+  import { Sidebar } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Sidebar variant="inside" aria-label="Example navigation">
@@ -132,8 +132,8 @@ import "lesx/styles";
 
 A floating sidebar with outer spacing and a shadow.
 
-<Example wide label="Outside sidebar" code={{ react: `import { Sidebar } from "lesx/react";
-import "lesx/styles";
+<Example wide label="Outside sidebar" code={{ react: `import { Sidebar } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Sidebar variant="outside" aria-label="Example navigation"
   header={<strong>Brand</strong>}
@@ -144,8 +144,8 @@ import "lesx/styles";
     <a href="#settings">Settings</a>
   </nav>
 </Sidebar>`, vue: `<script setup lang="ts">
-import { Sidebar } from "lesx/vue/layout";
-import "lesx/styles";
+import { Sidebar } from "lesx-ui/vue/layout";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -159,8 +159,8 @@ import "lesx/styles";
     <template #footer><span>Footer</span></template>
   </Sidebar>
 </template>`, svelte: `<script lang="ts">
-  import { Sidebar } from "lesx/svelte";
-  import "lesx/styles";
+  import { Sidebar } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Sidebar variant="outside" aria-label="Example navigation">
@@ -197,8 +197,8 @@ Set `collapsed` (or `data-collapsed` in HTML) for a narrow, icon-only rail. List
 
 Put anything in the header and footer: a logo, an account row, a usage card.
 
-<Example wide label="Sidebar with custom header and footer" code={{ react: `import { Sidebar } from "lesx/react";
-import "lesx/styles";
+<Example wide label="Sidebar with custom header and footer" code={{ react: `import { Sidebar } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Sidebar variant="inside" aria-label="Example navigation"
   header={<div class="custom-header"><Logo /><strong>Brand</strong></div>}
@@ -208,8 +208,8 @@ import "lesx/styles";
     <a href="#components">Components</a>
   </nav>
 </Sidebar>`, vue: `<script setup lang="ts">
-import { Sidebar } from "lesx/vue/layout";
-import "lesx/styles";
+import { Sidebar } from "lesx-ui/vue/layout";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -222,8 +222,8 @@ import "lesx/styles";
     <template #footer><div class="custom-footer">Custom footer</div></template>
   </Sidebar>
 </template>`, svelte: `<script lang="ts">
-  import { Sidebar } from "lesx/svelte";
-  import "lesx/styles";
+  import { Sidebar } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Sidebar variant="inside" aria-label="Example navigation">

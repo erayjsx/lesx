@@ -1,6 +1,6 @@
 ---
 import artwork from "../assets/modal-feature.png";
-import { buttonClass } from "lesx/styles";
+import { buttonClass } from "lesx-ui/styles";
 
 interface Props {
   variant: "image" | "cover";
@@ -16,6 +16,6 @@ const { variant } = Astro.props;
     <p>Explore the updated watch party and 60 FPS playback.</p>
   </div>
   <footer>
-    <a class={buttonClass({ variant: "quiet" })} href="/guides/quick-start/">Explore components</a>
+    <a class={buttonClass({ variant: "quiet" })} href="/preview/">Explore components</a>
   </footer>
 </article>

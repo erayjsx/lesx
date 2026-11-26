@@ -1,8 +1,43 @@
 ---
 title: Globe
-description: Support status for globe in Lesx.
+description: Plot geographic points and connections on a rotatable globe.
 ---
 
-A globe needs geographic coordinates and a renderer for the spherical surface. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated globe type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Use a map visualization if location itself is part of the data. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+Each point has a name and coordinates in `[longitude, latitude]` order. Set `globe.center` to choose which location faces the viewer initially. Plotly draws the visible hemisphere as an SVG using an orthographic projection.
+
+<ChartDocsExample label="Data centers in Istanbul, Frankfurt, Nairobi, Singapore and São Paulo. Istanbul connects to Frankfurt, Nairobi and Singapore. Frankfurt connects to São Paulo." data={{
+  type: "globe",
+  height: 400,
+  topojsonURL: "/charts/",
+  globe: {
+    center: [28.98, 41.01],
+    points: [
+      { name: "Istanbul", coordinates: [28.98, 41.01] },
+      { name: "Frankfurt", coordinates: [8.68, 50.11] },
+      { name: "Nairobi", coordinates: [36.82, -1.29] },
+      { name: "Singapore", coordinates: [103.82, 1.35] },
+      { name: "São Paulo", coordinates: [-46.63, -23.55] },
+    ],
+    connections: [
+      ["Istanbul", "Frankfurt"],
+      ["Istanbul", "Nairobi"],
+      ["Istanbul", "Singapore"],
+      ["Frankfurt", "São Paulo"],
+    ],
+  },
+}} />
+
+Drag to rotate. When the globe has keyboard focus, use the arrow keys to rotate and the plus or minus key to zoom.
+
+Use `globe.connections` to draw a line between two named points. Give each point a unique name and match it exactly in the pair. By default, points and lines are blue. Pass `colors: [pointColor, lineColor]` to style them separately.
+
+The example serves Plotly's boundary data locally. Set `topojsonURL` to the directory hosting `world_110m.json`, or omit it to load boundaries from Plotly's CDN. [Plotly boundary data](https://cdn.plot.ly/world_110m.json)

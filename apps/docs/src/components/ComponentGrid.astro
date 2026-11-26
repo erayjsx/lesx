@@ -13,7 +13,10 @@ const L = (w: number, s = "") => `<span class="line ${s}" style="width:${w}%"></
 const box = (inner: string, s = "") => `<span class="box ${s}">${inner}</span>`;
 const sketches: Record<string, string> = {
   accordion: box(`${L(60)}<span class="rule"></span>${L(45)}<span class="rule"></span>${L(70)}`, "col"),
+  alert: box(`<span class="row">${P("dot")}${L(55, "bold")}</span>${L(80, "muted")}`, "col"),
+  avatar: `<span class="row">${P("dot")}${P("dot")}${P("dot")}</span>`,
   badge: `<span class="row">${P("tag")}${P("tag soft")}${P("tag")}</span>`,
+  breadcrumb: `<span class="row">${L(16, "muted")}<span class="chev"></span>${L(22, "muted")}<span class="chev"></span>${L(24, "bold")}</span>`,
   button: `<span class="row">${P("btn solid")}${P("btn")}</span>`,
   "button-group": `<span class="row tight">${P("btn sq-r")}${P("btn sq")}${P("btn sq-l")}</span>`,
   card: box(`<span class="media"></span>${L(70)}${L(45, "muted")}`, "col"),
@@ -27,17 +30,22 @@ const sketches: Record<string, string> = {
   header: box(`<span class="row">${P("dot")}${L(20)}<span class="grow"></span>${L(12)}${L(12)}</span>`, "bar"),
   "icon-button": `<span class="row">${P("icon solid")}${P("icon")}${P("icon")}</span>`,
   input: box(L(45, "muted"), "field"),
+  kbd: `<span class="row">${P("icon")}${P("icon")}</span>`,
   menu: `<span class="col">${P("btn wide")}${box(`${L(60)}${L(45)}${L(55)}`, "col pop")}</span>`,
   sheet: `<span class="col"><span class="grow"></span>${box(`${L(70)}${L(50)}`, "col")}</span>`,
   "navigation-menu": `<span class="row">${L(14, "bold")}${L(14)}${L(14)}${L(14)}</span>`,
   pagination: `<span class="row">${P("icon")}${P("icon solid")}${P("icon")}${P("icon")}${P("icon")}</span>`,
   popup: box(`${L(60, "bold")}${L(85, "muted")}${P("btn")}`, "col pop"),
+  progress: `<span class="progress"><span></span></span>`,
   radio: `<span class="col">${`<span class="row">${P("radio on")}${L(45)}</span>`}${`<span class="row">${P("radio")}${L(55)}</span>`}</span>`,
   "route-progress": `<span class="progress"><span></span></span>`,
   "scroll-shadow": box(`${L(70)}${L(55)}${L(65)}${L(50)}`, "col fade"),
   select: `<span class="col">${box(`${L(40)}<span class="grow"></span><span class="chev"></span>`, "field row")}${box(`${L(50)}${L(60)}`, "col pop")}</span>`,
+  separator: `<span class="col"><span class="rule"></span><span class="row">${L(30, "muted")}</span><span class="rule"></span></span>`,
   sidebar: `<span class="row">${box(`${L(70)}${L(55)}${L(65)}${L(50)}`, "col side")}<span class="grow"></span></span>`,
   skeleton: box(`<span class="row">${P("dot shimmer")}${L(40, "shimmer")}</span>${L(85, "shimmer")}${L(65, "shimmer")}`, "col"),
+  slider: `<span class="row">${L(35, "bold")}${P("dot")}${L(45, "muted")}</span>`,
+  spinner: `<span class="row">${P("dot")}</span>`,
   switch: `<span class="row">${P("switch on")}${P("switch")}</span>`,
   table: box(`${[0, 1, 2].map(() => `<span class="row">${L(30)}${L(25)}${L(20)}</span>`).join('<span class="rule"></span>')}`, "col"),
   "bottom-tabs": `<span class="col">${L(70, "muted")}<span class="row seg">${P("tab on")}${P("tab")}${P("tab")}</span></span>`,
@@ -48,7 +56,7 @@ const sketches: Record<string, string> = {
 };
 // Tile height follows the component: compact controls get short tiles, panels get tall ones.
 const tall = new Set(["command-menu", "dropdown", "navigation-menu", "scroll-shadow", "select", "combobox", "sidebar", "sheet"]);
-const short = new Set(["tooltip", "header", "badge", "button", "button-group", "icon-button", "switch", "checkbox", "skeleton", "route-progress", "pagination"]);
+const short = new Set(["tooltip", "header", "badge", "button", "button-group", "icon-button", "switch", "checkbox", "skeleton", "route-progress", "pagination", "avatar", "kbd", "progress", "separator", "breadcrumb", "slider", "spinner"]);
 const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
 ---
 
@@ -66,13 +74,10 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
 </div>
 
 <style is:global>
-  /* Full-bleed masonry of large tiles; each sketch loops a small animation of its component. */
+  /* Dynamic-height masonry: every tile hugs its actual preview content without clipping or dead space. */
   .component-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    grid-auto-rows: 9.5rem;
-    grid-auto-flow: dense;
-    gap: 0.75rem;
+    columns: 3 19rem;
+    column-gap: 0.875rem;
     margin-block: 2rem;
   }
 
@@ -81,32 +86,36 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
     --fill: color-mix(in srgb, var(--ink) 9%, transparent);
     --soft: color-mix(in srgb, var(--ink) 5%, transparent);
     position: relative;
-    display: grid;
-    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    break-inside: avoid;
+    margin-bottom: 0.875rem;
     overflow: hidden;
-    border-radius: 1.5rem;
+    border: 1px solid var(--lesx-popup-border);
+    border-radius: var(--lesx-radius-3xl);
     background: var(--lesx-color-surface);
     color: var(--ink);
     text-decoration: none;
     transition: background-color 0.2s;
   }
-  .component-card.tall { grid-row: span 3; }
-  .component-card.short { grid-row: span 1; grid-template-rows: 1fr; }
-  .component-card.short .sketch { padding-block: 1rem 3rem; }
   .component-card:hover { background: color-mix(in srgb, var(--lesx-color-surface), var(--ink) 3%); }
   .component-card:has(.name:focus-visible) { outline: 2px solid var(--lesx-color-focus); outline-offset: 2px; }
 
   .component-card .sketch {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 6.5rem;
+    padding: 1.5rem 1.25rem;
     overflow: hidden;
     pointer-events: none;
   }
-  .component-grid .component-card .sketch { padding: 1.5rem 1.5rem 3.5rem; }
+  .component-card.short .sketch { min-height: 5.5rem; padding-block: 1.25rem; }
   /* The stage hugs the component and is centred; trigger + panel line up on its left edge. */
   .component-grid .sketch > .stage { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; max-width: 100%; }
   .component-grid .sketch > .stage > * { max-width: 100%; }
-  .component-grid .stage { zoom: 1.2; }
+  .component-grid .stage { min-width: 0; }
   .component-grid .stage:has(.lesx-command-panel, .lesx-carousel, lesx-table, .lesx-input, .lesx-navigation-list, .lesx-sheet-panel) { zoom: 1; }
   .component-grid .stage:has(.lesx-command-panel) { zoom: 0.85; }
   .component-grid .stage .lesx-command-panel { max-height: 24rem; overflow: hidden; }
@@ -123,19 +132,17 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
   .component-grid .sketch .avatar { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--lesx-color-control); font-size: 0.75rem; font-weight: 600; }
   .component-grid .sketch .usage { display: grid; grid-template-columns: 1fr auto; gap: 0.375rem; font-size: 0.8125rem; color: var(--lesx-color-muted); }
   .component-grid .sketch .usage progress { grid-column: 1 / -1; width: 100%; height: 0.375rem; accent-color: var(--lesx-color-primary); }
-  .component-grid .sketch { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
 
   .component-card .name::before { content: ""; position: absolute; inset: -100vmax; }
   .component-card { isolation: isolate; }
   .component-card .name {
+    position: relative;
+    display: block;
     color: inherit;
     text-decoration: none;
-    position: absolute;
-    inset-inline-start: 0.875rem;
-    inset-block-end: 0.875rem;
-    padding: 0.375rem 0.75rem;
-    border-radius: 99px;
-    background: var(--fill);
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--lesx-popup-border);
+    background: var(--lesx-color-surface);
     font-size: 0.8125rem;
     font-weight: 550;
   }

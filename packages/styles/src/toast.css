@@ -35,10 +35,7 @@
     padding: 0.875rem;
     background: var(--lesx-color-surface);
     color: var(--lesx-color-foreground);
-    /* Black-based so it reads as depth in dark mode too, not a light glow. */
-    box-shadow:
-      0 0.5rem 1.5rem -0.25rem rgb(0 0 0 / 18%),
-      0 0.125rem 0.375rem rgb(0 0 0 / 8%);
+    box-shadow: var(--lesx-popup-shadow);
     font: var(--lesx-font-size-sm)/1.45 var(--lesx-font-sans);
     scale: calc(1 - var(--toast-index) * 0.05);
     translate: var(--toast-swipe-x, 0px)

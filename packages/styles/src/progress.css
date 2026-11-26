@@ -1,0 +1,53 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-progress {
+    --lesx-progress-height: 0.5rem;
+    --lesx-progress-fill: var(--lesx-color-primary);
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--lesx-progress-height);
+    overflow: hidden;
+    border-radius: var(--lesx-radius-full);
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(in srgb, var(--lesx-color-primary) 12%, var(--lesx-color-surface))
+    );
+  }
+
+  .lesx-progress[data-size="sm"] { --lesx-progress-height: 0.25rem; }
+  .lesx-progress[data-size="lg"] { --lesx-progress-height: 0.75rem; }
+
+  .lesx-progress[data-tone="success"] { --lesx-progress-fill: #22a06b; }
+  .lesx-progress[data-tone="warning"] { --lesx-progress-fill: #e2a112; }
+  .lesx-progress[data-tone="danger"] { --lesx-progress-fill: var(--lesx-color-danger); }
+
+  .lesx-progress-bar {
+    height: 100%;
+    width: var(--lesx-progress-value, 0%);
+    border-radius: inherit;
+    background: var(--lesx-progress-fill);
+    transition: width var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+
+  .lesx-progress[data-indeterminate] .lesx-progress-bar {
+    width: 40%;
+    animation: lesx-progress-indeterminate 1.4s var(--lesx-ease-standard) infinite;
+  }
+
+  @keyframes lesx-progress-indeterminate {
+    0% { translate: -100% 0; }
+    100% { translate: 350% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-progress-bar {
+      transition: none;
+    }
+    .lesx-progress[data-indeterminate] .lesx-progress-bar {
+      animation: none;
+      width: 50%;
+    }
+  }
+}

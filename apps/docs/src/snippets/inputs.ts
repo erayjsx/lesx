@@ -6,8 +6,8 @@ const lucide: Snippet = { react: "lucide-react", vue: "lucide-vue-next", svelte:
 export const inputSizes = same(["Input"], `<Input data-size="sm" placeholder="Size sm" />
 <Input placeholder="Size md" />
 <Input data-size="lg" placeholder="Size lg" />`, `<script type="module">
-  import "lesx/web/input";
-  import "lesx/styles";
+  import "lesx-ui/web/input";
+  import "lesx-ui/styles";
 </script>
 
 <ui-input><input data-size="sm" placeholder="Size sm" /></ui-input>
@@ -31,8 +31,8 @@ const group = (fw: keyof Snippet) => `<InputGroup>
   <Input type="email" placeholder="you@example.com" />
 </InputGroup>`;
 const groupBase = same(["Input", "InputClear", "InputGroup"], "", `<script type="module">
-  import "lesx/web/input";
-  import "lesx/styles";
+  import "lesx-ui/web/input";
+  import "lesx-ui/styles";
 </script>
 
 <ui-input-group>
@@ -46,9 +46,9 @@ const groupBase = same(["Input", "InputClear", "InputGroup"], "", `<script type=
   <ui-input><input type="email" placeholder="you@example.com" /></ui-input>
 </ui-input-group>`);
 export const inputGroup: Snippet = {
-  react: groupBase.react.replace('import "lesx/styles";', `import { Mail, Search, X } from "${lucide.react}";\nimport "lesx/styles";`) + group("react"),
-  vue: groupBase.vue.replace('import "lesx/styles";', `import { Mail, Search, X } from "${lucide.vue}";\nimport "lesx/styles";`).replace("<template>\n\n</template>", `<template>\n${group("vue").replace(/^/gm, "  ")}\n</template>`),
-  svelte: groupBase.svelte.replace('import "lesx/styles";', `import { Mail, Search, X } from "${lucide.svelte}";\n  import "lesx/styles";`) + group("svelte"),
+  react: groupBase.react.replace('import "lesx-ui/styles";', `import { Mail, Search, X } from "${lucide.react}";\nimport "lesx-ui/styles";`) + group("react"),
+  vue: groupBase.vue.replace('import "lesx-ui/styles";', `import { Mail, Search, X } from "${lucide.vue}";\nimport "lesx-ui/styles";`).replace("<template>\n\n</template>", `<template>\n${group("vue").replace(/^/gm, "  ")}\n</template>`),
+  svelte: groupBase.svelte.replace('import "lesx-ui/styles";', `import { Mail, Search, X } from "${lucide.svelte}";\n  import "lesx-ui/styles";`) + group("svelte"),
   web: groupBase.web,
 };
 
@@ -59,9 +59,9 @@ const states = same(["Field", "FieldError", "FieldLabel", "Input"], `<Field name
 </Field>
 
 <Input placeholder="Disabled" disabled />`, `<script type="module">
-  import "lesx/web/field";
-  import "lesx/web/input";
-  import "lesx/styles";
+  import "lesx-ui/web/field";
+  import "lesx-ui/web/input";
+  import "lesx-ui/styles";
 </script>
 
 <ui-field name="handle" invalid>

@@ -30,10 +30,10 @@ export function build(names: string[], webImports: string[], body: (fw: Framewor
     const used = names.filter((n) => new RegExp(`<${n}[\\s>/]`).test(markup)).join(", ");
     const extra = script[fw] ? `\n${script[fw]}` : "";
     out[fw] =
-      fw === "react" ? `import { ${used} } from "lesx/react";\nimport "lesx/styles";${extra}\n\n${markup}`
-      : fw === "vue" ? `<script setup lang="ts">\nimport { ${used} } from "lesx/vue";\nimport "lesx/styles";${extra}\n</script>\n\n<template>\n${pad(markup, "  ")}\n</template>`
-      : fw === "svelte" ? `<script lang="ts">\n  import { ${used} } from "lesx/svelte";\n  import "lesx/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`
-      : `<script type="module">\n${webImports.map((m) => `  import "lesx/web/${m}";`).join("\n")}\n  import "lesx/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`;
+      fw === "react" ? `import { ${used} } from "lesx-ui/react";\nimport "lesx-ui/styles";${extra}\n\n${markup}`
+      : fw === "vue" ? `<script setup lang="ts">\nimport { ${used} } from "lesx-ui/vue";\nimport "lesx-ui/styles";${extra}\n</script>\n\n<template>\n${pad(markup, "  ")}\n</template>`
+      : fw === "svelte" ? `<script lang="ts">\n  import { ${used} } from "lesx-ui/svelte";\n  import "lesx-ui/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`
+      : `<script type="module">\n${webImports.map((m) => `  import "lesx-ui/web/${m}";`).join("\n")}\n  import "lesx-ui/styles";${extra ? pad(extra, "  ") : ""}\n</script>\n\n${markup}`;
   }
   return out;
 }
@@ -121,8 +121,8 @@ const toastCall = `toast({
   description: "Your changes are ready to use.",
 })`;
 export const toastUsage: Snippet = {
-  react: `import { Button, Toaster, toast } from "lesx/react";
-import "lesx/styles";
+  react: `import { Button, Toaster, toast } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function App() {
   return (
@@ -135,8 +135,8 @@ export function App() {
   );
 }`,
   vue: `<script setup lang="ts">
-import { Button, Toaster, toast } from "lesx/vue";
-import "lesx/styles";
+import { Button, Toaster, toast } from "lesx-ui/vue";
+import "lesx-ui/styles";
 
 const save = () => ${toastCall};
 </script>
@@ -146,8 +146,8 @@ const save = () => ${toastCall};
   <Toaster />
 </template>`,
   svelte: `<script lang="ts">
-  import { Button, Toaster, toast } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, Toaster, toast } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 
   const save = () => ${pad(toastCall, "  ").trimStart()};
 </script>
@@ -155,8 +155,8 @@ const save = () => ${toastCall};
 <Button variant="quiet" onclick={save}>Show toast</Button>
 <Toaster />`,
   web: `<script type="module">
-  import { toast } from "lesx/web/toast";
-  import "lesx/styles";
+  import { toast } from "lesx-ui/web/toast";
+  import "lesx-ui/styles";
 
   document.querySelector("#save").addEventListener("click", () => ${pad(toastCall, "  ").trimStart()});
 </script>
@@ -168,10 +168,10 @@ const save = () => ${toastCall};
 
 /** The same toast() call in every framework; only the import differs. */
 const toastOnly = (call: string): Snippet => ({
-  react: `import { toast } from "lesx/react";\n\n${call};`,
-  vue: `import { toast } from "lesx/vue";\n\n${call};`,
-  svelte: `import { toast } from "lesx/svelte";\n\n${call};`,
-  web: `import { toast } from "lesx/web/toast";\n\n${call};`,
+  react: `import { toast } from "lesx-ui/react";\n\n${call};`,
+  vue: `import { toast } from "lesx-ui/vue";\n\n${call};`,
+  svelte: `import { toast } from "lesx-ui/svelte";\n\n${call};`,
+  web: `import { toast } from "lesx-ui/web/toast";\n\n${call};`,
 });
 export const toastActions = toastOnly(`toast({
   title: "File deleted",
@@ -257,7 +257,7 @@ export const navigationMenu = build(["NavigationMenu", "NavigationMenuContent", 
 
 export const navigationLinks = build(["Nav"], [], (fw) => `<${fw === "web" ? 'nav class="lesx-navigation-menu"' : "Nav"} aria-label="Documentation">
   <a href="/guides/installation/" aria-current="page">Install</a>
-  <a href="/guides/quick-start/">Components</a>
+  <a href="/preview/">Components</a>
 </${fw === "web" ? "nav" : "Nav"}>`);
 
 // --- Sheet: a bottom sheet. A header holds the title, a footer the actions; the rest is body.

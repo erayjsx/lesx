@@ -14,7 +14,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Compose skeletons in the shape of the content that is loading. They are hidden from assistive technology, so announce loading on the container (for example with `aria-busy`).
 
-<Example label="Profile placeholder" code={{ react: `import { Skeleton } from "lesx/react";
+<Example label="Profile placeholder" code={{ react: `import { Skeleton } from "lesx-ui/react";
 
 <div aria-busy="true" style={{ display: "flex", gap: 12, alignItems: "center" }}>
   <Skeleton variant="circle" />
@@ -23,7 +23,7 @@ Compose skeletons in the shape of the content that is loading. They are hidden f
     <Skeleton variant="text" />
   </div>
 </div>`, vue: `<script setup lang="ts">
-import { Skeleton } from "lesx/vue";
+import { Skeleton } from "lesx-ui/vue";
 </script>
 
 <template>
@@ -35,7 +35,7 @@ import { Skeleton } from "lesx/vue";
     </div>
   </div>
 </template>`, svelte: `<script lang="ts">
-  import { Skeleton } from "lesx/svelte";
+  import { Skeleton } from "lesx-ui/svelte";
 </script>
 
 <div aria-busy="true" style="display: flex; gap: 12px; align-items: center">

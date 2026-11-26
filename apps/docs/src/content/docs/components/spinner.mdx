@@ -1,0 +1,30 @@
+---
+title: Spinner
+description: Indicate an active background operation with a minimal loading ring.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { spinnerBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Spinners" code={spinnerBasic}>
+  <span style="display: inline-flex; align-items: center; gap: 1rem;">
+    <span class="lesx-spinner" role="status" aria-label="Loading" data-size="sm"></span>
+    <span class="lesx-spinner" role="status" aria-label="Loading" data-tone="primary"></span>
+    <span class="lesx-spinner" role="status" aria-label="Syncing workspace" data-size="lg" data-tone="muted"></span>
+  </span>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `tone` | `data-tone` | `"current" \| "primary" \| "muted"` | `"current"` |
+| `label` | `aria-label` | string | `"Loading"` |

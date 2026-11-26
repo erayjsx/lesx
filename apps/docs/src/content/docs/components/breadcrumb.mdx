@@ -1,0 +1,39 @@
+---
+title: Breadcrumb
+description: Show the current page's location within a navigation hierarchy.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { breadcrumbBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Breadcrumbs" code={breadcrumbBasic}>
+  <div style="display: grid; gap: 0.75rem;">
+    <nav class="lesx-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li class="lesx-breadcrumb-item"><a href="#home">Home</a></li>
+        <li class="lesx-breadcrumb-item"><a href="#components">Components</a></li>
+        <li class="lesx-breadcrumb-item" aria-current="page" data-current>Breadcrumb</li>
+      </ol>
+    </nav>
+    <nav class="lesx-breadcrumb" aria-label="Slash breadcrumb" data-separator="slash">
+      <ol>
+        <li class="lesx-breadcrumb-item"><a href="#docs">Docs</a></li>
+        <li class="lesx-breadcrumb-item" aria-current="page" data-current>Guides</li>
+      </ol>
+    </nav>
+  </div>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `Breadcrumb` `separator` | `data-separator` | `"chevron" \| "slash"` | `"chevron"` |
+| `BreadcrumbItem` `current` | `aria-current="page"` / `data-current` | boolean | `false` |

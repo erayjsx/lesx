@@ -1,6 +1,6 @@
 ---
-import { buttonClass } from "lesx/styles";
-import { Check, ChevronDown, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx-ui/styles";
+import { Check, ChevronDown, renderIcon } from "lesx-ui/icons";
 import LesxPreview from "./LesxPreview.astro";
 
 interface Props {
@@ -80,9 +80,9 @@ const show = (...names: string[]) => !component || names.includes(component);
 </LesxPreview>
 
 <script>
-  import "lesx/web/combobox";
-  import "lesx/web/menu";
-  import "lesx/web/select";
+  import "lesx-ui/web/combobox";
+  import "lesx-ui/web/menu";
+  import "lesx-ui/web/select";
 </script>
 
 <style>

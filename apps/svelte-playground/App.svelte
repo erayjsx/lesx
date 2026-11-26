@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Checkbox, Field, FieldLabel, Input, Textarea, Switch, SwitchThumb, Radio, RadioGroup, RadioIndicator, IconButton, ButtonGroup, Tabs, TabsList, TabsTab, TabsPanel, Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger, Chart } from "lesx/svelte";
+  import { Button, Checkbox, Field, FieldLabel, Input, Textarea, Switch, SwitchThumb, Radio, RadioGroup, RadioIndicator, IconButton, ButtonGroup, Tabs, TabsList, TabsTab, TabsPanel, Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger, Chart, Avatar, AvatarGroup, Alert, Progress, Separator, Kbd, Breadcrumb, BreadcrumbItem, Slider, Spinner } from "lesx-ui/svelte";
 </script>
 
 <h1>Lesx · Svelte</h1>
@@ -57,3 +57,21 @@
   </AccordionItem>
 </Accordion>
 <Chart label="Delivery chart" data={{ type: "bar", labels: ["Mon", "Tue"], values: [3, 5], height: 140 }} />
+<section aria-label="New primitives">
+  <AvatarGroup aria-label="Team members">
+    <Avatar alt="Ada Lovelace" fallback="AL" status="online" />
+    <Avatar alt="Grace Hopper" fallback="GH" size="lg" shape="square" />
+  </AvatarGroup>
+  <Alert tone="warning" title="Scheduled maintenance">
+    Systems will be briefly offline at midnight.
+  </Alert>
+  <Progress aria-label="Upload progress" value={65} tone="success" />
+  <Separator label="or" />
+  <p>Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search</p>
+  <Breadcrumb>
+    <BreadcrumbItem><a href="#home">Home</a></BreadcrumbItem>
+    <BreadcrumbItem current>Settings</BreadcrumbItem>
+  </Breadcrumb>
+  <Slider aria-label="Volume" min={0} max={100} value={40} />
+  <Spinner tone="primary" label="Syncing" />
+</section>

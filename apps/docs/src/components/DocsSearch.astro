@@ -1,13 +1,14 @@
 ---
 // Site search in the CommandMenu design. Results come from Pagefind, which exists only in
 // built output (`astro build` / preview); `astro dev` shows the suggestions and a note.
-import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { ArrowDown, ArrowUp, CornerDownLeft, FileText, Search, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 
 const icon = (glyph: typeof Search, size = 16) => renderIcon(glyph, { size });
 const filters = [["all", "All"], ["components", "Components"], ["guides", "Guides"]] as const;
 const suggested = [
-  ["Quick Start", "Every component at a glance.", "/guides/quick-start/"],
+  ["Quick Start", "Install Lesx and render a button.", "/guides/quick-start/"],
+  ["Preview", "Every component at a glance.", "/preview/"],
   ["Installation", "Add Lesx to your project.", "/guides/installation/"],
   ["Dialog", "A modal that opens as a bottom sheet on phones.", "/components/dialog/"],
   ["Theming", "Colors, radius and dark mode.", "/customization/theming/"],
@@ -83,8 +84,8 @@ const suggested = [
 </template>
 
 <script>
-  import "lesx/web/dialog";
-  import type { UiDialogElement } from "lesx/web/dialog";
+  import "lesx-ui/web/dialog";
+  import type { UiDialogElement } from "lesx-ui/web/dialog";
 
   type Result = { url: string; meta: { title?: string }; excerpt: string };
   type Pagefind = { search: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] }> };

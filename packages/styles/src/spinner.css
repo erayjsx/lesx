@@ -1,0 +1,41 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-spinner {
+    --lesx-spinner-size: 1.25rem;
+    --lesx-spinner-stroke: 2px;
+    box-sizing: border-box;
+    display: inline-block;
+    flex: none;
+    width: var(--lesx-spinner-size);
+    height: var(--lesx-spinner-size);
+    border: var(--lesx-spinner-stroke) solid color-mix(in srgb, currentColor 20%, transparent);
+    border-top-color: currentColor;
+    border-radius: var(--lesx-radius-full);
+    vertical-align: middle;
+    animation: lesx-spin 0.7s linear infinite;
+  }
+
+  .lesx-spinner[data-size="sm"] {
+    --lesx-spinner-size: 0.9375rem;
+    --lesx-spinner-stroke: 1.75px;
+  }
+
+  .lesx-spinner[data-size="lg"] {
+    --lesx-spinner-size: 1.75rem;
+    --lesx-spinner-stroke: 2.5px;
+  }
+
+  .lesx-spinner[data-tone="primary"] { color: var(--lesx-color-primary); }
+  .lesx-spinner[data-tone="muted"] { color: var(--lesx-color-muted); }
+
+  @keyframes lesx-spin {
+    to { rotate: 360deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-spinner {
+      animation-duration: 1.8s;
+    }
+  }
+}

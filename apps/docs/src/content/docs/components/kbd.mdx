@@ -1,0 +1,29 @@
+---
+title: Kbd
+description: Render keyboard shortcuts and key combinations in a tactile keycap style.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { kbdBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Keyboard keys" code={kbdBasic}>
+  <span style="display: inline-flex; align-items: center; gap: 0.375rem;">
+    <kbd class="lesx-kbd" data-size="sm">Esc</kbd>
+    <kbd class="lesx-kbd">⌘</kbd>
+    <kbd class="lesx-kbd">K</kbd>
+    <kbd class="lesx-kbd" data-size="lg">Enter</kbd>
+  </span>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |

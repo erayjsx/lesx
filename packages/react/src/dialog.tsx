@@ -1,8 +1,9 @@
 "use client";
 
+import type { ControlSize } from "@lesx/core";
 import { dialogCloseClass, dialogCloseIcon, watchDialogOrigins } from "@lesx/styles";
 import { DialogClose, DialogContent as Content } from "@ui-sdk/react/dialog";
-import type { ComponentProps } from "react";
+import { useEffect, type ComponentProps } from "react";
 
 export * from "@ui-sdk/react/dialog";
 
@@ -12,15 +13,23 @@ export type DialogContentProps = ComponentProps<typeof Content> & {
   closeLabel?: string;
   /** "media": put an image and the title in a <header> for a cover with the copy laid over it. */
   variant?: "default" | "media";
+  size?: ControlSize;
+  "data-size"?: ControlSize;
 };
 
 export function DialogContent({
   closeButton = true,
   closeLabel = "Close",
   variant,
+  size,
+  "data-size": dataSize,
   children,
   ...props
 }: DialogContentProps) {
+  const resolvedSize = size ?? dataSize;
+  useEffect(() => {
+    watchDialogOrigins();
+  }, []);
   const close = closeButton && (
     <DialogClose
       className={dialogCloseClass}
@@ -29,7 +38,11 @@ export function DialogContent({
     />
   );
   return (
-    <Content {...props} data-variant={variant}>
+    <Content
+      {...props}
+      data-variant={variant}
+      data-size={resolvedSize && resolvedSize !== "md" ? resolvedSize : undefined}
+    >
       {typeof children === "function"
         ? (state) => (
             <>
@@ -46,6 +59,3 @@ export function DialogContent({
     </Content>
   );
 }
-
-// Dialogs grow out of the click (or focused control) that opened them.
-watchDialogOrigins();

@@ -7,8 +7,8 @@ import LesxPreview from "./LesxPreview.astro";
 </LesxPreview>
 
 <script>
-  import "lesx/web/chart";
-  import type { ChartElement } from "lesx/web/chart";
+  import "lesx-ui/web/chart";
+  import type { ChartElement } from "lesx-ui/web/chart";
 
   for (const chart of document.querySelectorAll<ChartElement>("[data-live-chart]")) {
     const labels: string[] = [];

@@ -22,3 +22,6 @@ export { skeletonStyle } from "./layout.js";
 
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 export type TabsSize = (typeof buttonSizes)[number];
+export * from "./form.js";
+export * from "./overlay.js";
+export * from "./primitives.js";

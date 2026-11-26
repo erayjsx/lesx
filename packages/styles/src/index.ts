@@ -49,15 +49,32 @@ let watching = false;
 export function watchDialogOrigins(): void {
   if (watching || typeof document === "undefined") return;
   watching = true;
-  document.addEventListener("pointerdown", (event) => {
-    lastPoint = { x: event.clientX, y: event.clientY };
-  }, true);
-  document.addEventListener("keydown", () => {
-    const focused = document.activeElement;
-    if (!(focused instanceof HTMLElement) || focused === document.body) return;
-    const box = focused.getBoundingClientRect();
-    lastPoint = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-  }, true);
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      lastPoint = { x: event.clientX, y: event.clientY };
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        !event.metaKey &&
+        !event.ctrlKey &&
+        event.key !== "Enter" &&
+        event.key !== " " &&
+        event.key !== "Spacebar"
+      ) {
+        return;
+      }
+      const focused = document.activeElement;
+      if (!(focused instanceof HTMLElement) || focused === document.body) return;
+      const box = focused.getBoundingClientRect();
+      lastPoint = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    },
+    { capture: true, passive: true },
+  );
   // Observer callbacks run before the next paint, so the origin is set before the
   // starting frame is drawn.
   new MutationObserver((records) => {

@@ -1,5 +1,5 @@
 ---
-import { buttonClass } from "lesx/styles";
+import { buttonClass } from "lesx-ui/styles";
 
 interface Props {
   kind?: "basic" | "action" | "persistent";
@@ -12,8 +12,8 @@ const label = { basic: "Show toast", action: "Delete file", persistent: "Show pe
 <ui-button><button type="button" class={buttonClass({ variant: "quiet" })} data-toast-example={kind}>{label}</button></ui-button>
 
 <script>
-  import "lesx/web/button";
-  import { toast } from "lesx/web/toast";
+  import "lesx-ui/web/button";
+  import { toast } from "lesx-ui/web/toast";
 
   const examples: Record<string, () => void> = {
     basic: () => toast({ title: "Preferences saved", description: "Your changes are ready to use." }),

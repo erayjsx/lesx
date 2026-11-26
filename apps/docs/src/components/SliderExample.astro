@@ -1,0 +1,50 @@
+---
+const sliders = [
+  { label: "Volume", value: 40, size: undefined, tone: undefined },
+  { label: "Brightness", value: 75, size: "lg", tone: "success" },
+  { label: "Compact", value: 25, size: "sm", tone: undefined },
+] as const;
+---
+
+<div class="slider-stack">
+  {sliders.map(({ label, value, size, tone }) => (
+    <div
+      class="lesx-slider"
+      data-size={size}
+      data-tone={tone}
+      style={`--lesx-slider-ratio: ${value / 100}`}
+    >
+      <span class="lesx-slider-fill" aria-hidden="true"></span>
+      <span class="lesx-slider-thumb" aria-hidden="true"></span>
+      <input type="range" aria-label={label} min="0" max="100" value={value} />
+    </div>
+  ))}
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".lesx-slider")) {
+    const input = root.querySelector<HTMLInputElement>('input[type="range"]');
+    if (!input || root.dataset.wired) continue;
+    root.dataset.wired = "";
+    const sync = () => {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const ratio = max > min ? (Number(input.value) - min) / (max - min) : 0;
+      root.style.setProperty("--lesx-slider-ratio", String(Math.max(0, Math.min(1, ratio))));
+    };
+    input.addEventListener("input", sync);
+    input.addEventListener("pointerdown", () => root.setAttribute("data-dragging", ""));
+    const end = () => root.removeAttribute("data-dragging");
+    input.addEventListener("pointerup", end);
+    input.addEventListener("pointercancel", end);
+    sync();
+  }
+</script>
+
+<style>
+  .slider-stack {
+    display: grid;
+    gap: 1rem;
+    width: min(22rem, 100%);
+  }
+</style>

@@ -73,14 +73,18 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
   // --- Whole-chart types without category axes.
   if (data.type === "donut" || data.type === "pie") {
     const first = all[0]!;
+    const placement = data.legend === false ? false : data.legend === "top" ? "top" : "bottom";
     return merge({
       ...base,
-      legend: data.legend === false ? { show: false } : { ...legend, show: true, bottom: 0 },
+      legend: placement ? { [placement]: 0, textStyle: text, icon: "roundRect", itemWidth: 10, itemHeight: 10 } : { show: false },
       series: [{
         type: "pie",
         radius: data.type === "donut" ? ["52%", "76%"] : [0, "76%"],
-        center: ["50%", "44%"],
-        label: { show: false },
+        startAngle: data.semicircle ? 180 : 90,
+        endAngle: data.semicircle ? 0 : "auto",
+        center: ["50%", data.semicircle ? (placement === "bottom" ? "66%" : "74%") : placement === "bottom" ? "44%" : placement === "top" ? "56%" : "50%"],
+        label: { show: !!data.showValues, position: "inside", formatter: "{d}%" },
+        minShowLabelAngle: 12,
         itemStyle: { borderColor: token("surface"), borderWidth: 2, borderRadius: data.type === "donut" ? 4 : 0 },
         data: (data.labels ?? []).map((name, i) => ({ name, value: first.values[i] ?? 0 })),
       }],
@@ -230,15 +234,28 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
   };
 
   if (data.type === "candlestick") {
-    const up = palette[1] ?? "#18a889";
-    const down = palette[3] ?? "#d96c83";
+    const candles = data.candles;
+    const prices = all[0]?.values ?? [];
+    const up = candles?.upColor ?? palette[1] ?? "#18a889";
+    const down = candles?.downColor ?? palette[3] ?? "#d96c83";
     return merge({
       ...base,
       grid,
       dataZoom,
       xAxis: { ...categoryAxis, boundaryGap: true },
       yAxis: valueAxis,
-      series: [{ type: "candlestick", name: all[0]?.name, data: all[0]?.values, itemStyle: { color: up, color0: down, borderColor: up, borderColor0: down } }],
+      tooltip: { ...base.tooltip, axisPointer: { type: "cross" } },
+      series: [
+        {
+          type: "candlestick", name: all[0]?.name, data: prices, markLine,
+          itemStyle: { color: candles?.hollow ? "transparent" : up, color0: down, borderColor: up, borderColor0: down },
+        },
+        ...(candles?.closeLine ? [{
+          type: "line", name: "Close", showSymbol: false, smooth: false,
+          data: prices.map((point) => typeof point === "number" ? null : point?.[1] ?? null),
+          lineStyle: { color: palette[0], width: 1.5, type: "dashed" }, itemStyle: { color: palette[0] },
+        }] : []),
+      ],
     });
   }
 
@@ -263,11 +280,12 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
       }
       return {
         type: "line", name: s.name, data: s.values, stack: data.stacked ? "total" : undefined,
-        smooth: data.smooth ?? true, markLine: i === 0 ? markLine : undefined,
+        connectNulls: data.connectNulls ?? false,
+        step: data.step ?? false, smooth: data.step ? false : data.smooth ?? true, markLine: i === 0 ? markLine : undefined,
         showSymbol: kind === "line" && !sparkline && !big && s.values.length <= 24,
         symbolSize: 6,
         sampling: big ? "lttb" : undefined,
-        lineStyle: { width: sparkline ? 2 : 2.5, cap: "round", color: c },
+        lineStyle: { type: s.stroke ?? "solid", width: sparkline ? 2 : 2.5, cap: "round", color: c },
         itemStyle: { color: c },
         areaStyle: kind === "area"
           ? { color: new graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: c }, { offset: 1, color: "transparent" }]), opacity: 0.25 }

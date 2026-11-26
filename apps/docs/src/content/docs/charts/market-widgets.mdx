@@ -1,0 +1,45 @@
+---
+title: Market Widgets
+description: Build a compact price ticker, compare assets and explore a market map with Lesx charts.
+---
+
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+
+These examples use illustrative market data. Replace the sample values with your own feed when integrating them into an app.
+
+## Price pulse
+
+Switch between the last four hours and the full session. The badge shows the change from the first price in the selected window to the latest price.
+
+<ChartDocsExample label="Sample Ethereum price, ending at 2,640 US dollars" data={{
+  type: "sparkline", renderer: "svg", height: 76,
+  title: "Ethereum", description: "ETH / USD", value: "$2,640",
+  labels: ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"],
+  values: [2560, 2578, 2554, 2602, 2620, 2598, 2630, 2640],
+  numberFormat: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+  filters: [{ label: "4H", last: 4, change: 0.76 }, { label: "Session", change: 3.13 }],
+}} />
+
+## Relative performance
+
+Index each asset to 100 at the start of the week so their returns share one scale. Select a legend entry to hide or restore that asset. An ending value of 108 means an 8% gain.
+
+<ChartDocsExample label="Sample weekly performance: Bitcoin gains 8 percent and Ethereum gains 5 percent" data={{
+  type: "line", title: "Compare assets", description: "Indexed to Monday's close · Monday = 100",
+  labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], smooth: false, min: 95,
+  series: [{ name: "BTC", values: [100, 103, 102, 106, 108] }, { name: "ETH", stroke: "dashed", values: [100, 98, 101, 104, 105] }],
+  legend: "top", reference: [{ value: 100, label: "Start" }],
+}} />
+
+## Volume map
+
+Each tile's area represents its share of the sample trading volume. Select a sector to explore its assets, then use the breadcrumb to return to the whole market.
+
+<ChartDocsExample label="Sample trading volume in US dollars, grouped by sector" data={{
+  type: "treemap", title: "Volume by sector", description: "Illustrative 24-hour turnover",
+  height: 300, numberFormat: { style: "currency", currency: "USD", notation: "compact" },
+  tree: [
+    { name: "Layer 1", children: [{ name: "BTC", value: 32000000 }, { name: "ETH", value: 21000000 }, { name: "SOL", value: 9000000 }] },
+    { name: "DeFi", children: [{ name: "UNI", value: 7500000 }, { name: "AAVE", value: 4500000 }] },
+  ],
+}} />

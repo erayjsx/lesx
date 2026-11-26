@@ -1,0 +1,71 @@
+@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
+
+@layer lesx.components {
+  .lesx-avatar {
+    --lesx-avatar-size: 2.25rem;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--lesx-avatar-size);
+    height: var(--lesx-avatar-size);
+    border-radius: var(--lesx-radius-full);
+    background: var(
+      --lesx-color-muted-surface,
+      color-mix(in srgb, var(--lesx-color-primary) 10%, var(--lesx-color-surface))
+    );
+    color: var(--lesx-color-foreground);
+    font: 650 calc(var(--lesx-avatar-size) * 0.36)/1 var(--lesx-font-sans, sans-serif);
+    text-transform: uppercase;
+    user-select: none;
+    vertical-align: middle;
+  }
+
+  .lesx-avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  .lesx-avatar[data-shape="square"] {
+    border-radius: var(--lesx-radius-lg);
+  }
+
+  .lesx-avatar[data-size="xs"] { --lesx-avatar-size: 1.5rem; }
+  .lesx-avatar[data-size="sm"] { --lesx-avatar-size: 1.875rem; }
+  .lesx-avatar[data-size="lg"] { --lesx-avatar-size: 2.75rem; }
+  .lesx-avatar[data-size="xl"] { --lesx-avatar-size: 3.5rem; }
+
+  .lesx-avatar[data-status]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    width: max(0.5rem, calc(var(--lesx-avatar-size) * 0.24));
+    height: max(0.5rem, calc(var(--lesx-avatar-size) * 0.24));
+    border: 2px solid var(--lesx-color-surface);
+    border-radius: var(--lesx-radius-full);
+    background: var(--lesx-color-muted);
+  }
+
+  .lesx-avatar[data-status="online"]::after { background: #22a06b; }
+  .lesx-avatar[data-status="busy"]::after { background: var(--lesx-color-danger); }
+  .lesx-avatar[data-status="away"]::after { background: #e2a112; }
+  .lesx-avatar[data-status="offline"]::after { background: var(--lesx-color-muted); }
+
+  .lesx-avatar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .lesx-avatar-group > .lesx-avatar {
+    box-shadow: 0 0 0 2px var(--lesx-color-surface);
+  }
+
+  .lesx-avatar-group > .lesx-avatar + .lesx-avatar {
+    margin-inline-start: -0.5rem;
+  }
+}

@@ -1,5 +1,5 @@
 ---
-import { ChevronLeft, ChevronRight, renderIcon } from "lesx/icons";
+import { ChevronLeft, ChevronRight, renderIcon } from "lesx-ui/icons";
 import LesxPreview from "./LesxPreview.astro";
 
 interface Props {
@@ -105,10 +105,10 @@ const show = (...names: string[]) => !component || names.includes(component);
 </LesxPreview>
 
 <script>
-  import "lesx/web/accordion";
-  import "lesx/web/carousel";
-  import "lesx/web/pagination";
-  import "lesx/web/tabs";
+  import "lesx-ui/web/accordion";
+  import "lesx-ui/web/carousel";
+  import "lesx-ui/web/pagination";
+  import "lesx-ui/web/tabs";
 </script>
 
 <style>

@@ -1,10 +1,10 @@
 import type { Snippet } from "./util";
 
 export const sidebarCollapsible: Snippet = {
-  react: `import { Sidebar, SidebarLink } from "lesx/react";
+  react: `import { Sidebar, SidebarLink } from "lesx-ui/react";
 import { LayoutDashboard, Settings } from "lucide-react";
 import { useState } from "react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 export function AppSidebar() {
   const [collapsed, setCollapsed] = useState(false);
@@ -18,10 +18,10 @@ export function AppSidebar() {
   );
 }`,
   vue: `<script setup lang="ts">
-import { Sidebar, SidebarLink } from "lesx/vue";
+import { Sidebar, SidebarLink } from "lesx-ui/vue";
 import { LayoutDashboard, Settings } from "lucide-vue-next";
 import { ref } from "vue";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 const collapsed = ref(false);
 </script>
@@ -40,9 +40,9 @@ const collapsed = ref(false);
   </Sidebar>
 </template>`,
   svelte: `<script lang="ts">
-  import { Sidebar, SidebarLink } from "lesx/svelte";
+  import { Sidebar, SidebarLink } from "lesx-ui/svelte";
   import { LayoutDashboard, Settings } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 
   let collapsed = $state(false);
 </script>

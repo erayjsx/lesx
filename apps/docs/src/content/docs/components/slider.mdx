@@ -1,0 +1,28 @@
+---
+title: Slider
+description: Select a numeric value along a continuous or stepped range.
+---
+
+import Example from "../../../components/Example.astro";
+import SliderExample from "../../../components/SliderExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { sliderBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Sliders" code={sliderBasic}>
+  <SliderExample />
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `tone` | `data-tone` | `"primary" \| "success" \| "warning" \| "danger"` | `"primary"` |
+| `min` / `max` / `step` | native attributes | number | `0` / `100` / `1` |
+| `disabled` | `disabled` | boolean | `false` |

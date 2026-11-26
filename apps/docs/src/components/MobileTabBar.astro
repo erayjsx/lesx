@@ -1,10 +1,10 @@
 ---
-import { Boxes, House, Search, renderIcon } from "lesx/icons";
+import { Boxes, House, Search, renderIcon } from "lesx-ui/icons";
 
 // Phone navigation built on Lesx's Bottom Tabs component (ui-tabs + lesx-bottom-tabs, pill variant).
 // The tabs have no panels: choosing one navigates, and "search" opens the search dialog.
 const path = Astro.url.pathname;
-const current = path === "/" ? "home" : path.startsWith("/components/") || path.startsWith("/guides/quick-start") ? "components" : "";
+const current = path === "/" ? "home" : path.startsWith("/components/") || path.startsWith("/preview") ? "components" : "";
 const tabs = [
   ["home", "Home", House],
   ["components", "Components", Boxes],
@@ -29,11 +29,11 @@ const tabs = [
 </div>
 
 <script>
-  import "lesx/web/tabs";
+  import "lesx-ui/web/tabs";
 
   // Act on the tap itself, not on the tabs' valuechange: navigation starts immediately, and the
   // search tab opens search without the selection jumping to it and back.
-  const routes: Record<string, string> = { home: "/", components: "/guides/quick-start/" };
+  const routes: Record<string, string> = { home: "/", components: "/preview/" };
   document.querySelector("[data-tabbar]")?.addEventListener("click", (event) => {
     const tab = (event.target as HTMLElement).closest<HTMLElement>("ui-tabs-tab");
     const value = tab?.getAttribute("value");

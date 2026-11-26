@@ -11,9 +11,9 @@ const indent = (text: string, by: string) => text.split("\n").map((line) => (lin
 export function same(names: string[], markup: string, web: string, extra: Partial<Snippet> = {}): Snippet {
   const list = names.join(", ");
   return {
-    react: `import { ${list} } from "lesx/react";\nimport "lesx/styles";\n\n${markup}`,
-    vue: `<script setup lang="ts">\nimport { ${list} } from "lesx/vue";\nimport "lesx/styles";\n</script>\n\n<template>\n${indent(markup, "  ")}\n</template>`,
-    svelte: `<script lang="ts">\n  import { ${list} } from "lesx/svelte";\n  import "lesx/styles";\n</script>\n\n${markup}`,
+    react: `import { ${list} } from "lesx-ui/react";\nimport "lesx-ui/styles";\n\n${markup}`,
+    vue: `<script setup lang="ts">\nimport { ${list} } from "lesx-ui/vue";\nimport "lesx-ui/styles";\n</script>\n\n<template>\n${indent(markup, "  ")}\n</template>`,
+    svelte: `<script lang="ts">\n  import { ${list} } from "lesx-ui/svelte";\n  import "lesx-ui/styles";\n</script>\n\n${markup}`,
     web,
     ...extra,
   };

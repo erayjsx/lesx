@@ -1,11 +1,45 @@
 ---
 title: Quick Start
-description: Every Lesx component at a glance. Pick one to see its variants, props and code.
-template: splash
+description: Install Lesx and render your first button.
 ---
 
-import ComponentGrid from "../../../components/ComponentGrid.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import FwCode from "../../../components/FwCode.astro";
 
-New to Lesx? Start with [Installation](/guides/installation/), then pick a component. Every component works in React, Vue, Svelte and plain HTML. Choose your framework in the header and the code on each page follows it.
+## Install Lesx
 
-<ComponentGrid />
+<ComponentInstall />
+
+## Render a button
+
+Choose your framework in the header. Add this example to a page in your app. The stylesheet supplies the default appearance and only needs to be imported once.
+
+<FwCode code={{ react: `import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
+
+export function SavePreferences() {
+  return (
+    <Button>Save preferences</Button>
+  );
+}`, vue: `<script setup lang="ts">
+  import { Button } from "lesx-ui/vue";
+  import "lesx-ui/styles";
+</script>
+
+<template>
+  <Button>Save preferences</Button>
+</template>`, svelte: `<script lang="ts">
+  import { Button } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
+</script>
+
+<Button>Save preferences</Button>`, web: `<script type="module">
+  import "lesx-ui/web";
+  import "lesx-ui/styles";
+</script>
+
+<ui-button>
+  <button type="button">Save preferences</button>
+</ui-button>` }} />
+
+See [Button](/components/button/) for sizes and variants, or [Preview](/preview/) to browse all components.

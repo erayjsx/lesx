@@ -1,6 +1,6 @@
 ---
-import { ChevronDown, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { ChevronDown, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 
 interface Props {
   kind?: "account" | "share";
@@ -54,8 +54,8 @@ const chevron = renderIcon(ChevronDown, { size: 14 });
 </ui-popover>
 
 <script>
-  import "lesx/web/button";
-  import "lesx/web/dropdown";
+  import "lesx-ui/web/button";
+  import "lesx-ui/web/dropdown";
 </script>
 
 <style>

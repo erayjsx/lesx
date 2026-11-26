@@ -5,7 +5,7 @@ description: Install the Lesx UI package and import it in your framework.
 
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Install the single `lesx` package with your preferred package manager. The package will be available from npm after its first release.
+Install the single `lesx-ui` package with your preferred package manager. The package will be available from npm after its first release.
 
 <ComponentInstall />
 
@@ -14,12 +14,12 @@ Install the single `lesx` package with your preferred package manager. The packa
 Use the framework entry point for your app, then import the shared stylesheet once.
 
 ```tsx
-import { Button } from "lesx/react";
-import "lesx/styles";
+import { Button } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function SaveButton() {
   return <Button>Save changes</Button>;
 }
 ```
 
-Vue, Svelte, and Web Components use `lesx/vue`, `lesx/svelte`, and `lesx/web`. Each component page shows its import for the framework you pick in the header. Browse them all in [Quick Start](/guides/quick-start/).
+Vue, Svelte, and Web Components use `lesx-ui/vue`, `lesx-ui/svelte`, and `lesx-ui/web`. Each component page shows its import for the framework you pick in the header. Browse them all in [Preview](/preview/).

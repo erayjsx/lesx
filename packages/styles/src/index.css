@@ -16,6 +16,7 @@
 @import "./carousel.css";
 @import "./chart.css";
 @import "./combobox.css";
+@import "./dialog.css";
 @import "./command-menu.css";
 @import "./context-menu.css";
 @import "./header.css";
@@ -32,7 +33,16 @@
 @import "./sidebar.css";
 @import "./skeleton.css";
 @import "./table.css";
+@import "./tabs.css";
 @import "./bottom-tabs.css";
 @import "./tooltip.css";
 @import "./toast.css";
+@import "./avatar.css";
+@import "./alert.css";
+@import "./progress.css";
+@import "./separator.css";
+@import "./kbd.css";
+@import "./breadcrumb.css";
+@import "./slider.css";
+@import "./spinner.css";
 @import "./press.css";

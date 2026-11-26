@@ -5,8 +5,8 @@ import type { Framework } from "../frameworks";
 type Snippet = Record<Framework, string>;
 
 export const accordion: Snippet = {
-  react: `import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx/react";
-import "lesx/styles";
+  react: `import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function Faq() {
   return (
@@ -27,8 +27,8 @@ export function Faq() {
   );
 }`,
   vue: `<script setup lang="ts">
-import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx/vue";
-import "lesx/styles";
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -48,8 +48,8 @@ import "lesx/styles";
   </Accordion>
 </template>`,
   svelte: `<script lang="ts">
-  import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx/svelte";
-  import "lesx/styles";
+  import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Accordion>
@@ -67,8 +67,8 @@ import "lesx/styles";
   </AccordionItem>
 </Accordion>`,
   web: `<script type="module">
-  import "lesx/web/accordion";
-  import "lesx/styles";
+  import "lesx-ui/web/accordion";
+  import "lesx-ui/styles";
 </script>
 
 <ui-accordion>
@@ -96,16 +96,16 @@ import "lesx/styles";
 };
 
 export const checkbox: Snippet = {
-  react: `import { Checkbox } from "lesx/react";
-import "lesx/styles";
+  react: `import { Checkbox } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <label>
   <Checkbox name="updates" />
   Receive updates
 </label>`,
   vue: `<script setup lang="ts">
-import { Checkbox } from "lesx/vue";
-import "lesx/styles";
+import { Checkbox } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -115,8 +115,8 @@ import "lesx/styles";
   </label>
 </template>`,
   svelte: `<script lang="ts">
-  import { Checkbox } from "lesx/svelte";
-  import "lesx/styles";
+  import { Checkbox } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <label>
@@ -124,8 +124,8 @@ import "lesx/styles";
   Receive updates
 </label>`,
   web: `<script type="module">
-  import "lesx/web/checkbox";
-  import "lesx/styles";
+  import "lesx-ui/web/checkbox";
+  import "lesx-ui/styles";
 </script>
 
 <label>
@@ -135,8 +135,8 @@ import "lesx/styles";
 };
 
 export const switchField: Snippet = {
-  react: `import { Field, FieldLabel, Switch, SwitchThumb } from "lesx/react";
-import "lesx/styles";
+  react: `import { Field, FieldLabel, Switch, SwitchThumb } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Field name="alerts">
   <FieldLabel>Enable alerts</FieldLabel>
@@ -145,8 +145,8 @@ import "lesx/styles";
   </Switch>
 </Field>`,
   vue: `<script setup lang="ts">
-import { Field, FieldLabel, Switch, SwitchThumb } from "lesx/vue";
-import "lesx/styles";
+import { Field, FieldLabel, Switch, SwitchThumb } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -158,8 +158,8 @@ import "lesx/styles";
   </Field>
 </template>`,
   svelte: `<script lang="ts">
-  import { Field, FieldLabel, Switch, SwitchThumb } from "lesx/svelte";
-  import "lesx/styles";
+  import { Field, FieldLabel, Switch, SwitchThumb } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Field name="alerts">
@@ -169,9 +169,9 @@ import "lesx/styles";
   </Switch>
 </Field>`,
   web: `<script type="module">
-  import "lesx/web/field";
-  import "lesx/web/switch";
-  import "lesx/styles";
+  import "lesx-ui/web/field";
+  import "lesx-ui/web/switch";
+  import "lesx-ui/styles";
 </script>
 
 <ui-field name="alerts">
@@ -183,8 +183,8 @@ import "lesx/styles";
 };
 
 export const radio: Snippet = {
-  react: `import { Radio, RadioGroup, RadioIndicator } from "lesx/react";
-import "lesx/styles";
+  react: `import { Radio, RadioGroup, RadioIndicator } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <RadioGroup name="delivery" aria-label="Delivery speed" defaultValue="standard" data-variant="card">
   <label>
@@ -197,8 +197,8 @@ import "lesx/styles";
   </label>
 </RadioGroup>`,
   vue: `<script setup lang="ts">
-import { Radio, RadioGroup, RadioIndicator } from "lesx/vue";
-import "lesx/styles";
+import { Radio, RadioGroup, RadioIndicator } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -214,8 +214,8 @@ import "lesx/styles";
   </RadioGroup>
 </template>`,
   svelte: `<script lang="ts">
-  import { Radio, RadioGroup, RadioIndicator } from "lesx/svelte";
-  import "lesx/styles";
+  import { Radio, RadioGroup, RadioIndicator } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <RadioGroup name="delivery" aria-label="Delivery speed" defaultValue="standard" data-variant="card">
@@ -229,8 +229,8 @@ import "lesx/styles";
   </label>
 </RadioGroup>`,
   web: `<script type="module">
-  import "lesx/web/radio";
-  import "lesx/styles";
+  import "lesx-ui/web/radio";
+  import "lesx-ui/styles";
 </script>
 
 <ui-radio-group name="delivery" aria-label="Delivery speed" default-value="standard" data-variant="card">
@@ -246,9 +246,9 @@ import "lesx/styles";
 };
 
 export const select: Snippet = {
-  react: `import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx/react";
+  react: `import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx-ui/react";
 import { ChevronDown } from "lucide-react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 <Select placeholder="Choose a role">
   <SelectLabel>Account role</SelectLabel>
@@ -263,9 +263,9 @@ import "lesx/styles";
   </SelectContent>
 </Select>`,
   vue: `<script setup lang="ts">
-import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx/vue";
+import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx-ui/vue";
 import { ChevronDown } from "lucide-vue-next";
-import "lesx/styles";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -283,9 +283,9 @@ import "lesx/styles";
   </Select>
 </template>`,
   svelte: `<script lang="ts">
-  import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx/svelte";
+  import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "lesx-ui/svelte";
   import { ChevronDown } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 </script>
 
 <Select placeholder="Choose a role">
@@ -301,8 +301,8 @@ import "lesx/styles";
   </SelectContent>
 </Select>`,
   web: `<script type="module">
-  import "lesx/web/select";
-  import "lesx/styles";
+  import "lesx-ui/web/select";
+  import "lesx-ui/styles";
 </script>
 
 <ui-select placeholder="Choose a role">
@@ -322,8 +322,8 @@ import "lesx/styles";
 };
 
 export const tabs: Snippet = {
-  react: `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/react";
-import "lesx/styles";
+  react: `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Tabs defaultValue="summary">
   <TabsList aria-label="Order tabs">
@@ -335,8 +335,8 @@ import "lesx/styles";
   <TabsPanel value="history">No earlier orders.</TabsPanel>
 </Tabs>`,
   vue: `<script setup lang="ts">
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/vue";
-import "lesx/styles";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -351,8 +351,8 @@ import "lesx/styles";
   </Tabs>
 </template>`,
   svelte: `<script lang="ts">
-  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx/svelte";
-  import "lesx/styles";
+  import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Tabs defaultValue="summary">
@@ -365,8 +365,8 @@ import "lesx/styles";
   <TabsPanel value="history">No earlier orders.</TabsPanel>
 </Tabs>`,
   web: `<script type="module">
-  import "lesx/web/tabs";
-  import "lesx/styles";
+  import "lesx-ui/web/tabs";
+  import "lesx-ui/styles";
 </script>
 
 <ui-tabs default-value="summary">
@@ -381,16 +381,16 @@ import "lesx/styles";
 };
 
 export const tooltip: Snippet = {
-  react: `import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx/react";
-import "lesx/styles";
+  react: `import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Tooltip>
   <TooltipTrigger render={<Button variant="quiet" />}>Tooltip</TooltipTrigger>
   <TooltipContent>This action is available from Settings.</TooltipContent>
 </Tooltip>`,
   vue: `<script setup lang="ts">
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx/vue";
-import "lesx/styles";
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -404,8 +404,8 @@ import "lesx/styles";
   </Tooltip>
 </template>`,
   svelte: `<script lang="ts">
-  import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, Tooltip, TooltipContent, TooltipTrigger } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Tooltip>
@@ -417,8 +417,8 @@ import "lesx/styles";
   <TooltipContent>This action is available from Settings.</TooltipContent>
 </Tooltip>`,
   web: `<script type="module">
-  import "lesx/web/tooltip";
-  import "lesx/styles";
+  import "lesx-ui/web/tooltip";
+  import "lesx-ui/styles";
 </script>
 
 <ui-tooltip>
@@ -430,8 +430,8 @@ import "lesx/styles";
 };
 
 export const menu: Snippet = {
-  react: `import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx/react";
-import "lesx/styles";
+  react: `import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Menu onAction={(value) => console.log(value)}>
   <MenuTrigger render={<Button variant="quiet" />}>Account actions</MenuTrigger>
@@ -441,8 +441,8 @@ import "lesx/styles";
   </MenuContent>
 </Menu>`,
   vue: `<script setup lang="ts">
-import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx/vue";
-import "lesx/styles";
+import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -459,8 +459,8 @@ import "lesx/styles";
   </Menu>
 </template>`,
   svelte: `<script lang="ts">
-  import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx/svelte";
-  import "lesx/styles";
+  import { Button, Menu, MenuContent, MenuItem, MenuTrigger } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Menu onAction={(value) => console.log(value)}>
@@ -475,8 +475,8 @@ import "lesx/styles";
   </MenuContent>
 </Menu>`,
   web: `<script type="module">
-  import "lesx/web/menu";
-  import "lesx/styles";
+  import "lesx-ui/web/menu";
+  import "lesx-ui/styles";
 </script>
 
 <ui-menu>
@@ -495,16 +495,16 @@ import "lesx/styles";
 };
 
 export const textarea: Snippet = {
-  react: `import { Field, FieldLabel, Textarea } from "lesx/react";
-import "lesx/styles";
+  react: `import { Field, FieldLabel, Textarea } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Field name="message">
   <FieldLabel>Message</FieldLabel>
   <Textarea rows={3} />
 </Field>`,
   vue: `<script setup lang="ts">
-import { Field, FieldLabel, Textarea } from "lesx/vue";
-import "lesx/styles";
+import { Field, FieldLabel, Textarea } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -514,8 +514,8 @@ import "lesx/styles";
   </Field>
 </template>`,
   svelte: `<script lang="ts">
-  import { Field, FieldLabel, Textarea } from "lesx/svelte";
-  import "lesx/styles";
+  import { Field, FieldLabel, Textarea } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Field name="message">
@@ -523,9 +523,9 @@ import "lesx/styles";
   <Textarea rows={3} />
 </Field>`,
   web: `<script type="module">
-  import "lesx/web/field";
-  import "lesx/web/textarea";
-  import "lesx/styles";
+  import "lesx-ui/web/field";
+  import "lesx-ui/web/textarea";
+  import "lesx-ui/styles";
 </script>
 
 <ui-field name="message">

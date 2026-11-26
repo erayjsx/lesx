@@ -31,9 +31,9 @@ Put the label, the input and its chevron button in the combobox, and the options
 import {
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
   ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
-} from "lesx/react";
+} from "lesx-ui/react";
 import { Check, ChevronDown } from "lucide-react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
 
@@ -67,9 +67,9 @@ export function CountryPicker() {
 import {
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
   ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
-} from "lesx/vue";
+} from "lesx-ui/vue";
 import { Check, ChevronDown } from "lucide-vue-next";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
 </script>
@@ -100,9 +100,9 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
   import {
     Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem,
     ComboboxItemIndicator, ComboboxLabel, ComboboxList, ComboboxTrigger,
-  } from "lesx/svelte";
+  } from "lesx-ui/svelte";
   import { Check, ChevronDown } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 
   const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türkiye"]];
 </script>
@@ -130,8 +130,8 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
 
 ```html
 <script type="module">
-  import "lesx/web/combobox";
-  import "lesx/styles";
+  import "lesx-ui/web/combobox";
+  import "lesx-ui/styles";
 </script>
 
 <ui-combobox>
@@ -160,4 +160,4 @@ const countries = [["canada", "Canada"], ["japan", "Japan"], ["turkiye", "Türki
 
 ## Variants
 
-Use single selection by default or set `multiple` to select several options.
+Use single selection by default or set `multiple` to select several options. Pass `size="sm" | "md" | "lg"` and `invalid` on `ComboboxInput` (or `data-size` / `aria-invalid="true"` in HTML).

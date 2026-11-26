@@ -1,6 +1,2 @@
-export {
-  Radio,
-  RadioGroup,
-  RadioIndicator,
-  createRadioGroupController,
-} from "@ui-sdk/svelte/radio";
+export * from "@ui-sdk/svelte/radio";
+export { default as RadioGroup } from "./RadioGroup.svelte";

@@ -18,7 +18,7 @@
     "@types/react-dom": "^19.3.0",
     "allo-font": "1.0.3",
     "astro": "^7.3.6",
-    "lesx": "workspace:^",
+    "lesx-ui": "workspace:^",
     "lucode-starlight": "^1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

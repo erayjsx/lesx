@@ -1,6 +1,6 @@
 ---
-import { Boxes, LayoutDashboard, PanelLeft, Settings, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { Boxes, LayoutDashboard, PanelLeft, Settings, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 
 interface Props {
   variant?: "normal" | "inside" | "outside";
@@ -60,7 +60,7 @@ const v = custom ? "inside" : variant;
 </div>
 
 <script>
-  import "lesx/web/tooltip";
+  import "lesx-ui/web/tooltip";
 
   // Toggle the rail; the button's state and name follow it.
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-sidebar-toggle]")) {

@@ -3,8 +3,8 @@ import type { Framework } from "../frameworks";
 type Snippet = Record<Framework, string>;
 
 export const header: Snippet = {
-  react: `import { Header, Nav } from "lesx/react";
-import "lesx/styles";
+  react: `import { Header, Nav } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <Header>
   <a href="/">Lesx</a>
@@ -14,8 +14,8 @@ import "lesx/styles";
   </Nav>
 </Header>`,
   vue: `<script setup lang="ts">
-import { Header, Nav } from "lesx/vue";
-import "lesx/styles";
+import { Header, Nav } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -28,8 +28,8 @@ import "lesx/styles";
   </Header>
 </template>`,
   svelte: `<script lang="ts">
-  import { Header, Nav } from "lesx/svelte";
-  import "lesx/styles";
+  import { Header, Nav } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <Header>
@@ -39,7 +39,7 @@ import "lesx/styles";
     <a href="/blog">Blog</a>
   </Nav>
 </Header>`,
-  web: `<link rel="stylesheet" href="lesx/styles/index.css" />
+  web: `<link rel="stylesheet" href="lesx-ui/styles/index.css" />
 
 <!-- Plain HTML has no components, so the header and nav are marked with their class. -->
 <header class="lesx-header">
@@ -52,17 +52,17 @@ import "lesx/styles";
 };
 
 export const iconButton: Snippet = {
-  react: `import { IconButton } from "lesx/react";
+  react: `import { IconButton } from "lesx-ui/react";
 import { Search } from "lucide-react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 <IconButton variant="quiet" size="sm" aria-label="Search">
   <Search aria-hidden />
 </IconButton>`,
   vue: `<script setup lang="ts">
-import { IconButton } from "lesx/vue";
+import { IconButton } from "lesx-ui/vue";
 import { Search } from "lucide-vue-next";
-import "lesx/styles";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -71,17 +71,17 @@ import "lesx/styles";
   </IconButton>
 </template>`,
   svelte: `<script lang="ts">
-  import { IconButton } from "lesx/svelte";
+  import { IconButton } from "lesx-ui/svelte";
   import { Search } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 </script>
 
 <IconButton variant="quiet" size="sm" aria-label="Search">
   <Search aria-hidden="true" />
 </IconButton>`,
   web: `<script type="module">
-  import "lesx/web/button";
-  import "lesx/styles";
+  import "lesx-ui/web/button";
+  import "lesx-ui/styles";
 </script>
 
 <!-- A button whose only child is an icon gets the square icon-button shape. -->
@@ -96,9 +96,9 @@ export const pagination: Snippet = {
   react: `import {
   Pagination, PaginationEllipsis, PaginationItem, PaginationLink,
   PaginationList, PaginationNext, PaginationPrevious,
-} from "lesx/react";
+} from "lesx-ui/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import "lesx/styles";
+import "lesx-ui/styles";
 
 <Pagination aria-label="Browse results" pageCount={8}>
   <PaginationList>
@@ -123,9 +123,9 @@ import "lesx/styles";
 import {
   Pagination, PaginationEllipsis, PaginationItem, PaginationLink,
   PaginationList, PaginationNext, PaginationPrevious,
-} from "lesx/vue";
+} from "lesx-ui/vue";
 import { ChevronLeft, ChevronRight } from "lucide-vue-next";
-import "lesx/styles";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -148,9 +148,9 @@ import "lesx/styles";
   import {
     Pagination, PaginationEllipsis, PaginationItem, PaginationLink,
     PaginationList, PaginationNext, PaginationPrevious,
-  } from "lesx/svelte";
+  } from "lesx-ui/svelte";
   import { ChevronLeft, ChevronRight } from "@lucide/svelte";
-  import "lesx/styles";
+  import "lesx-ui/styles";
 </script>
 
 <Pagination aria-label="Browse results" pageCount={8}>
@@ -175,8 +175,8 @@ import "lesx/styles";
   </PaginationList>
 </Pagination>`,
   web: `<script type="module">
-  import "lesx/web/pagination";
-  import "lesx/styles";
+  import "lesx-ui/web/pagination";
+  import "lesx-ui/styles";
 </script>
 
 <ui-pagination aria-label="Browse results" page-count="8">
@@ -197,8 +197,8 @@ import "lesx/styles";
 };
 
 export const scrollShadow: Snippet = {
-  react: `import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx/react";
-import "lesx/styles";
+  react: `import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 <ScrollShadow style={{ height: 160 }}>
   <ScrollAreaViewport role="region" aria-label="Changelog">
@@ -213,8 +213,8 @@ import "lesx/styles";
   </ScrollAreaViewport>
 </ScrollShadow>`,
   vue: `<script setup lang="ts">
-import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx/vue";
-import "lesx/styles";
+import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx-ui/vue";
+import "lesx-ui/styles";
 </script>
 
 <template>
@@ -232,8 +232,8 @@ import "lesx/styles";
   </ScrollShadow>
 </template>`,
   svelte: `<script lang="ts">
-  import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx/svelte";
-  import "lesx/styles";
+  import { ScrollAreaContent, ScrollAreaViewport, ScrollShadow } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <ScrollShadow style="height: 160px">
@@ -249,8 +249,8 @@ import "lesx/styles";
   </ScrollAreaViewport>
 </ScrollShadow>`,
   web: `<script type="module">
-  import "lesx/web/scroll-shadow";
-  import "lesx/styles";
+  import "lesx-ui/web/scroll-shadow";
+  import "lesx-ui/styles";
 </script>
 
 <ui-scroll-area style="height: 160px">
@@ -268,14 +268,14 @@ import "lesx/styles";
 };
 
 export const routeProgress: Snippet = {
-  react: `import { RouteProgress } from "lesx/react";
-import "lesx/styles";
+  react: `import { RouteProgress } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 // pending comes from your router, e.g. useNavigation().state === "loading"
 <RouteProgress pending={pending} label="Loading" />`,
   vue: `<script setup lang="ts">
-import { RouteProgress } from "lesx/vue";
-import "lesx/styles";
+import { RouteProgress } from "lesx-ui/vue";
+import "lesx-ui/styles";
 
 defineProps<{ pending: boolean }>();
 </script>
@@ -285,14 +285,14 @@ defineProps<{ pending: boolean }>();
 </template>`,
   svelte: `<script lang="ts">
   import { navigating } from "$app/state";
-  import { RouteProgress } from "lesx/svelte";
-  import "lesx/styles";
+  import { RouteProgress } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 <RouteProgress pending={navigating.to !== null} label="Loading" />`,
   web: `<script type="module">
-  import "lesx/web/route-progress";
-  import "lesx/styles";
+  import "lesx-ui/web/route-progress";
+  import "lesx-ui/styles";
 
   const progress = document.querySelector("lesx-route-progress");
   progress.start(); // when navigation begins

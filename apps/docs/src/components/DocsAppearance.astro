@@ -1,6 +1,6 @@
 ---
-import { ChevronDown, Monitor, Moon, Sun, renderIcon } from "lesx/icons";
-import { buttonClass } from "lesx/styles";
+import { ChevronDown, Monitor, Moon, Sun, renderIcon } from "lesx-ui/icons";
+import { buttonClass } from "lesx-ui/styles";
 
 const themes = [["system", "System", Monitor], ["light", "Light", Sun], ["dark", "Dark", Moon]] as const;
 const palettes = [["neutral", "Neutral"], ["blue", "Blue"], ["violet", "Violet"], ["green", "Green"], ["amber", "Amber"], ["rose", "Rose"]] as const;
@@ -58,8 +58,8 @@ const quiet = buttonClass({ variant: "quiet", size: "md" });
 </div>
 
 <script>
-  import { Check, Copy, renderIcon } from "lesx/icons";
-  import { buttonClass } from "lesx/styles";
+  import { Check, Copy, renderIcon } from "lesx-ui/icons";
+  import { buttonClass } from "lesx-ui/styles";
 
   const copyIcon = renderIcon(Copy, { size: 16 });
   const copiedIcon = renderIcon(Check, { size: 16 });
@@ -87,8 +87,8 @@ const quiet = buttonClass({ variant: "quiet", size: "md" });
     });
     frame.append(button);
   }
-  import "lesx/web/button";
-  import "lesx/web/dropdown";
+  import "lesx-ui/web/button";
+  import "lesx-ui/web/dropdown";
 
   const root = document.documentElement;
   const systemTheme = matchMedia("(prefers-color-scheme: dark)");

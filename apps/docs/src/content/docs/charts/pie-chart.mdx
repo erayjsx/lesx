@@ -21,6 +21,19 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Keep a pie to a handful of slices. For many categories, a [Bar Chart](/charts/bar-chart/) compares them more clearly.
 
+## Half donut with percentages
+
+Set `semicircle` to draw a half circle and `showValues` to label each slice with its share of the total. Small slices keep their tooltip even when there is too little room for a label. Select a category in the legend to hide or restore it.
+
+<ChartDocsExample label="Orders by channel: web 60%, store 30%, partners 10%" data={{
+  type: "donut",
+  semicircle: true,
+  showValues: true,
+  legend: "top",
+  labels: ["Web", "Store", "Partners"],
+  values: [120, 60, 20],
+}} />
+
 ## In a dashboard
 
 A complete chart as it appears in a product dashboard: its own header with a headline figure, range filters and more. Try the filters.

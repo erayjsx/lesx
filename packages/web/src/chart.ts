@@ -1,3 +1,4 @@
+import "./tabs.js";
 import type { ChartData, ChartFilterDetail, ChartSelectDetail } from "@lesx/core";
 import type { EChartsType } from "echarts/core";
 
@@ -9,6 +10,7 @@ export interface ChartElement extends HTMLElement {
 }
 
 type Renderer = typeof import("./chart-renderer.js");
+type GeoRenderer = typeof import("./chart-geo.js");
 
 if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) {
   // One observer each for all charts: theme changes on <html>/<body>, and charts coming into view.
@@ -34,6 +36,7 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
       { rootMargin: "200px" },
     ));
   let loading: Promise<Renderer> | undefined;
+  let geoLoading: Promise<GeoRenderer> | undefined;
 
   class LesxChart extends HTMLElement implements ChartElement {
     static observedAttributes = ["config"];
@@ -46,7 +49,11 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
     private resize: ResizeObserver | undefined;
     private frame = 0;
     private head: HTMLDivElement | undefined;
+    private filterKey = "";
     private selected: number | undefined;
+    private geoRenderer: GeoRenderer | undefined;
+    private geo: ReturnType<GeoRenderer["createGeoChart"]> | undefined;
+    private loadingEngine = false;
 
     get data() {
       return this.config;
@@ -76,15 +83,19 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
       viewWatch?.unobserve(this);
       cancelAnimationFrame(this.frame);
       this.resize?.disconnect();
+      this.resize = undefined;
       this.chart?.dispose();
       this.chart = undefined;
+      this.geo?.destroy();
+      this.geo = undefined;
     }
 
     /** The plot area is sized, not the element, so a header can sit above it. */
     private size() {
       if (!this.config) return;
       this.canvas ??= Object.assign(document.createElement("div"), { className: "lesx-chart-canvas" });
-      this.canvas.setAttribute("aria-hidden", "true");
+      if (this.config.type !== "globe") this.canvas.setAttribute("aria-hidden", "true");
+      else this.canvas.removeAttribute("aria-hidden");
       this.canvas.style.blockSize = `${this.config.height ?? (this.config.type === "sparkline" ? 48 : 240)}px`;
       if (this.canvas.parentNode !== this) this.append(this.canvas);
     }
@@ -93,13 +104,18 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
     private view(): ChartData | undefined {
       const data = this.config;
       const filter = data?.filters?.[this.selected ?? data.filter ?? data.filters.length - 1];
-      if (!data || !filter?.last) return data;
-      const n = filter.last;
+      if (!data || !filter || (!filter.last && !filter.offset)) return data;
+      const offset = Math.max(0, Math.trunc(filter.offset ?? 0));
+      const slice = <T>(points: readonly T[]) => {
+        const end = Math.max(0, points.length - offset);
+        const start = filter.last ? Math.max(0, end - Math.max(0, Math.trunc(filter.last))) : 0;
+        return points.slice(start, end);
+      };
       return {
         ...data,
-        labels: data.labels?.slice(-n),
-        values: data.values?.slice(-n),
-        series: data.series?.map((s) => ({ ...s, values: s.values.slice(-n) })),
+        labels: data.labels && slice(data.labels),
+        values: data.values && slice(data.values),
+        series: data.series?.map((s) => ({ ...s, values: slice(s.values) })),
       };
     }
 
@@ -107,6 +123,8 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
     private header() {
       const data = this.config;
       const show = data && (data.title || data.value || data.filters?.length);
+      const interactive = data?.filters?.length || data?.type === "globe";
+      this.setAttribute("role", interactive ? "group" : "img");
       if (!show) {
         this.head?.remove();
         this.head = undefined;
@@ -134,77 +152,146 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
         }
         heading.append(figure);
       }
-      const parts: Node[] = [heading];
-      if (data.filters?.length) {
-        const group = document.createElement("div");
-        group.className = "lesx-chart-filters";
-        group.setAttribute("role", "group");
-        group.setAttribute("aria-label", "Range");
-        data.filters.forEach((filter, index) => {
-          const button = text("button", "lesx-chart-filter", filter.label) as HTMLButtonElement;
-          button.type = "button";
-          button.setAttribute("aria-pressed", String(index === current));
-          button.addEventListener("click", () => {
-            if (index === current) return;
-            this.selected = index;
-            const detail: ChartFilterDetail = { index, filter };
-            this.dispatchEvent(new CustomEvent("chart-filter", { detail, bubbles: true }));
-            this.refresh();
-          });
-          group.append(button);
-        });
-        parts.push(group);
+      if (this.head.firstChild) this.head.firstChild.replaceWith(heading);
+      else this.head.append(heading);
+      const key = JSON.stringify(data.filters?.map((filter) => filter.label));
+      const existing = this.head.querySelector("ui-tabs");
+      if (existing && key === this.filterKey) {
+        if (existing.getAttribute("value") !== String(current)) existing.setAttribute("value", String(current));
+        return;
       }
-      this.head.replaceChildren(...parts);
+      existing?.remove();
+      this.filterKey = key ?? "";
+      if (data.filters?.length) {
+        const tabs = document.createElement("ui-tabs");
+        tabs.className = "lesx-tabs";
+        tabs.setAttribute("size", "sm");
+        tabs.setAttribute("value", String(current));
+        const list = document.createElement("ui-tabs-list");
+        list.className = "lesx-tabs-list";
+        list.setAttribute("aria-label", "Range");
+        list.append(document.createElement("ui-tabs-indicator"));
+        data.filters.forEach((filter, index) => {
+          const tab = document.createElement("ui-tabs-tab");
+          tab.setAttribute("value", String(index));
+          const button = text("button", "lesx-tabs-tab", filter.label) as HTMLButtonElement;
+          button.type = "button";
+          tab.append(button);
+          list.append(tab);
+        });
+        tabs.append(list);
+        tabs.addEventListener("valuechange", (event) => {
+          const index = Number((event as CustomEvent).detail.value);
+          const filter = this.config?.filters?.[index];
+          if (!filter || index === (this.selected ?? this.config?.filter ?? this.config!.filters!.length - 1)) return;
+          this.selected = index;
+          const detail: ChartFilterDetail = { index, filter };
+          this.dispatchEvent(new CustomEvent("chart-filter", { detail, bubbles: true }));
+          this.refresh();
+        });
+        this.head.append(tabs);
+      }
+
     }
 
     /** Re-apply the current data, e.g. after a theme change (colors come from CSS tokens). */
     repaint() {
       const view = this.view();
-      // Merge rather than replace, so a legend selection or zoom survives the new colors.
-      if (this.chart && this.renderer && view) this.chart.setOption(this.renderer.chartOptions(this, view), { lazyUpdate: true });
+      if (!view) return;
+      if (this.geo) this.geo.render(view);
+      if (this.chart && this.renderer) {
+        // Merge so a legend selection or zoom survives the new colors.
+        this.chart.setOption(this.renderer.chartOptions(this, view), { lazyUpdate: true });
+      }
     }
 
     refresh() {
       this.size();
       this.header();
-      if (!this.config) {
+      const view = this.view();
+      if (!this.resize || !this.canvas) return;
+      if (!view) {
         this.chart?.clear();
+        this.geo?.destroy();
+        this.geo = undefined;
         return;
       }
-      if (!this.chart || !this.renderer) return; // mount() applies it once the chart is in view
-      if ((this.config.renderer ?? "canvas") !== this.mode) {
-        this.chart.dispose();
-        this.chart = this.renderer.init(this.canvas!, (this.mode = this.config.renderer ?? "canvas"));
+      const geographic = view.type === "choropleth" || view.type === "globe";
+      if (geographic) {
+        this.chart?.dispose();
+        this.chart = undefined;
+        this.shape = undefined;
+        if (!this.geoRenderer) {
+          void this.loadEngine(true);
+          return;
+        }
+        if (!this.geo) {
+          const plot = document.createElement("div");
+          plot.style.height = "100%";
+          this.canvas.append(plot);
+          this.geo = this.geoRenderer.createGeoChart(this, plot);
+        }
+        const plot = this.canvas.firstElementChild as HTMLElement;
+        const globe = view.type === "globe";
+        plot.toggleAttribute("tabindex", globe);
+        if (globe) {
+          plot.tabIndex = 0;
+          plot.setAttribute("role", "group");
+          plot.setAttribute("aria-label", "Globe controls. Arrow keys rotate; plus and minus zoom.");
+        } else {
+          plot.removeAttribute("role");
+          plot.removeAttribute("aria-label");
+        }
+        this.geo.render(view);
+        return;
+      }
+      this.geo?.destroy();
+      this.geo = undefined;
+      if (!this.renderer) {
+        void this.loadEngine(false);
+        return;
+      }
+      const mode = view.renderer ?? "canvas";
+      if (!this.chart || mode !== this.mode) {
+        this.chart?.dispose();
+        this.chart = this.renderer.init(this.canvas, mode);
+        this.mode = mode;
+        this.shape = undefined;
         this.listen();
       }
       // Same kind of chart: update in place so values animate instead of redrawing from scratch.
-      const shape = `${this.config.type}|${this.config.series?.length ?? 1}|${this.config.stacked}|${this.config.zoom}`;
-      this.chart.setOption(this.renderer.chartOptions(this, this.view()!), shape === this.shape ? { replaceMerge: ["series", "xAxis", "yAxis"], lazyUpdate: true } : { notMerge: true, lazyUpdate: true });
+      const shape = `${view.type}|${view.series?.length ?? 1}|${view.stacked}|${view.zoom}`;
+      this.chart.setOption(this.renderer.chartOptions(this, view), shape === this.shape ? { replaceMerge: ["series", "xAxis", "yAxis"], lazyUpdate: true } : { notMerge: true, lazyUpdate: true });
       this.shape = shape;
     }
 
-    async mount() {
-      if (this.chart) return;
-      let renderer: Renderer;
+    private async loadEngine(geographic: boolean) {
+      if (this.loadingEngine) return;
+      this.loadingEngine = true;
       try {
-        renderer = await (loading ??= import("./chart-renderer.js"));
+        if (geographic) this.geoRenderer = await (geoLoading ??= import("./chart-geo.js"));
+        else this.renderer = await (loading ??= import("./chart-renderer.js"));
       } catch (error) {
-        loading = undefined;
-        this.dispatchEvent(new CustomEvent("chart-error", { detail: error }));
+        if (geographic) geoLoading = undefined;
+        else loading = undefined;
+        if (this.isConnected) this.dispatchEvent(new CustomEvent("chart-error", { detail: error }));
         return;
+      } finally {
+        this.loadingEngine = false;
       }
-      if (!this.isConnected || this.chart) return;
-      this.renderer = renderer;
+      if (this.isConnected) this.refresh();
+    }
+
+    mount() {
+      if (!this.isConnected || this.resize) return;
       this.size();
-      if (!this.canvas) return;
-      this.mode = this.config?.renderer ?? "canvas";
-      this.chart = renderer.init(this.canvas, this.mode);
-      this.listen();
       // Coalesce resize bursts (dragging a window edge) into one resize per frame.
       this.resize = new ResizeObserver(() => {
         cancelAnimationFrame(this.frame);
-        this.frame = requestAnimationFrame(() => this.chart?.resize());
+        this.frame = requestAnimationFrame(() => {
+          this.chart?.resize();
+          this.geo?.resize();
+        });
       });
       this.resize.observe(this);
       this.refresh();

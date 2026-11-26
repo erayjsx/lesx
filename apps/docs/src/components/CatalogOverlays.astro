@@ -1,6 +1,6 @@
 ---
-import { buttonClass, dialogCloseIcon } from "lesx/styles";
-import { X, renderIcon } from "lesx/icons";
+import { buttonClass, dialogCloseIcon } from "lesx-ui/styles";
+import { X, renderIcon } from "lesx-ui/icons";
 import illustration from "../assets/modal-feature.png";
 import LesxPreview from "./LesxPreview.astro";
 import DialogExample from "./DialogExample.astro";
@@ -87,16 +87,16 @@ const show = (...names: string[]) => !component || names.includes(component);
 </LesxPreview>
 
 <script>
-  import "lesx/web/button";
-  import "lesx/web/command-menu";
-  import "lesx/web/dialog";
-  import "lesx/web/sheet";
-  import "lesx/web/popup";
-  import "lesx/web/tooltip";
-  import { toast } from "lesx/web/toast";
-  import type { UiCommandElement } from "lesx/web/command";
-  import type { UiDialogElement } from "lesx/web/dialog";
-  import type { UiDrawerElement } from "lesx/web/sheet";
+  import "lesx-ui/web/button";
+  import "lesx-ui/web/command-menu";
+  import "lesx-ui/web/dialog";
+  import "lesx-ui/web/sheet";
+  import "lesx-ui/web/popup";
+  import "lesx-ui/web/tooltip";
+  import { toast } from "lesx-ui/web/toast";
+  import type { UiCommandElement } from "lesx-ui/web/command";
+  import type { UiDialogElement } from "lesx-ui/web/dialog";
+  import type { UiDrawerElement } from "lesx-ui/web/sheet";
 
   await customElements.whenDefined("ui-drawer");
   for (const sheet of document.querySelectorAll<UiDrawerElement>("[data-lesx-sheet]")) {

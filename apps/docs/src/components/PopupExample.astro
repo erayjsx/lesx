@@ -1,5 +1,5 @@
 ---
-import { buttonClass, dialogCloseIcon } from "lesx/styles";
+import { buttonClass, dialogCloseIcon } from "lesx-ui/styles";
 import illustration from "../assets/modal-feature.png";
 
 interface Props {
@@ -58,8 +58,8 @@ const close = `<span aria-hidden="true">${dialogCloseIcon}</span>`;
 )}
 
 <script>
-  import "lesx/web/button";
-  import "lesx/web/popup";
+  import "lesx-ui/web/button";
+  import "lesx-ui/web/popup";
 
   type Live = HTMLElement & { open: boolean };
 
@@ -95,7 +95,6 @@ const close = `<span aria-hidden="true">${dialogCloseIcon}</span>`;
     position: fixed !important;
     z-index: 60;
     inset-block-end: 1.5rem !important;
-    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
   }
   .docs-live-popup[data-position="sidebar-footer"] {
     inset-inline-start: var(--live-sidebar-left, 1rem);

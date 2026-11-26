@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TextMorph } from "torph/react";
-import { Button } from "lesx/react/button";
+import { Button } from "lesx-ui/react/button";
 import "./TextMorphDemo.css";
 
 const phrases = [

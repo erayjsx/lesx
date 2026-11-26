@@ -61,12 +61,12 @@ const show = (...names: string[]) => !component || names.includes(component);
 </LesxPreview>
 
 <script>
-  import "lesx/web/checkbox";
-  import "lesx/web/field";
-  import "lesx/web/input";
-  import "lesx/web/radio";
-  import "lesx/web/switch";
-  import "lesx/web/textarea";
+  import "lesx-ui/web/checkbox";
+  import "lesx-ui/web/field";
+  import "lesx-ui/web/input";
+  import "lesx-ui/web/radio";
+  import "lesx-ui/web/switch";
+  import "lesx-ui/web/textarea";
   for (const form of document.querySelectorAll("[data-form-preview]")) {
     form.addEventListener("submit", (event) => event.preventDefault());
   }

@@ -1,0 +1,29 @@
+---
+title: Separator
+description: Visually or semantically divide sections of content, with optional inline label text.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { separatorBasic } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Preview
+
+<Example label="Separators" code={separatorBasic}>
+  <div style="display: grid; gap: 1rem; width: min(24rem, 100%);">
+    <div class="lesx-separator" role="separator" aria-orientation="horizontal"></div>
+    <div class="lesx-separator" role="separator" aria-orientation="horizontal" data-labeled>or continue with</div>
+  </div>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `orientation` | `data-orientation` / `aria-orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `decorative` | `role="none"` | boolean | `false` |
+| `label` | `data-labeled` | string | |

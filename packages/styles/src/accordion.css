@@ -48,6 +48,50 @@
       &:focus-visible { outline: 2px solid var(--lesx-color-focus); outline-offset: -2px; }
       &:disabled { opacity: 0.55; cursor: default; }
     }
+
+    &[data-variant="ghost"] {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    &[data-variant="separated"] {
+      display: grid;
+      gap: 0.5rem;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+
+      & [data-slot="accordion-item"] {
+        border: 1px solid var(--lesx-color-border);
+        border-radius: var(--lesx-radius-xl);
+        background: var(--lesx-color-surface);
+        overflow: clip;
+      }
+      & [data-slot="accordion-item"] + [data-slot="accordion-item"] {
+        border-block-start: 1px solid var(--lesx-color-border);
+      }
+    }
+
+    &[data-size="sm"] [data-slot="accordion-trigger"] {
+      min-height: 2.25rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+    }
+    &[data-size="sm"] :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) > * {
+      padding: 0.5rem 0.75rem 0.625rem;
+      font-size: 0.75rem;
+    }
+    &[data-size="lg"] [data-slot="accordion-trigger"] {
+      min-height: 3.25rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+    }
+    &[data-size="lg"] :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) > * {
+      padding: 0.875rem 1rem 1rem;
+      font-size: 0.875rem;
+    }
   }
 
   /* The panel animates its height; its text fades in as it opens. */

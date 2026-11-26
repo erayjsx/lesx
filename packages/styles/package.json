@@ -52,6 +52,14 @@
     "./icon-button.css": "./dist/icon-button.css",
     "./button-group.css": "./dist/button-group.css",
     "./dropdown.css": "./dist/dropdown.css",
+    "./avatar.css": "./dist/avatar.css",
+    "./alert.css": "./dist/alert.css",
+    "./progress.css": "./dist/progress.css",
+    "./separator.css": "./dist/separator.css",
+    "./kbd.css": "./dist/kbd.css",
+    "./breadcrumb.css": "./dist/breadcrumb.css",
+    "./slider.css": "./dist/slider.css",
+    "./spinner.css": "./dist/spinner.css",
     "./press.css": "./dist/press.css"
   },
   "scripts": {

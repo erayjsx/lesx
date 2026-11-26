@@ -1,6 +1,6 @@
 ---
-import { buttonClass } from "lesx/styles";
-import { Check, Copy, renderIcon } from "lesx/icons";
+import { buttonClass } from "lesx-ui/styles";
+import { Check, Copy, renderIcon } from "lesx-ui/icons";
 import DocsTabList from "./DocsTabList.astro";
 const managers = [
   ["bun", "bun", "bun add"],
@@ -10,13 +10,13 @@ const managers = [
 ] as const;
 ---
 
-<p>Install the single <code>lesx</code> package with your package manager. The npm package will be available after the first release.</p>
+<p>Install the single <code>lesx-ui</code> package with your package manager. The npm package will be available after the first release.</p>
 <ui-tabs class="lesx-tabs lesx-docs-tabs" size="md" default-value="bun">
   <DocsTabList label="Package manager" tabs={managers.map(([value, label]) => [value, label] as const)} />
   {managers.map(([value, label, command], index) => (
     <ui-tabs-panel value={value} class="lesx-docs-tab-panel" hidden={index !== 0}>
       <div class="install-command not-content">
-        <pre><code>{`${command} lesx`}</code></pre>
+        <pre><code>{`${command} lesx-ui`}</code></pre>
         <button type="button" class={buttonClass({ variant: "quiet", size: "sm" }, "lesx-icon-button lesx-copy-icon")} data-copy-install aria-label={`Copy ${label} install command`} title="Copy install command">
           <span data-copy-ready aria-hidden="true" set:html={renderIcon(Copy, { size: 16 })}></span>
           <span data-copy-done aria-hidden="true" hidden set:html={renderIcon(Check, { size: 16 })}></span>

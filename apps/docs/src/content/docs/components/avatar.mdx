@@ -1,0 +1,43 @@
+---
+title: Avatar
+description: Represent a user or entity with an image, initials fallback, status indicator, or overlapping group.
+---
+
+import Example from "../../../components/Example.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+import { avatarBasic, avatarSizes } from "../../../snippets/primitives";
+
+## Install
+
+<ComponentInstall />
+
+## Group and status
+
+<Example label="Avatar group" code={avatarBasic}>
+  <div class="lesx-avatar-group" role="group" aria-label="Team members">
+    <span class="lesx-avatar" role="img" aria-label="Ada Lovelace" data-status="online">AL</span>
+    <span class="lesx-avatar" role="img" aria-label="Grace Hopper" data-status="away">GH</span>
+    <span class="lesx-avatar" role="img" aria-label="Alan Turing" data-status="busy">AT</span>
+  </div>
+</Example>
+
+## Sizes and shapes
+
+<Example label="Avatar sizes" code={avatarSizes}>
+  <span class="lesx-avatar" data-size="xs">XS</span>
+  <span class="lesx-avatar" data-size="sm">SM</span>
+  <span class="lesx-avatar">MD</span>
+  <span class="lesx-avatar" data-size="lg">LG</span>
+  <span class="lesx-avatar" data-size="xl" data-shape="square">XL</span>
+</Example>
+
+## Props and attributes
+
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `src` | `<img src>` | string | |
+| `alt` | `aria-label` / `alt` | string | `""` |
+| `fallback` | inner text | string | first 2 chars of `alt` |
+| `size` | `data-size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` |
+| `shape` | `data-shape` | `"circle" \| "square"` | `"circle"` |
+| `status` | `data-status` | `"online" \| "offline" \| "busy" \| "away"` | |

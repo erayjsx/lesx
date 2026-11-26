@@ -47,8 +47,8 @@ export const tableExamples = [
   {
     framework: "react",
     lang: "tsx",
-    code: `import { Table } from "lesx/react";
-import "lesx/styles";
+    code: `import { Table } from "lesx-ui/react";
+import "lesx-ui/styles";
 
 export function UsageTable() {
   return (
@@ -60,8 +60,8 @@ ${indent(tableComponent.replace('tabindex="0"', 'tabIndex={0}'), 4)}
     framework: "vue",
     lang: "vue",
     code: `<script setup lang="ts">
-  import { Table } from "lesx/vue";
-  import "lesx/styles";
+  import { Table } from "lesx-ui/vue";
+  import "lesx-ui/styles";
 </script>
 
 <template>
@@ -72,8 +72,8 @@ ${indent(tableComponent.replace('tabindex="0"', ':tabindex="0"'), 2)}
     framework: "svelte",
     lang: "svelte",
     code: `<script lang="ts">
-  import { Table } from "lesx/svelte";
-  import "lesx/styles";
+  import { Table } from "lesx-ui/svelte";
+  import "lesx-ui/styles";
 </script>
 
 ${tableComponent.replace('tabindex="0"', 'tabindex={0}')}`,
@@ -82,8 +82,8 @@ ${tableComponent.replace('tabindex="0"', 'tabindex={0}')}`,
     framework: "web",
     lang: "html",
     code: `<script type="module">
-  import "lesx/web/table";
-  import "lesx/styles";
+  import "lesx-ui/web/table";
+  import "lesx-ui/styles";
 </script>
 
 ${tableMarkup}`,

@@ -3,7 +3,7 @@ title: Dark Mode
 description: Follow the operating system or set a Lesx theme explicitly.
 ---
 
-Import `lesx/styles` once. Lesx follows the operating system by default. Set `data-lesx-theme` on the document root to override it.
+Import `lesx-ui/styles` once. Lesx follows the operating system by default. Set `data-lesx-theme` on the document root to override it.
 
 ```html
 <html lang="en" data-lesx-theme="dark">

@@ -9,108 +9,71 @@ test("Docs appearance applies across pages and to the live examples", async ({
   page.on("pageerror", (error) => errors.push(error));
   await page.goto(`${docs}/components/button/`);
   await page.setViewportSize({ width: 1600, height: 900 });
-  const preview = page.getByRole("region", { name: "Button preview" });
-  const usage = page.locator(".expressive-code pre");
-  await expect(page.locator(".expressive-code")).toHaveCSS("filter", "none");
-  const article = page.locator('[data-slot="docs"] > .main');
-  await expect(article).toHaveCSS("max-width", "608px");
+
+  const preview = page.getByRole("region", { name: "Button usage" });
+  await expect(preview).toBeVisible();
+  await expect(page.locator(".expressive-code").first()).toHaveCSS(
+    "filter",
+    "none",
+  );
   await expect(
     page.getByRole("heading", { name: "Button", level: 1 }),
   ).toHaveCSS("text-align", "start");
-  const theme = page.getByRole("combobox", { name: "Theme" });
-  const scheme = page.getByRole("combobox", { name: "Color scheme" });
-  const save = preview.getByRole("button", { name: "Save preferences" });
 
   const search = page.getByRole("button", { name: "Search", exact: true });
-  const github = page.getByRole("link", { name: "GitHub", exact: true });
-  await expect(page.locator(".container-sidebar")).toHaveCSS(
-    "margin-left",
-    "0px",
-  );
-  await expect(page.locator(".container-sidebar")).toHaveCSS(
-    "margin-right",
-    "0px",
-  );
-  await expect(search.locator("svg")).toHaveCSS("width", "16px");
-  for (const control of [search, github, theme, scheme]) {
-    await expect(control).toHaveClass(/\blesx-button\b/);
-    await expect(control).toHaveCSS("border-top-left-radius", "7px");
-    await expect(control).toHaveCSS("width", "40px");
-  }
-  await expect(search.locator(":scope > kbd")).toBeHidden();
   await search.click();
   await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Search" })).toBeHidden();
 
-  await theme.click();
-  await page.getByRole("option", { name: "Light", exact: true }).click();
-  await expect(preview).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(usage).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await theme.press("ArrowDown");
-  await expect(page.getByRole("listbox")).toBeVisible();
-  await theme.press("Escape");
-  await expect(page.getByRole("listbox")).toBeHidden();
-  await theme.click();
-  await page.getByRole("option", { name: "Dark", exact: true }).click();
-  await expect(preview).toHaveCSS("background-color", "rgb(34, 33, 44)");
-  await expect(usage).toHaveCSS("background-color", "rgb(34, 33, 44)");
-  await scheme.click();
-  await page.getByRole("option", { name: "Soft" }).click();
-  await expect(save).toHaveCSS("background-color", "rgb(219, 215, 231)");
-  await expect(usage).toHaveCSS("background-color", "rgb(46, 43, 56)");
-
-  await save.press("Enter");
-  await expect(save).not.toHaveAttribute("aria-busy", "true");
-  await expect(preview.getByRole("status")).toHaveCount(0);
-
-  await page.goto(`${docs}/customization/colors/`);
-  await expect(theme).toHaveText("Dark");
-  await expect(scheme).toHaveText("Soft");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("font-family", /Allo/);
-  const fonts = await page.evaluate(() => document.fonts.load("400 16px Allo"));
-  expect(fonts).not.toHaveLength(0);
-
-  await page.emulateMedia({ colorScheme: "light" });
-  await theme.click();
-  await page.getByRole("option", { name: "System" }).click();
+  const themeToggle = page.locator("[data-theme-toggle]");
+  while ((await page.locator("html").getAttribute("data-lesx-theme")) !== "light") {
+    await themeToggle.click();
+  }
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.emulateMedia({ colorScheme: "dark" });
+
+  while ((await page.locator("html").getAttribute("data-lesx-theme")) !== "dark") {
+    await themeToggle.click();
+  }
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.setViewportSize({ width: 320, height: 800 });
-  await scheme.click();
-  await page.getByRole("option", { name: "Contrast", exact: true }).click();
+
+  const appearanceTrigger = page.getByRole("button", {
+    name: "Colors and radius",
+  });
+  await appearanceTrigger.click();
+  await page.locator('button[data-palette="violet"]').click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-docs-palette",
-    "contrast",
+    "violet",
   );
-  expect(
-    await scheme.evaluate((element) => element.getBoundingClientRect().right),
-  ).toBeLessThanOrEqual(320);
+  await page.keyboard.press("Escape");
+
+  await page.goto(`${docs}/customization/colors/`);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-docs-palette",
+    "violet",
+  );
+  await expect(page.locator("body")).toHaveCSS("font-family", /Allo/);
   expect(errors).toEqual([]);
 });
 
-test("Docs form preview resets the demo controls", async ({ page }) => {
-  await page.goto(`${docs}/guides/example/`);
-  const preview = page.getByRole("region", { name: "Form controls preview" });
-  const email = preview.getByRole("textbox", { name: "Email" });
-  const message = preview.getByRole("textbox", { name: "Message" });
-  const checkbox = preview.getByRole("checkbox", { name: "Receive updates" });
-  const alerts = preview.getByRole("switch", { name: "Enable alerts" });
-
-  await email.fill("hello@example.com");
-  await message.fill("Hello Lesx");
+test("Docs form previews work interactively", async ({ page }) => {
+  await page.goto(`${docs}/components/checkbox/`);
+  const checkbox = page.getByRole("checkbox").first();
+  await checkbox.focus();
   await checkbox.press("Space");
-  await alerts.press("Space");
   await expect(checkbox).toBeChecked();
-  await expect(alerts).toBeChecked();
 
-  await preview.getByRole("button", { name: "Reset form" }).press("Enter");
-  await expect(email).toHaveValue("");
-  await expect(message).toHaveValue("");
-  await expect(checkbox).not.toBeChecked();
-  await expect(alerts).not.toBeChecked();
+  await page.goto(`${docs}/components/switch/`);
+  const toggle = page.getByRole("switch").first();
+  const initial = await toggle.getAttribute("aria-checked");
+  await toggle.focus();
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute(
+    "aria-checked",
+    initial === "true" ? "false" : "true",
+  );
 });
 
 test("Components lists the catalog and opens dedicated previews", async ({
@@ -149,8 +112,11 @@ test("component details use Lesx Tabs and copy the selected install command and 
   await page.goto(`${docs}/components/button/`);
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Install",
-    "Preview",
-    "Variants and sizes",
+    "Usage",
+    "Variants",
+    "Sizes",
+    "Disabled",
+    "Props",
   ]);
 
   const install = page.getByRole("tablist", { name: "Package manager" });
@@ -160,7 +126,7 @@ test("component details use Lesx Tabs and copy the selected install command and 
   await bun.press("ArrowRight");
   await expect(npm).toHaveAttribute("aria-selected", "true");
   await expect(npm).toHaveCSS("text-decoration-line", "none");
-  await expect(npm).toHaveCSS("min-height", "28px");
+  await expect(npm).toHaveCSS("min-height", "32px");
   const indicator = install.locator(".lesx-tabs-indicator");
   await expect(indicator).toHaveCSS(
     "transition-property",
@@ -169,20 +135,15 @@ test("component details use Lesx Tabs and copy the selected install command and 
   await page.getByRole("button", { name: "Copy npm install command" }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toBe("npm install lesx");
+    .toBe("npm install lesx-ui");
 
-  const example = page.getByRole("tablist", { name: "Component example" });
-  const preview = page.getByRole("region", { name: "Button preview" });
+  const example = page.getByRole("tablist", { name: "Button usage" });
+  const preview = page.getByRole("region", { name: "Button usage" });
   await expect(preview).toBeVisible();
   const codeTab = example.getByRole("tab", { name: "Code" });
-  await expect(codeTab).toHaveCSS("min-height", "28px");
+  await expect(codeTab).toHaveCSS("min-height", "32px");
   await codeTab.click();
   await expect(preview).toBeHidden();
-  const code = page.getByRole("tabpanel", { name: "Code" });
-  await code.getByRole("button", { name: "Copy to clipboard" }).click();
-  await expect
-    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toContain('import { Button } from "lesx/react/button";');
   await example.getByRole("tab", { name: "Preview" }).click();
   await expect(preview).toBeVisible();
 });

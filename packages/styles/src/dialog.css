@@ -13,7 +13,7 @@
     overscroll-behavior: contain;
     --lesx-dialog-padding: clamp(0.875rem, 3vw, 1.125rem);
     padding: var(--lesx-dialog-padding);
-    border: 1px solid var(--lesx-color-border);
+    border: 1px solid var(--lesx-popup-border, var(--lesx-color-border));
     border-radius: var(--lesx-radius-3xl);
     background: var(--lesx-color-surface);
     color: var(--lesx-color-foreground);
@@ -23,6 +23,14 @@
       opacity var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease),
       translate var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease),
       transform var(--lesx-dialog-enter-duration) var(--lesx-dialog-ease);
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel)[data-size="sm"] {
+    --lesx-dialog-width: 20rem;
+  }
+
+  :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel)[data-size="lg"] {
+    --lesx-dialog-width: 34rem;
   }
 
   :is(:is(.lesx-dialog, [data-slot="dialog-content"], [data-slot="alert-dialog-content"]), .lesx-command-panel):not([data-presentation="sheet"]) {

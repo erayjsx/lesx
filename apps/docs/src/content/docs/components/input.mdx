@@ -8,7 +8,7 @@ import InputExample from "../../../components/InputExample.astro";
 import { inputSizes, inputVariants, inputGroup, inputStates, inputFloating, inputNotched } from "../../../snippets/inputs";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Size and variant are attributes on the input (or on its group): `data-size` and `data-variant`. They work the same in React, Vue, Svelte and HTML.
+Size, variant, and invalid state can be passed as typed props (`size`, `variant`, `invalid`) in React, Vue, and Svelte, or as `data-size`, `data-variant`, and `aria-invalid` attributes in HTML. On `Field`, pass `labelStyle="floating" | "notched"` (or `data-label` in HTML).
 
 ## Install
 
@@ -60,11 +60,12 @@ A second floating style: the label rests inside the empty input and, on focus or
   <InputExample kind="notched" />
 </Example>
 
-## Attributes
+## Props and attributes
 
-| Attribute | Values | Default |
-| --- | --- | --- |
-| `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
-| `data-variant` | `"outline" \| "filled" \| "underline"` | `"outline"` |
-| `aria-invalid` | `"true"` | |
-| `disabled` | boolean | |
+| Prop (React/Vue/Svelte) | Attribute (HTML) | Values | Default |
+| --- | --- | --- | --- |
+| `size` | `data-size` | `"sm" \| "md" \| "lg"` | `"md"` |
+| `variant` | `data-variant` | `"outline" \| "filled" \| "underline"` | `"outline"` |
+| `invalid` | `aria-invalid="true"` | boolean | `false` |
+| `disabled` | `disabled` | boolean | `false` |
+| `Field` `labelStyle` | `data-label` | `"default" \| "floating" \| "notched"` | `"default"` |

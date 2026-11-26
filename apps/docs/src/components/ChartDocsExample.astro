@@ -1,5 +1,5 @@
 ---
-import type { ChartData } from "lesx/core";
+import type { ChartData } from "lesx-ui/core";
 import Example from "./Example.astro";
 
 interface Props {
@@ -47,8 +47,8 @@ const note = names.length ? `\n// ${names.map((n) => `\`${n}\``).join(", ")}: yo
 ---
 
 <Example label={label} wide code={{
-  react: `import { Chart } from "lesx/react";
-import "lesx/styles";${note}
+  react: `import { Chart } from "lesx-ui/react";
+import "lesx-ui/styles";${note}
 
 export function MyChart() {
   return (
@@ -59,8 +59,8 @@ export function MyChart() {
   );
 }`,
   vue: `<script setup lang="ts">
-import { Chart } from "lesx/vue";
-import "lesx/styles";${note}
+import { Chart } from "lesx-ui/vue";
+import "lesx-ui/styles";${note}
 
 const data = ${source};
 </script>
@@ -69,16 +69,16 @@ const data = ${source};
   <Chart label="${label}" :data="data" />
 </template>`,
   svelte: `<script lang="ts">
-  import { Chart } from "lesx/svelte";
-  import "lesx/styles";${indent(note, "  ")}
+  import { Chart } from "lesx-ui/svelte";
+  import "lesx-ui/styles";${indent(note, "  ")}
 
   const data = ${indent(source, "  ")};
 </script>
 
 <Chart label="${label}" {data} />`,
   web: `<script type="module">
-  import "lesx/web/chart";
-  import "lesx/styles";${indent(note, "  ")}
+  import "lesx-ui/web/chart";
+  import "lesx-ui/styles";${indent(note, "  ")}
 
   document.querySelector("lesx-chart").data = ${indent(source, "  ")};
 </script>
@@ -89,8 +89,8 @@ const data = ${source};
 </Example>
 
 <script>
-  import "lesx/web/chart";
-  import type { ChartElement } from "lesx/web/chart";
+  import "lesx-ui/web/chart";
+  import type { ChartElement } from "lesx-ui/web/chart";
 
   for (const chart of document.querySelectorAll<ChartElement>("[data-chart-example]")) {
     chart.data = JSON.parse(chart.getAttribute("data-chart-example")!);

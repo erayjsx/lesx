@@ -73,6 +73,31 @@
     opacity: 0.5;
   }
 
+  :is(.lesx-radio-group, [data-slot="radio-group"])[data-size="sm"] :is(.lesx-radio-control, [data-slot="radio"]) {
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+  }
+
+  :is(.lesx-radio-group, [data-slot="radio-group"])[data-size="sm"] :is(.lesx-radio-mark, [data-slot="radio-indicator"]) {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+  }
+
+  :is(.lesx-radio-group, [data-slot="radio-group"])[data-size="lg"] :is(.lesx-radio-control, [data-slot="radio"]) {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+  }
+
+  :is(.lesx-radio-group, [data-slot="radio-group"])[data-size="lg"] :is(.lesx-radio-mark, [data-slot="radio-indicator"]) {
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+  }
+
+  :is(.lesx-radio-group, [data-slot="radio-group"]):is([aria-invalid="true"], [data-invalid]) :is(.lesx-radio-control, [data-slot="radio"]),
+  :is(.lesx-radio-control, [data-slot="radio"]):is([aria-invalid="true"], [data-invalid]) {
+    border-color: var(--lesx-color-danger);
+  }
+
   :is(.lesx-radio-mark, [data-slot="radio-indicator"]) {
     display: block;
     inline-size: 0.5rem;

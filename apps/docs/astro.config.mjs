@@ -18,7 +18,7 @@ export default defineConfig({
       name: 'lesx-docs-appearance',
       enforce: 'pre',
       resolveId(id, importer) {
-        if ((id === 'lesx/styles' || id === 'lesx/icons') && importer?.includes('/lucode-starlight/components/overrides/')) {
+        if ((id === 'lesx-ui/styles' || id === 'lesx-ui/icons') && importer?.includes('/lucode-starlight/components/overrides/')) {
           return this.resolve(id, fileURLToPath(import.meta.url), { skipSelf: true });
         }
         // Lucode imports its picker directly, so the Starlight override only reaches other callers.
@@ -38,6 +38,10 @@ export default defineConfig({
             .replace('class="sheet-overlay"', 'class="sheet-overlay" aria-hidden="true" tabindex="-1"')
             .replace('class="drag-icon"', 'class="drag-icon" aria-label="Close navigation" autofocus');
         }
+        if (id.endsWith(override + 'SiteTitle.astro')) {
+          return readFileSync(id, 'utf8')
+            .replace('</a>', '    <span class="lesx-badge docs-beta-badge" data-size="sm">Beta</span>\n</a>');
+        }
         if (id.endsWith(override + 'Header.astro')) {
           // In the header, not the sidebar: ui-sdk popups inside Lucode's sidebar lock the page in a layout loop.
           const picker = fileURLToPath(new URL('./src/components/FrameworkSelect.astro', import.meta.url));
@@ -50,7 +54,7 @@ export default defineConfig({
         }
         if (id.endsWith(override + 'parts/MobileMenuToggle.astro')) {
           // The menu toggle becomes a Lesx quiet icon button; its reset styles drop to the lowest Lesx layer.
-          return '---\nimport { buttonClass } from "lesx/styles";\nimport { Menu, renderIcon } from "lesx/icons";\n---\n' + readFileSync(id, 'utf8')
+          return '---\nimport { buttonClass } from "lesx-ui/styles";\nimport { Menu, renderIcon } from "lesx-ui/icons";\n---\n' + readFileSync(id, 'utf8')
             .replace('<button class="show-modal"', '<button class={buttonClass({ variant: "quiet", size: "md" }, "lesx-icon-button show-modal")} aria-label="Toggle menu"')
             .replace(/<svg[\s\S]*?<\/svg>/, '<Fragment set:html={renderIcon(Menu, { size: 18 })} />')
             .replace('<style>', '<style>\n@layer lesx.reset {')
@@ -63,7 +67,7 @@ export default defineConfig({
 
         // Keep Lucode's search and link wiring while letting the Lesx button recipe style the controls.
         return markup
-          .replace('---\n', '---\nimport { buttonClass } from "lesx/styles";\n')
+          .replace('---\n', '---\nimport { buttonClass } from "lesx-ui/styles";\n')
           .replace('<style>', '<style>\n@layer lesx.reset {')
           .replace('</style>', '}\n</style>');
       },
@@ -110,12 +114,13 @@ export default defineConfig({
         sync();
       })();`,
     }],
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/erayjs/lesx' }],
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/erayjsx/lesx' }],
     sidebar: [
       {
         label: 'Guides',
         items: [
           { label: 'Quick Start', slug: 'guides/quick-start' },
+          { label: 'Preview', slug: 'preview' },
           { label: 'Installation', slug: 'guides/installation' },
         ],
       },
@@ -142,7 +147,7 @@ export default defineConfig({
           { label: 'Docs', link: '/guides/quick-start/' },
           { label: 'Sounds', link: '/guides/quick-start/' },
           { label: 'Theme Editor', link: '/guides/quick-start/' },
-          { label: 'Previews', link: '/guides/quick-start/' },
+          { label: 'Preview', link: '/preview/' },
         ],
       }),
     ]

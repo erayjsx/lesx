@@ -1,7 +1,7 @@
-import "lesx/web";
-import "lesx/styles";
+import "lesx-ui/web";
+import "lesx-ui/styles";
 
-import type { ChartElement } from "lesx/web/chart";
+import type { ChartElement } from "lesx-ui/web/chart";
 
 const chart = document.querySelector<ChartElement>("lesx-chart");
 if (chart)
