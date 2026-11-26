@@ -1,6 +1,6 @@
 ---
 title: Line Chart
-description: Use a line chart to follow the change in values across ordered categories.
+description: Follow how values change across ordered categories, one line per series.
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
@@ -12,6 +12,53 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Usage
 
-Use a line chart to follow the change in values across ordered categories. Keep `labels` and `values` in the same order, and provide a label that summarizes the chart.
+Keep `labels` and `values` in the same order, and give the chart a label that summarizes it.
 
 <ChartDocsExample type="line" />
+
+## Several series
+
+Pass `series` instead of `values`: each has a name, its values and an optional color. The legend appears on its own when there is more than one.
+
+<ChartDocsExample label="Visitors and signups per month" data={{ type: "line", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [{ name: "Visitors", values: [820, 932, 901, 1290, 1330, 1520] }, { name: "Signups", values: [320, 402, 381, 534, 590, 720] }] }} />
+
+## Mixed bars and lines
+
+Give a series `type: "bar"` or `"line"` to combine them on one axis.
+
+<ChartDocsExample label="Revenue as bars, target as a line" data={{ type: "line", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [{ name: "Revenue", type: "bar", values: [42, 48, 51, 63, 58, 71] }, { name: "Target", values: [45, 47, 50, 55, 60, 65] }] }} />
+
+## Straight lines and a fixed scale
+
+`smooth: false` draws straight segments; `min` and `max` fix the value axis.
+
+<ChartDocsExample label="Uptime per month, between 98 and 100 percent" data={{ type: "line", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], smooth: false, min: 98, max: 100, values: [99.2, 99.8, 98.9, 99.95, 99.6, 99.99] }} />
+
+## Options
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `type` | `"line" \| "area" \| "bar" \| "horizontal-bar" \| "pie" \| "donut" \| "radar" \| "scatter" \| "heatmap" \| "candlestick" \| "gauge" \| "sparkline"` | |
+| `labels` | `string[]` | |
+| `values` | `number[]`, a single series | |
+| `series` | `{ name, values, color?, type? }[]` | |
+| `colors` | `string[]` | theme colors |
+| `height` | `number` (px) | `240` |
+| `stacked` | `boolean` | `false` |
+| `smooth` | `boolean` | `true` |
+| `legend` | `boolean \| "top" \| "bottom"` | on for several series |
+| `axes` | `boolean` | `true` |
+| `min`, `max` | `number` | automatic |
+| `format` | `(value: number) => string` | |
+| `animation` | `boolean` | `true` (off for reduced motion) |
+| `renderer` | `"canvas" \| "svg"` | `"canvas"` |
+| `options` | ECharts options, merged over the generated ones | |
+
+Colors come from the theme and follow light and dark mode. Clicking a point fires `chart-select` with its series, name, value and index (`onSelect` in React).
+
+## Performance
+
+- ECharts loads only when the first chart scrolls near the screen, and each chart starts drawing then.
+- New data for the same kind of chart updates in place, so values animate instead of the chart redrawing.
+- Series over 2,000 points are down-sampled (lines) or drawn in large mode (bars, scatter).
+- Resizes are batched to one per frame. Use `renderer: "svg"` for small, crisp charts like sparklines.

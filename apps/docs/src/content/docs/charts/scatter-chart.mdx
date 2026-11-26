@@ -1,0 +1,17 @@
+---
+title: Scatter Chart
+description: Plot pairs of numbers to show how two measurements relate.
+---
+
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+Each value is an `[x, y]` pair. Use one series per group.
+
+<ChartDocsExample label="Response time against payload size for two regions" data={{ type: "scatter", series: [{ name: "Europe", values: [[12, 80], [24, 120], [31, 140], [45, 190], [52, 210], [63, 260]] }, { name: "Asia", values: [[10, 110], [22, 150], [35, 200], [41, 230], [58, 300], [70, 340]] }] }} />

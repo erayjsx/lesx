@@ -1,8 +1,17 @@
 ---
 title: Heatmap
-description: Support status for heatmap in Lesx.
+description: Show a value for every cell of a grid, as color.
 ---
 
-A heatmap needs two dimensions and a value for each cell. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated heatmap type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Use [Table](/components/table/) to display the underlying matrix. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+`labels` name the columns and `rows` the rows. Each value is `[column, row, value]`, using their indexes. The scale under the chart reads the range.
+
+<ChartDocsExample label="Deploys by weekday and time of day" data={{ type: "heatmap", labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], rows: ["Morning", "Afternoon", "Evening"], values: [[0, 0, 5], [1, 0, 7], [2, 0, 3], [3, 0, 9], [4, 0, 2], [0, 1, 8], [1, 1, 12], [2, 1, 10], [3, 1, 6], [4, 1, 4], [0, 2, 1], [1, 2, 2], [2, 2, 4], [3, 2, 3], [4, 2, 0]] }} />

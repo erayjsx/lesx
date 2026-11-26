@@ -1,6 +1,6 @@
 ---
 title: Bar Chart
-description: Use bars to compare distinct categories. A horizontal layout makes long category names easier to scan.
+description: Compare distinct categories with bars, side by side, stacked or horizontal.
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
@@ -12,10 +12,22 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Usage
 
-Use bars to compare distinct categories. A horizontal layout makes long category names easier to scan. Keep `labels` and `values` in the same order, and provide a label that summarizes the chart.
+Keep `labels` and `values` in the same order, and give the chart a label that summarizes it.
 
 <ChartDocsExample type="bar" />
 
+## Grouped
+
+Several series sit side by side.
+
+<ChartDocsExample label="Orders by quarter for two years" data={{ type: "bar", labels: ["Q1", "Q2", "Q3", "Q4"], series: [{ name: "2025", values: [120, 200, 150, 80] }, { name: "2026", values: [140, 230, 190, 120] }] }} />
+
+## Stacked
+
+<ChartDocsExample label="Orders by quarter and channel, stacked" data={{ type: "bar", stacked: true, labels: ["Q1", "Q2", "Q3", "Q4"], series: [{ name: "Web", values: [80, 120, 90, 60] }, { name: "Store", values: [40, 60, 50, 30] }, { name: "Partners", values: [20, 50, 50, 30] }] }} />
+
 ## Horizontal bars
+
+A horizontal layout makes long category names easier to scan.
 
 <ChartDocsExample type="horizontal-bar" />

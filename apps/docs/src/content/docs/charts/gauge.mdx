@@ -1,8 +1,19 @@
 ---
 title: Gauge
-description: Support status for gauge in Lesx.
+description: Show one value within a known range.
 ---
 
-A gauge needs a scale, a value and optional thresholds. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated gauge type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Use a labeled native `<meter>` for a single value within a known range. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+Give one value and its name in `labels`. `min` and `max` set the range (0 to 100 by default).
+
+<ChartDocsExample label="Storage used: 72 percent" data={{ type: "gauge", labels: ["Storage used"], values: [72] }} />
+
+In React, Vue and Svelte you can also pass `format`, like `(v) => v + "%"`, to change how the value reads.

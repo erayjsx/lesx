@@ -1,0 +1,27 @@
+---
+import LesxPreview from "./LesxPreview.astro";
+---
+
+<LesxPreview label="Live line chart" wide>
+  <lesx-chart data-live-chart aria-label="Requests per second, updating every second" style="width: 100%"></lesx-chart>
+</LesxPreview>
+
+<script>
+  import "lesx/web/chart";
+  import type { ChartElement } from "lesx/web/chart";
+
+  for (const chart of document.querySelectorAll<ChartElement>("[data-live-chart]")) {
+    const labels: string[] = [];
+    const values: number[] = [];
+    let value = 60;
+    const tick = () => {
+      value = Math.max(5, value + (Math.random() - 0.48) * 18);
+      labels.push(new Date().toLocaleTimeString([], { minute: "2-digit", second: "2-digit" }));
+      values.push(Math.round(value));
+      if (labels.length > 30) { labels.shift(); values.shift(); }
+      chart.data = { type: "area", labels: [...labels], values: [...values] };
+    };
+    for (let i = 0; i < 12; i++) tick();
+    setInterval(() => { if (chart.isConnected && !document.hidden) tick(); }, 1000);
+  }
+</script>

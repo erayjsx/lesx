@@ -1,6 +1,6 @@
 ---
 title: Area Chart
-description: Use an area chart to emphasize the magnitude of a series as well as its trend.
+description: Show a trend with the area under the line filled in.
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
@@ -12,6 +12,10 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Usage
 
-Use an area chart to emphasize the magnitude of a series as well as its trend. Keep `labels` and `values` in the same order, and provide a label that summarizes the chart.
-
 <ChartDocsExample type="area" />
+
+## Stacked
+
+With several series, `stacked: true` piles them up to show the total and each part of it.
+
+<ChartDocsExample label="Traffic by source, stacked" data={{ type: "area", stacked: true, labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [{ name: "Search", values: [320, 332, 301, 334, 390, 330] }, { name: "Direct", values: [220, 182, 191, 234, 290, 330] }, { name: "Social", values: [150, 232, 201, 154, 190, 330] }] }} />

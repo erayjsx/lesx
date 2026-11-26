@@ -1,28 +1,39 @@
 ---
+import type { ChartData } from "lesx/core";
 import Example from "./Example.astro";
 
 interface Props {
-  type: "line" | "area" | "bar" | "horizontal-bar" | "donut";
+  /** Shorthand for the classic single-series examples. */
+  type?: ChartData["type"];
+  data?: ChartData;
+  label?: string;
 }
 
-const { type } = Astro.props;
-const label = "Requests by month: April 32, May 70, June 54, July 128";
-const data = { type, labels: ["April", "May", "June", "July"], values: [32, 70, 54, 128] };
-const source = JSON.stringify(data, null, 2);
+const props = Astro.props;
+const data: ChartData = props.data ?? { type: props.type!, labels: ["April", "May", "June", "July"], values: [32, 70, 54, 128] };
+const label = props.label ?? "Requests by month: April 32, May 70, June 54, July 128";
+// Short arrays stay on one line so the samples read like data, not a wall of numbers.
+const source = JSON.stringify(data, null, 2).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (_, inner: string) => `[${inner.replace(/\s*\n\s*/g, " ")}]`);
+const indent = (text: string, by: string) => text.replace(/\n/g, `\n${by}`);
 ---
 
-<Example label={`${type} chart`} wide code={{
+<Example label={label} wide code={{
   react: `import { Chart } from "lesx/react";
 import "lesx/styles";
 
-export function RequestsChart() {
-  return <Chart label="${label}" data={${source}} />;
+export function MyChart() {
+  return (
+    <Chart
+      label="${label}"
+      data={${indent(source, "      ")}}
+    />
+  );
 }`,
   vue: `<script setup lang="ts">
-  import { Chart } from "lesx/vue";
-  import "lesx/styles";
+import { Chart } from "lesx/vue";
+import "lesx/styles";
 
-  const data = ${source} as const;
+const data = ${source};
 </script>
 
 <template>
@@ -32,19 +43,18 @@ export function RequestsChart() {
   import { Chart } from "lesx/svelte";
   import "lesx/styles";
 
-  const data = ${source} as const;
+  const data = ${indent(source, "  ")};
 </script>
 
 <Chart label="${label}" {data} />`,
-  web: `<lesx-chart role="img" aria-label="${label}"></lesx-chart>
-
-<script type="module">
+  web: `<script type="module">
   import "lesx/web/chart";
   import "lesx/styles";
 
-  const chart = document.querySelector("lesx-chart");
-  chart.data = ${source};
-</script>`,
+  document.querySelector("lesx-chart").data = ${indent(source, "  ")};
+</script>
+
+<lesx-chart aria-label="${label}"></lesx-chart>`,
 }}>
   <lesx-chart role="img" aria-label={label} data-chart-example={JSON.stringify(data)}></lesx-chart>
 </Example>
@@ -57,7 +67,3 @@ export function RequestsChart() {
     chart.data = JSON.parse(chart.getAttribute("data-chart-example")!);
   }
 </script>
-
-<style>
-  lesx-chart { width: 100%; }
-</style>

@@ -1,8 +1,17 @@
 ---
 title: Sparkline
-description: Support status for sparkline in Lesx.
+description: A small trend line without axes, to sit beside a number.
 ---
 
-A sparkline is a small series chart designed to fit beside other content. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated sparkline type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-Use a [Line Chart](/charts/line-chart/) when there is room for labeled axes. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+A sparkline is 48px tall, has no axes and fills its area. `renderer: "svg"` keeps it crisp at this size.
+
+<ChartDocsExample label="Requests over the last 12 hours, rising" data={{ type: "sparkline", renderer: "svg", values: [12, 18, 14, 22, 19, 25, 31, 28, 35, 33, 41, 46] }} />

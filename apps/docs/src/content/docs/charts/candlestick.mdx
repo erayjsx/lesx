@@ -1,8 +1,17 @@
 ---
 title: Candlestick
-description: Support status for candlestick in Lesx.
+description: Show the open, close, low and high of each period.
 ---
 
-Candlestick charts need open, high, low and close values per time period. The current Lesx Chart API accepts one series of category labels and numeric values. It does not expose a dedicated candlestick type.
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
 
-[Line Chart](/charts/line-chart/) can display a series of closing prices. See the [Chart component](/charts/line-chart/) for the available types.
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+Each value is `[open, close, low, high]`. Rising periods use the second theme color and falling ones the fourth; set `colors` to change them.
+
+<ChartDocsExample label="Daily price for one week" data={{ type: "candlestick", labels: ["Mon", "Tue", "Wed", "Thu", "Fri"], series: [{ name: "Price", values: [[20, 34, 10, 38], [34, 35, 30, 50], [35, 31, 28, 40], [31, 38, 30, 42], [38, 44, 36, 48]] }] }} />

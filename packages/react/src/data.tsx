@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChartData, TableOptions } from "@lesx/core";
+import type { ChartData, ChartSelectDetail, TableOptions } from "@lesx/core";
 import "@lesx/web/chart";
 import "@lesx/web/route-progress";
 import "@lesx/web/table";
@@ -10,10 +10,25 @@ import { createElement, useEffect, useRef, type ComponentProps } from "react";
 export function Chart({
   data,
   label = "Chart",
+  onSelect,
   ...props
-}: ComponentProps<"div"> & { data: ChartData; label?: string }) {
+}: Omit<ComponentProps<"div">, "onSelect"> & {
+  data: ChartData;
+  label?: string;
+  /** Called with the point that was clicked. */
+  onSelect?: (detail: ChartSelectDetail) => void;
+}) {
+  const element = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const chart = element.current;
+    if (!chart || !onSelect) return;
+    const listener = (event: Event) => onSelect((event as CustomEvent<ChartSelectDetail>).detail);
+    chart.addEventListener("chart-select", listener);
+    return () => chart.removeEventListener("chart-select", listener);
+  }, [onSelect]);
   return createElement("lesx-chart", {
     ...props,
+    ref: element,
     data,
     role: "img",
     "aria-label": label,
