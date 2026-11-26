@@ -107,6 +107,10 @@
       "types": "./dist/mobile-menu.d.ts",
       "svelte": "./dist/mobile-menu.js"
     },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "svelte": "./dist/sheet.js"
+    },
     "./navigation-menu": {
       "types": "./dist/navigation-menu.d.ts",
       "svelte": "./dist/navigation-menu.js"

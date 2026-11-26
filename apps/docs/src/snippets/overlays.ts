@@ -259,3 +259,36 @@ export const navigationLinks = build(["Nav"], [], (fw) => `<${fw === "web" ? 'na
   <a href="/guides/installation/" aria-current="page">Install</a>
   <a href="/guides/quick-start/">Components</a>
 </${fw === "web" ? "nav" : "Nav"}>`);
+
+// --- Sheet: a bottom sheet. A header holds the title, a footer the actions; the rest is body.
+const sheet = (opts: { snap?: string; resizable?: boolean; blur?: boolean }) => (fw: Framework) => {
+  const snap = !opts.snap ? "" : fw === "web" ? ` snap-points="${opts.snap.replace(/ /g, "")}"` : fw === "vue" ? ` :snap-points="[${opts.snap}]"` : ` snapPoints={[${opts.snap}]}`;
+  const content = fw === "web" ? "" : [opts.resizable ? " resizable" : "", opts.blur ? ' backdrop="blur"' : ""].join("");
+  const body = `<header>
+  ${el(fw, fw === "web" ? "DrawerTitle" : "SheetTitle", "Workspace menu")}
+  ${el(fw, fw === "web" ? "DrawerDescription" : "SheetDescription", "Browse workspace settings.")}
+</header>
+<p>${opts.resizable ? "Drag the handle to resize the panel." : "Swipe down to close the panel."}</p>
+<footer>
+${pad(asButton(fw, fw === "web" ? "DrawerClose" : "SheetClose", "Close sheet", "", 'variant="quiet"'), "  ")}
+</footer>`;
+  if (fw === "web") {
+    return `<ui-drawer side="bottom" modal driver="pointer"${snap}${opts.blur ? ' data-backdrop="blur"' : ""}>
+${pad(asButton(fw, "DrawerTrigger", "Open sheet", "", 'variant="quiet"'), "  ")}
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content hidden>${opts.resizable ? '\n    <ui-drawer-handle><button type="button" aria-label="Resize sheet"></button></ui-drawer-handle>' : ""}
+${pad(body, "    ")}
+  </ui-drawer-content>
+</ui-drawer>`;
+  }
+  return `<Sheet${snap}>
+${pad(asButton(fw, "SheetTrigger", "Open sheet", "", 'variant="quiet"'), "  ")}
+  <SheetContent${content}>
+${pad(body, "    ")}
+  </SheetContent>
+</Sheet>`;
+};
+const sheetNames = ["Button", "Sheet", "SheetClose", "SheetContent", "SheetDescription", "SheetTitle", "SheetTrigger"];
+export const sheetUsage = build(sheetNames, ["sheet"], sheet({ snap: "0.35, 0.6, 0.8", resizable: true }));
+export const sheetCompact = build(sheetNames, ["sheet"], sheet({ snap: "0.35" }));
+export const sheetBlur = build(sheetNames, ["sheet"], sheet({ blur: true }));

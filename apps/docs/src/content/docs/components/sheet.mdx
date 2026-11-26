@@ -6,6 +6,8 @@ description: Open a panel from the bottom of the viewport over a backdrop.
 import Preview from "../../../components/CatalogOverlays.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { sheetUsage, sheetCompact, sheetBlur } from "../../../snippets/overlays";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -23,47 +25,9 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Add buttons inside `lesx-sheet-actions`. They stack and fill the available width. Wrap a button in `ui-drawer-close` to close the sheet.
+Put the title and description in a `header` and buttons in a `footer`; anything else is the body. Pass `resizable` to show a handle that drags the sheet between its `snapPoints`.
 
-```ts
-import "lesx/web/sheet";
-import "lesx/styles";
-```
-
-```html
-<ui-drawer side="bottom" modal="true" driver="pointer" container="body" snap-points="0.35,0.6,0.8">
-  <ui-drawer-trigger>
-    <button type="button" class="lesx-button lesx-button--quiet lesx-button--md">
-      Open sheet
-    </button>
-  </ui-drawer-trigger>
-  <ui-drawer-backdrop
-    class="lesx-sheet-backdrop"
-    hidden="true"
-  ></ui-drawer-backdrop>
-  <ui-drawer-content class="lesx-sheet-panel" hidden="true">
-    <ui-drawer-handle>
-      <button type="button" class="lesx-sheet-handle" aria-label="Resize sheet"></button>
-    </ui-drawer-handle>
-    <div class="lesx-sheet-header">
-      <ui-drawer-title class="lesx-sheet-title">Workspace menu</ui-drawer-title>
-      <ui-drawer-description class="lesx-sheet-description">
-        Browse workspace settings.
-      </ui-drawer-description>
-    </div>
-    <div class="lesx-sheet-body">
-      <p>Drag the handle to resize the panel.</p>
-    </div>
-    <div class="lesx-sheet-actions">
-      <ui-drawer-close>
-        <button type="button" class="lesx-button lesx-button--quiet">
-          Close sheet
-        </button>
-      </ui-drawer-close>
-    </div>
-  </ui-drawer-content>
-</ui-drawer>
-```
+<FwCode code={sheetUsage} />
 
   </ui-tabs-panel>
 </ui-tabs>
@@ -72,13 +36,15 @@ import "lesx/styles";
 
 ### Compact
 
-Opens at 35% of the viewport height with a decorative handle. Use `snap-points="0.35"` and a `lesx-sheet-handle` span.
+Opens at 35% of the viewport height with a decorative handle: one snap point and no `resizable`.
 
 <Preview component="sheet" sheetVariant="compact" />
 
+<FwCode code={sheetCompact} />
+
 ### Expandable
 
-Set `snap-points="0.35,0.6,0.8"` and use `ui-drawer-handle` to open at 35% and expand to 60% or 80%. Drag the sheet, press the handle, or use the arrow keys while the handle is focused.
+Set `snapPoints` to `[0.35, 0.6, 0.8]` and pass `resizable` to open at 35% and expand to 60% or 80%. Drag the sheet, press the handle, or use the arrow keys while the handle is focused.
 
 <Preview component="sheet" sheetVariant="expandable" />
 
@@ -86,15 +52,17 @@ Set `snap-points="0.35,0.6,0.8"` and use `ui-drawer-handle` to open at 35% and e
 
 ### Normal
 
-Use `lesx-sheet-backdrop` to dim the page behind the sheet.
+The default backdrop dims the page behind the sheet.
 
 <Preview component="sheet" sheetBackdrop="normal" />
 
 ### Blur
 
-Add `lesx-sheet-backdrop--blur` to dim and blur the page behind the sheet.
+Set `backdrop="blur"` on the content (`data-backdrop="blur"` on `ui-drawer` in HTML) to dim and blur the page behind the sheet.
 
 <Preview component="sheet" sheetBackdrop="blur" />
+
+<FwCode code={sheetBlur} />
 
 ## Motion
 

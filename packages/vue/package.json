@@ -107,6 +107,10 @@
       "types": "./dist/mobile-menu.d.ts",
       "default": "./dist/mobile-menu.js"
     },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "default": "./dist/sheet.js"
+    },
     "./navigation-menu": {
       "types": "./dist/navigation-menu.d.ts",
       "default": "./dist/navigation-menu.js"
