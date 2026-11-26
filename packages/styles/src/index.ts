@@ -99,3 +99,8 @@ const glyph = (d: string, size = 16) =>
 /** The command menu's built-in chrome, shared by every framework. */
 export const commandSearchIcon = glyph('<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>', 20);
 export const commandFooter = `<span class="lesx-command-hint"><kbd class="lesx-kbd">${glyph('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', 12)}</kbd><kbd class="lesx-kbd">${glyph('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 12)}</kbd> Navigate</span><span class="lesx-command-hint"><kbd class="lesx-kbd">${glyph('<polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/>', 12)}</kbd> Open</span>`;
+
+/** The sidebar's built-in collapse toggle and its icon, shared by every framework. */
+export const sidebarToggleClass = buttonClass({ variant: "quiet" }, "lesx-icon-button lesx-sidebar-toggle");
+export const sidebarToggleIcon = glyph('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>');
+export const sidebarTooltipClass = "lesx-tooltip lesx-sidebar-tooltip";

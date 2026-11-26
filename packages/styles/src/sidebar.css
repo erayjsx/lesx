@@ -66,19 +66,19 @@
   .lesx-sidebar-content::-webkit-scrollbar {
     display: none;
   }
-  /* App layout: sidebar + main. With data-variant="inside" the tinted surface wraps both, and the
+  /* App layout: a sidebar followed by a <main>; their parent becomes the layout, no class needed. With data-variant="inside" the tinted surface wraps both, and the
      main content sits inset in it as a rounded panel (the sidebar blends into the frame). */
-  .lesx-sidebar-layout {
+  :is(.lesx-sidebar-layout, :has(> .lesx-sidebar + main)) {
     display: flex;
     min-height: 100dvh;
     background: var(--lesx-color-background);
   }
-  .lesx-sidebar-main {
+  :is(.lesx-sidebar-main, .lesx-sidebar + main) {
     flex: 1;
     min-width: 0;
     background: var(--lesx-color-background);
   }
-  .lesx-sidebar-layout[data-variant="inside"] {
+  :is(.lesx-sidebar-layout[data-variant="inside"], :has(> .lesx-sidebar[data-variant="inside"] + main)) {
     /* The tinted frame around the content panel. */
     padding: var(--lesx-sidebar-inset, 0.25rem);
     padding-inline-start: 0;
@@ -88,11 +88,11 @@
       color-mix(in srgb, var(--lesx-color-primary) 9%, var(--lesx-color-surface))
     );
   }
-  .lesx-sidebar-layout[data-variant="inside"] > .lesx-sidebar {
+  :is(.lesx-sidebar-layout[data-variant="inside"], :has(> .lesx-sidebar[data-variant="inside"] + main)) > .lesx-sidebar {
     height: auto;
     background: transparent;
   }
-  .lesx-sidebar-layout[data-variant="inside"] > .lesx-sidebar-main {
+  :is(.lesx-sidebar-layout[data-variant="inside"], :has(> .lesx-sidebar[data-variant="inside"] + main)) > :is(.lesx-sidebar-main, .lesx-sidebar + main) {
     border: 1px solid var(--lesx-color-border);
     border-radius: var(--lesx-radius-3xl);
     background: var(--lesx-color-surface);
@@ -106,16 +106,16 @@
   .lesx-sidebar[data-variant="outside"][data-collapsed] {
     width: var(--lesx-sidebar-collapsed-width, 3.5rem);
   }
-  .lesx-sidebar-label {
+  :is(.lesx-sidebar-label, :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a > span) {
     overflow: hidden;
     white-space: nowrap;
     transition: opacity var(--lesx-duration-fast) var(--lesx-ease-standard);
   }
-  .lesx-sidebar[data-collapsed] .lesx-sidebar-label {
+  .lesx-sidebar[data-collapsed] :is(.lesx-sidebar-label, :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a > span) {
     width: 0;
     opacity: 0;
   }
-  .lesx-sidebar-icon {
+  :is(.lesx-sidebar-icon, :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a > svg) {
     display: inline-flex;
     flex: none;
   }
@@ -139,10 +139,10 @@
     rotate: 180deg;
   }
   /* Collapsed links are squares the size of the toggle, centred in the rail. */
-  .lesx-sidebar[data-collapsed] .lesx-sidebar-nav {
+  .lesx-sidebar[data-collapsed] :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) {
     justify-items: center;
   }
-  .lesx-sidebar[data-collapsed] .lesx-sidebar-nav a,
+  .lesx-sidebar[data-collapsed] :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a,
   .lesx-sidebar[data-collapsed] .lesx-sidebar-toggle {
     box-sizing: border-box;
     justify-content: center;
@@ -157,19 +157,20 @@
   }
 
   /* Link names as tooltips, only while collapsed (expanded, the label is already visible). */
-  .lesx-sidebar:not([data-collapsed]) .lesx-sidebar-tooltip {
+  /* The tooltip content is usually portaled out of the sidebar, so also check the page. */
+  :is(.lesx-sidebar:not([data-collapsed]), html:not(:has(.lesx-sidebar[data-collapsed]))) .lesx-sidebar-tooltip {
     display: none !important;
   }
 
   /* Navigation links inside the content. */
-  .lesx-sidebar-nav {
+  :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) {
     display: grid;
     gap: 0.375rem;
   }
-  .lesx-sidebar-nav > ui-tooltip {
+  :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) > ui-tooltip {
     display: contents;
   }
-  .lesx-sidebar-nav a {
+  :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -183,14 +184,15 @@
       background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
       color var(--lesx-duration-fast) var(--lesx-ease-standard);
   }
-  .lesx-sidebar-nav a:hover,
-  .lesx-sidebar-nav a[aria-current="page"] {
+  :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a:hover,
+  :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a[aria-current="page"] {
     background: color-mix(in srgb, var(--lesx-color-foreground) 7%, transparent);
     color: var(--lesx-color-foreground);
   }
   @media (prefers-reduced-motion: reduce) {
     .lesx-sidebar,
     .lesx-sidebar-label,
+    :is(.lesx-sidebar-nav, .lesx-sidebar-content > nav) a > span,
     .lesx-sidebar-toggle svg {
       transition: none;
     }
@@ -211,7 +213,7 @@
     .lesx-sidebar-content {
       overflow: visible;
     }
-    .lesx-sidebar-layout {
+    :is(.lesx-sidebar-layout, :has(> .lesx-sidebar + main)) {
       flex-direction: column;
     }
   }

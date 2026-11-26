@@ -5,6 +5,7 @@ description: A side panel with header, scrollable content and footer.
 
 import Example from "../../../components/Example.astro";
 import SidebarExample from "../../../components/SidebarExample.astro";
+import { sidebarCollapsible } from "../../../snippets/sidebar";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 A full-height, sticky side column. The header and footer stay put; only the content scrolls. Below 42rem it becomes a static block in the page flow.
@@ -23,7 +24,7 @@ import "lesx/styles";
 <Sidebar aria-label="Example navigation"
   header={<strong>Brand</strong>}
   footer={<span>Footer</span>}>
-  <nav className="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -36,7 +37,7 @@ import "lesx/styles";
 <template>
   <Sidebar aria-label="Example navigation">
     <template #header><strong>Brand</strong></template>
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -50,7 +51,7 @@ import "lesx/styles";
 
 <Sidebar aria-label="Example navigation">
   {#snippet header()}<strong>Brand</strong>{/snippet}
-  <nav class="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -59,7 +60,7 @@ import "lesx/styles";
 </Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="normal" aria-label="Example navigation">
   <header class="lesx-sidebar-header"><strong>Brand</strong></header>
   <div class="lesx-sidebar-content">
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -72,7 +73,7 @@ import "lesx/styles";
 
 ## Inside
 
-The tinted surface wraps the whole app: the sidebar blends into it and the page content sits inset as a rounded panel. Put both in a `lesx-sidebar-layout` with `data-variant="inside"` and wrap the page in `lesx-sidebar-main`.
+The tinted surface wraps the whole app: the sidebar blends into it and the page content sits inset as a rounded panel. Put the sidebar and a `<main>` side by side in one parent; that parent becomes the frame.
 
 <Example wide label="Inside sidebar" code={{ react: `import { Sidebar } from "lesx/react";
 import "lesx/styles";
@@ -80,7 +81,7 @@ import "lesx/styles";
 <Sidebar variant="inside" aria-label="Example navigation"
   header={<strong>Brand</strong>}
   footer={<span>Footer</span>}>
-  <nav className="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -93,7 +94,7 @@ import "lesx/styles";
 <template>
   <Sidebar variant="inside" aria-label="Example navigation">
     <template #header><strong>Brand</strong></template>
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -107,7 +108,7 @@ import "lesx/styles";
 
 <Sidebar variant="inside" aria-label="Example navigation">
   {#snippet header()}<strong>Brand</strong>{/snippet}
-  <nav class="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -116,7 +117,7 @@ import "lesx/styles";
 </Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="inside" aria-label="Example navigation">
   <header class="lesx-sidebar-header"><strong>Brand</strong></header>
   <div class="lesx-sidebar-content">
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -137,7 +138,7 @@ import "lesx/styles";
 <Sidebar variant="outside" aria-label="Example navigation"
   header={<strong>Brand</strong>}
   footer={<span>Footer</span>}>
-  <nav className="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -150,7 +151,7 @@ import "lesx/styles";
 <template>
   <Sidebar variant="outside" aria-label="Example navigation">
     <template #header><strong>Brand</strong></template>
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -164,7 +165,7 @@ import "lesx/styles";
 
 <Sidebar variant="outside" aria-label="Example navigation">
   {#snippet header()}<strong>Brand</strong>{/snippet}
-  <nav class="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
     <a href="#settings">Settings</a>
@@ -173,7 +174,7 @@ import "lesx/styles";
 </Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="outside" aria-label="Example navigation">
   <header class="lesx-sidebar-header"><strong>Brand</strong></header>
   <div class="lesx-sidebar-content">
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
       <a href="#settings">Settings</a>
@@ -186,32 +187,9 @@ import "lesx/styles";
 
 ## Collapsible
 
-Set `collapsed` (or `data-collapsed` in HTML) for a narrow, icon-only rail. Wrap each link's text in `lesx-sidebar-label` so it hides, and wrap the link in a Tooltip with `lesx-sidebar-tooltip` on its content: it shows the name beside the icon only while collapsed. Put a toggle in the header that flips your `collapsed` state. The width animates; set `--lesx-sidebar-width` and `--lesx-sidebar-collapsed-width` to change either size. Every example on this page has the toggle.
+Set `collapsed` (or `data-collapsed` in HTML) for a narrow, icon-only rail. Listening for changes (`onCollapsedChange` in React, `v-model:collapsed` in Vue, `bind:collapsed collapsible` in Svelte) adds the toggle to the header. Use `SidebarLink` for each link: it draws the icon and label and shows the label as a tooltip while collapsed. The width animates; set `--lesx-sidebar-width` and `--lesx-sidebar-collapsed-width` to change either size. Every example on this page has the toggle.
 
-<Example wide label="Collapsible sidebar" code={`
-const [collapsed, setCollapsed] = useState(false);
-
-<Sidebar collapsed={collapsed} header={<>
-  <strong>Brand</strong>
-  <IconButton className="lesx-sidebar-toggle" variant="quiet"
-    aria-expanded={!collapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-    onClick={() => setCollapsed(!collapsed)}>
-    <PanelLeft />
-  </IconButton>
-</>}>
-  <nav className="lesx-sidebar-nav">
-    <Tooltip>
-      <TooltipTrigger render={<a href="#overview" />}>
-        <span className="lesx-sidebar-icon"><LayoutDashboard /></span>
-        <span className="lesx-sidebar-label">Overview</span>
-      </TooltipTrigger>
-      <TooltipContent className="lesx-tooltip lesx-sidebar-tooltip" side="right" sideOffset={8}>
-        Overview
-      </TooltipContent>
-    </Tooltip>
-    …
-  </nav>
-</Sidebar>`}>
+<Example wide label="Collapsible sidebar" code={sidebarCollapsible}>
   <SidebarExample collapsed />
 </Example>
 
@@ -225,7 +203,7 @@ import "lesx/styles";
 <Sidebar variant="inside" aria-label="Example navigation"
   header={<div class="custom-header"><Logo /><strong>Brand</strong></div>}
   footer={<div class="custom-footer">Custom footer</div>}>
-  <nav className="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
   </nav>
@@ -237,7 +215,7 @@ import "lesx/styles";
 <template>
   <Sidebar variant="inside" aria-label="Example navigation">
     <template #header><div class="custom-header"><Logo /><strong>Brand</strong></div></template>
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
     </nav>
@@ -250,7 +228,7 @@ import "lesx/styles";
 
 <Sidebar variant="inside" aria-label="Example navigation">
   {#snippet header()}<div class="custom-header"><Logo /><strong>Brand</strong></div>{/snippet}
-  <nav class="lesx-sidebar-nav">
+  <nav>
     <a href="#overview">Overview</a>
     <a href="#components">Components</a>
   </nav>
@@ -258,7 +236,7 @@ import "lesx/styles";
 </Sidebar>`, web: `<aside class="lesx-sidebar" data-variant="inside" aria-label="Example navigation">
   <header class="lesx-sidebar-header"><div class="custom-header"><Logo /><strong>Brand</strong></div></header>
   <div class="lesx-sidebar-content">
-    <nav class="lesx-sidebar-nav">
+    <nav>
       <a href="#overview">Overview</a>
       <a href="#components">Components</a>
     </nav>
@@ -277,16 +255,14 @@ import "lesx/styles";
 | `aria-label` | `string` | `"Sidebar"` |
 | `header` | slot (React: `ReactNode`, Svelte: snippet) | |
 | `footer` | slot (React: `ReactNode`, Svelte: snippet) | |
+| `onCollapsedChange` | React: adds the toggle; `v-model:collapsed` in Vue, `collapsible` + `bind:collapsed` in Svelte | |
 
-| Class | Part |
-| --- | --- |
-| `lesx-sidebar` | The panel (`data-variant`) |
-| `lesx-sidebar-header` | Fixed top area |
-| `lesx-sidebar-content` | Scrollable middle |
-| `lesx-sidebar-footer` | Fixed bottom area |
-| `lesx-sidebar-nav` | Navigation links; `aria-current="page"` marks the active one |
-| `lesx-sidebar-toggle` | The collapse button (its icon flips when collapsed) |
-| `lesx-sidebar-icon`, `lesx-sidebar-label` | A link's icon and its text (hidden when collapsed) |
-| `lesx-sidebar-tooltip` | On a TooltipContent: the link name, shown only while collapsed |
-| `lesx-sidebar-layout` | Optional app shell around the sidebar and `lesx-sidebar-main` (`data-variant` matches the sidebar) |
-| `lesx-sidebar-main` | The page content next to the sidebar |
+### SidebarLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `href` | `string` | |
+| `label` | `string`, the text and the collapsed tooltip | |
+| `icon` | React: `ReactNode`; Vue: `#icon` slot; Svelte: `icon` snippet | |
+
+In plain HTML, which has no components, the sidebar parts keep their classes: `lesx-sidebar` (with `data-variant` and `data-collapsed`), `lesx-sidebar-header`, `lesx-sidebar-content` and `lesx-sidebar-footer`.

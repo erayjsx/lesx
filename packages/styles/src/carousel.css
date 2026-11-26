@@ -297,3 +297,14 @@
     }
   }
 }
+
+/* An image as the whole slide gets the slide's shape. */
+@layer lesx.components {
+  :is(.lesx-carousel-item, [data-slot="carousel-item"]) > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--lesx-radius-4xl);
+  }
+}
