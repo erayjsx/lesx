@@ -1,13 +1,13 @@
 import type { ChartData, ChartSeries } from "@lesx/core";
 import { BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart } from "echarts/charts";
-import { DatasetComponent, GridComponent, LegendComponent, RadarComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
+import { DataZoomComponent, DatasetComponent, GridComponent, LegendComponent, MarkLineComponent, RadarComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import { graphic, init as initChart, use, type EChartsCoreOption } from "echarts/core";
 import { CanvasRenderer, SVGRenderer } from "echarts/renderers";
 
 // Loaded on demand by <lesx-chart>, so ECharts stays out of the page until a chart is on screen.
 use([
   BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart,
-  DatasetComponent, GridComponent, LegendComponent, RadarComponent, TooltipComponent, VisualMapComponent,
+  DataZoomComponent, DatasetComponent, GridComponent, LegendComponent, MarkLineComponent, RadarComponent, TooltipComponent, VisualMapComponent,
   CanvasRenderer, SVGRenderer,
 ]);
 
@@ -44,7 +44,8 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
     ...(data.colors?.length ? [] : [token("primary") || "#7862dc", "#18a889", "#e49a3a", "#d96c83", "#5e9fe8", "#8a7cf0"]),
   ];
   const text = { color: token("muted"), fontFamily: style.fontFamily };
-  const format = data.format;
+  const numbers = data.numberFormat ? new Intl.NumberFormat(undefined, data.numberFormat) : undefined;
+  const format = data.format ?? (numbers ? (v: number) => numbers.format(v) : undefined);
   const sparkline = data.type === "sparkline";
   const axes = data.axes ?? !sparkline;
   const multi = all.length > 1;
@@ -132,7 +133,27 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
   }
 
   // --- Charts on a grid.
-  const grid = sparkline ? { top: 2, right: 2, bottom: 2, left: 2 } : { top: legendPlace === "top" ? 36 : 12, right: 12, bottom: legendPlace === "bottom" ? 36 : 12, left: 12, outerBoundsMode: "same" };
+  const slider = data.zoom === true || data.zoom === "slider";
+  const grid = sparkline ? { top: 2, right: 2, bottom: 2, left: 2 } : { top: legendPlace === "top" ? 36 : 12, right: 12, bottom: (legendPlace === "bottom" ? 36 : 12) + (slider ? 40 : 0), left: 12, outerBoundsMode: "same" };
+  // Range zoom on the category axis: a handle bar under the chart and/or wheel and drag inside it.
+  const dataZoom = !data.zoom ? undefined : [
+    ...(data.zoom === true || data.zoom === "inside" ? [{ type: "inside", filterMode: "filter" }] : []),
+    ...(slider ? [{
+      type: "slider", height: 22, bottom: legendPlace === "bottom" ? 30 : 6, borderColor: "transparent",
+      backgroundColor: token("border") ? `color-mix(in srgb, ${token("border")} 40%, transparent)` : undefined,
+      fillerColor: `color-mix(in srgb, ${palette[0]} 14%, transparent)`, handleSize: "110%",
+      handleStyle: { color: token("surface"), borderColor: token("control") }, moveHandleSize: 0,
+      dataBackground: { lineStyle: { color: token("control") }, areaStyle: { color: token("border") } },
+      selectedDataBackground: { lineStyle: { color: palette[0] }, areaStyle: { color: palette[0], opacity: 0.2 } },
+      textStyle: text, brushSelect: false,
+    }] : []),
+  ];
+  // Reference lines (a target, a limit) ride on the first series.
+  const markLine = data.reference?.length ? {
+    silent: true, symbol: "none",
+    label: { position: "insideEndTop", ...text, formatter: (p: { name?: string; value?: number }) => p.name || (format ? format(Number(p.value)) : String(p.value)) },
+    data: data.reference.map((r) => ({ name: r.label ?? "", yAxis: r.value, lineStyle: { color: r.color ?? token("control"), type: "dashed", width: 1.5 } })),
+  } : undefined;
   const splitLine = { show: axes, lineStyle: { color: token("border"), type: "dashed" } };
   const valueAxis = { type: "value", show: axes, min: data.min, max: data.max, scale: data.min === undefined && data.type === "candlestick", axisLabel: { ...text, formatter: format }, splitLine };
 
@@ -188,6 +209,7 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
     return merge({
       ...base,
       grid,
+      dataZoom,
       xAxis: { ...categoryAxis, boundaryGap: true },
       yAxis: valueAxis,
       series: [{ type: "candlestick", name: all[0]?.name, data: all[0]?.values, itemStyle: { color: up, color0: down, borderColor: up, borderColor0: down } }],
@@ -197,6 +219,7 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
   return merge({
     ...base,
     grid,
+    dataZoom: horizontal ? undefined : dataZoom,
     xAxis: horizontal ? valueAxis : categoryAxis,
     yAxis: horizontal ? { ...categoryAxis, inverse: true } : valueAxis,
     series: all.map((s, i) => {
@@ -207,13 +230,14 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
         const round = data.stacked && i < all.length - 1 ? 0 : 5;
         return {
           type: "bar", name: s.name, data: s.values, stack: data.stacked ? "total" : undefined,
-          large: big, barMaxWidth: 36,
+          large: big, barMaxWidth: 36, markLine: i === 0 ? markLine : undefined,
+          label: data.showValues ? { show: true, position: data.stacked ? "inside" : horizontal ? "right" : "top", ...text, fontSize: 11, formatter: format ? (p: { value: number }) => format(Number(p.value)) : undefined } : undefined,
           itemStyle: { color: c, borderRadius: horizontal ? [0, round, round, 0] : [round, round, 0, 0] },
         };
       }
       return {
         type: "line", name: s.name, data: s.values, stack: data.stacked ? "total" : undefined,
-        smooth: data.smooth ?? true,
+        smooth: data.smooth ?? true, markLine: i === 0 ? markLine : undefined,
         showSymbol: kind === "line" && !sparkline && !big && s.values.length <= 24,
         symbolSize: 6,
         sampling: big ? "lttb" : undefined,

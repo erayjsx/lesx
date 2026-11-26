@@ -16,7 +16,7 @@ export const buttonDefaults = {
   variant: "primary",
   size: "md",
 } as const satisfies Required<ButtonAppearance>;
-export type { ChartData, ChartSelectDetail, ChartSeries, ChartType } from "./chart.js";
+export type { ChartData, ChartFilter, ChartFilterDetail, ChartSelectDetail, ChartSeries, ChartType } from "./chart.js";
 export type { BadgeOptions, BadgeSize, BadgeTone, BadgeVariant, SidebarVariant, SkeletonAnimation, SkeletonOptions, SkeletonVariant, TableOptions } from "./layout.js";
 export { skeletonStyle } from "./layout.js";
 

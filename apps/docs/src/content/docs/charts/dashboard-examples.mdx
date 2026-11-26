@@ -1,0 +1,127 @@
+---
+title: Dashboard Examples
+description: Charts as they appear in real products, with headers, range filters, zoom and reference lines.
+---
+
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import { days, revenue, channels, hours, latency, sum, money, change } from "../../../charts-data";
+
+These are complete charts from a product dashboard. Each one uses the chart's own header and toolbar: a title, a headline figure with its change, range filters, zoom and reference lines. Try the filters and drag inside the charts.
+
+## Revenue
+
+An area chart with a dashed daily target. The range filters keep the last 7, 30 or 90 days, and each one brings its own total and change against the period before it. Wheel or drag inside the chart to zoom further. Values read as dollars through `numberFormat`.
+
+<ChartDocsExample
+  label="Daily revenue over the last 90 days, with a $1,800 target"
+  vars={{ labels: "days", values: "revenue" }}
+  data={{
+    type: "area",
+    title: "Revenue",
+    description: "Gross daily revenue",
+    labels: days,
+    values: revenue,
+    numberFormat: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+    filters: [
+      { label: "7D", last: 7, value: money(sum(revenue.slice(-7))), change: change(revenue, 7) },
+      { label: "30D", last: 30, value: money(sum(revenue.slice(-30))), change: change(revenue, 30) },
+      { label: "90D", value: money(sum(revenue)) },
+    ],
+    filter: 1,
+    reference: [{ value: 1800, label: "Target" }],
+    zoom: "inside",
+    height: 260,
+  }}
+/>
+
+## Traffic by channel
+
+Stacked bars with one series per channel. Click a name in the legend to hide or show that channel; the filters change the range.
+
+<ChartDocsExample
+  label="Daily sessions by channel: search, direct, social and email"
+  vars={{ labels: "days", "series.0.values": "channels.search", "series.1.values": "channels.direct", "series.2.values": "channels.social", "series.3.values": "channels.email" }}
+  data={{
+    type: "bar",
+    stacked: true,
+    title: "Sessions",
+    description: "By acquisition channel",
+    labels: days,
+    series: [
+      { name: "Search", values: channels.search },
+      { name: "Direct", values: channels.direct },
+      { name: "Social", values: channels.social },
+      { name: "Email", values: channels.email },
+    ],
+    numberFormat: { notation: "compact" },
+    filters: [
+      { label: "14D", last: 14, value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]).slice(-14)).toLocaleString("en"), change: change(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]), 14) },
+      { label: "30D", last: 30, value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]).slice(-30)).toLocaleString("en"), change: change(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]), 30) },
+      { label: "90D", value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i])).toLocaleString("en") },
+    ],
+    filter: 0,
+    legend: "top",
+    height: 300,
+  }}
+/>
+
+## API latency
+
+Two percentiles over 48 hours against a 300 ms objective. The slider under the chart picks a time window; the p95 spike at 07:00 stands out above the line.
+
+<ChartDocsExample
+  label="API latency over 48 hours: p50 around 100 ms, p95 around 210 ms with a spike above the 300 ms objective"
+  vars={{ labels: "hours", "series.0.values": "latency.p50", "series.1.values": "latency.p95" }}
+  data={{
+    type: "line",
+    title: "API latency",
+    description: "Last 48 hours, all regions",
+    value: `${latency.p95.at(-1)} ms p95`,
+    labels: hours,
+    series: [{ name: "p50", values: latency.p50 }, { name: "p95", values: latency.p95 }],
+    reference: [{ value: 300, label: "SLO 300 ms", color: "#d96c83" }],
+    numberFormat: { style: "unit", unit: "millisecond", unitDisplay: "narrow" },
+    zoom: "slider",
+    legend: "top",
+    height: 280,
+  }}
+/>
+
+## Plan mix
+
+A donut with the paying accounts as the headline.
+
+<ChartDocsExample
+  label="Paying accounts by plan: Starter 1,240, Pro 860, Team 410, Enterprise 95"
+  data={{
+    type: "donut",
+    title: "Accounts by plan",
+    value: "2,605",
+    change: 4.2,
+    labels: ["Starter", "Pro", "Team", "Enterprise"],
+    values: [1240, 860, 410, 95],
+    height: 260,
+  }}
+/>
+
+## Signup funnel
+
+Horizontal bars with their values printed, so the drop between steps reads at a glance.
+
+<ChartDocsExample
+  label="Signup funnel: 12,400 visits, 3,100 started, 1,450 verified, 610 subscribed"
+  data={{
+    type: "horizontal-bar",
+    title: "Signup funnel",
+    description: "Last 30 days",
+    labels: ["Visited pricing", "Started signup", "Verified email", "Subscribed"],
+    values: [12400, 3100, 1450, 610],
+    showValues: true,
+    numberFormat: { notation: "compact" },
+    height: 220,
+  }}
+/>
+
+## Inside your own layout
+
+The header and filters are optional: leave out `title`, `value` and `filters` and the chart is only the plot, ready to sit in your own card. In React, `onFilterChange` tells you which range was chosen, for example to load that range from your API; in Vue listen to `@chart-filter`, in Svelte `onchart-filter`, and in HTML the `chart-filter` event.

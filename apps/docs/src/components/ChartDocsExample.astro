@@ -3,6 +3,11 @@ import type { ChartData } from "lesx/core";
 import Example from "./Example.astro";
 
 interface Props {
+  /**
+   * In the code sample, show these fields as variable names instead of their (long) arrays,
+   * e.g. { labels: "days", values: "revenue" } or { "series.0.values": "channels.search" }.
+   */
+  vars?: Record<string, string>;
   /** Shorthand for the classic single-series examples. */
   type?: ChartData["type"];
   data?: ChartData;
@@ -12,14 +17,38 @@ interface Props {
 const props = Astro.props;
 const data: ChartData = props.data ?? { type: props.type!, labels: ["April", "May", "June", "July"], values: [32, 70, 54, 128] };
 const label = props.label ?? "Requests by month: April 32, May 70, June 54, July 128";
-// Short arrays stay on one line so the samples read like data, not a wall of numbers.
-const source = JSON.stringify(data, null, 2).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (_, inner: string) => `[${inner.replace(/\s*\n\s*/g, " ")}]`);
+// Swap long arrays for the variable names given in `vars`, so the sample reads like app code.
+const shown = structuredClone(data) as Record<string, any>;
+for (const [path, name] of Object.entries(props.vars ?? {})) {
+  const keys = path.split(".");
+  const last = keys.pop()!;
+  const parent = keys.reduce((o, k) => o[k], shown);
+  parent[last] = `@@${name}@@`;
+}
+// Print the data as a JS literal, like app code: bare keys, and short objects and arrays on one line.
+function literal(value: unknown, pad = ""): string {
+  if (typeof value === "string") return value.startsWith("@@") ? value.slice(2, -2) : JSON.stringify(value);
+  if (typeof value !== "object" || value === null) return String(value);
+  const inner = pad + "  ";
+  const key = (k: string) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
+  const parts = Array.isArray(value)
+    ? value.map((v) => literal(v, inner))
+    : Object.entries(value).map(([k, v]) => `${key(k)}: ${literal(v, inner)}`);
+  const [open, close] = Array.isArray(value) ? ["[", "]"] : ["{ ", " }"];
+  const flat = Array.isArray(value) ? `[${parts.join(", ")}]` : `{ ${parts.join(", ")} }`;
+  if (!parts.length) return Array.isArray(value) ? "[]" : "{}";
+  if (flat.length <= 72 && !flat.includes("\n")) return flat;
+  return `${open.trim()}\n${parts.map((p) => inner + p).join(",\n")},\n${pad}${close.trim()}`;
+}
+const source = literal(shown);
 const indent = (text: string, by: string) => text.replace(/\n/g, `\n${by}`);
+const names = [...new Set(Object.values(props.vars ?? {}).map((v) => v.split(".")[0]))];
+const note = names.length ? `\n// ${names.map((n) => `\`${n}\``).join(", ")}: your data, e.g. from an API.` : "";
 ---
 
 <Example label={label} wide code={{
   react: `import { Chart } from "lesx/react";
-import "lesx/styles";
+import "lesx/styles";${note}
 
 export function MyChart() {
   return (
@@ -31,7 +60,7 @@ export function MyChart() {
 }`,
   vue: `<script setup lang="ts">
 import { Chart } from "lesx/vue";
-import "lesx/styles";
+import "lesx/styles";${note}
 
 const data = ${source};
 </script>
@@ -41,7 +70,7 @@ const data = ${source};
 </template>`,
   svelte: `<script lang="ts">
   import { Chart } from "lesx/svelte";
-  import "lesx/styles";
+  import "lesx/styles";${indent(note, "  ")}
 
   const data = ${indent(source, "  ")};
 </script>
@@ -49,7 +78,7 @@ const data = ${source};
 <Chart label="${label}" {data} />`,
   web: `<script type="module">
   import "lesx/web/chart";
-  import "lesx/styles";
+  import "lesx/styles";${indent(note, "  ")}
 
   document.querySelector("lesx-chart").data = ${indent(source, "  ")};
 </script>

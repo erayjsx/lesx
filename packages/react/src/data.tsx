@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChartData, ChartSelectDetail, TableOptions } from "@lesx/core";
+import type { ChartData, ChartFilterDetail, ChartSelectDetail, TableOptions } from "@lesx/core";
 import "@lesx/web/chart";
 import "@lesx/web/route-progress";
 import "@lesx/web/table";
@@ -11,21 +11,29 @@ export function Chart({
   data,
   label = "Chart",
   onSelect,
+  onFilterChange,
   ...props
 }: Omit<ComponentProps<"div">, "onSelect"> & {
   data: ChartData;
   label?: string;
   /** Called with the point that was clicked. */
   onSelect?: (detail: ChartSelectDetail) => void;
+  /** Called when a range filter in the toolbar is chosen. */
+  onFilterChange?: (detail: ChartFilterDetail) => void;
 }) {
   const element = useRef<HTMLElement>(null);
   useEffect(() => {
     const chart = element.current;
-    if (!chart || !onSelect) return;
-    const listener = (event: Event) => onSelect((event as CustomEvent<ChartSelectDetail>).detail);
-    chart.addEventListener("chart-select", listener);
-    return () => chart.removeEventListener("chart-select", listener);
-  }, [onSelect]);
+    if (!chart) return;
+    const select = (event: Event) => onSelect?.((event as CustomEvent<ChartSelectDetail>).detail);
+    const filter = (event: Event) => onFilterChange?.((event as CustomEvent<ChartFilterDetail>).detail);
+    chart.addEventListener("chart-select", select);
+    chart.addEventListener("chart-filter", filter);
+    return () => {
+      chart.removeEventListener("chart-select", select);
+      chart.removeEventListener("chart-filter", filter);
+    };
+  }, [onSelect, onFilterChange]);
   return createElement("lesx-chart", {
     ...props,
     ref: element,

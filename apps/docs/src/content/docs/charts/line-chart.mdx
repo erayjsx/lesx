@@ -50,11 +50,19 @@ Give a series `type: "bar"` or `"line"` to combine them on one axis.
 | `axes` | `boolean` | `true` |
 | `min`, `max` | `number` | automatic |
 | `format` | `(value: number) => string` | |
+| `numberFormat` | `Intl.NumberFormatOptions`, like `{ style: "currency", currency: "USD" }` | |
+| `title`, `description` | `string`, the chart's header | |
+| `value`, `change` | headline figure and its change in percent | |
+| `filters` | `{ label, last?, value?, change? }[]`, range buttons in the toolbar | |
+| `filter` | index of the filter chosen at first | last one |
+| `zoom` | `boolean \| "slider" \| "inside"` | `false` |
+| `reference` | `{ value, label?, color? }[]`, dashed lines | |
+| `showValues` | `boolean`, values printed on bars | `false` |
 | `animation` | `boolean` | `true` (off for reduced motion) |
 | `renderer` | `"canvas" \| "svg"` | `"canvas"` |
 | `options` | ECharts options, merged over the generated ones | |
 
-Colors come from the theme and follow light and dark mode. Clicking a point fires `chart-select` with its series, name, value and index (`onSelect` in React).
+Colors come from the theme and follow light and dark mode. Clicking a point fires `chart-select` with its series, name, value and index (`onSelect` in React); choosing a range filter fires `chart-filter` (`onFilterChange`). Clicking a legend entry hides or shows its series. See [Dashboard Examples](/charts/dashboard-examples/) for all of it together.
 
 ## Performance
 
