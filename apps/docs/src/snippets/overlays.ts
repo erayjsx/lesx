@@ -15,7 +15,7 @@ export function asButton(fw: Framework, part: string, text: string, attrs = "", 
     case "svelte": return `<${part}${a}>\n  {#snippet render({ props })}<Button {...props}${b}>${text}</Button>{/snippet}\n</${part}>`;
     case "web": {
       // Inside a part, the native button carries the look through data-variant.
-      const data = (button || 'variant="primary"').replace(/variant=/, "data-variant=").replace(/size=/, "data-size=");
+      const data = (/variant=/.test(button) ? button : `variant="primary" ${button}`.trim()).replace(/variant=/, "data-variant=").replace(/size=/, "data-size=");
       return `<${web}${a}><button type="button" ${data}>${text}</button></${web}>`;
     }
   }
@@ -185,3 +185,77 @@ export const toastPersistent = toastOnly(`toast({
   duration: Infinity,
   action: { label: "Restart", onAction: restart },
 })`);
+
+// --- Dropdown: a menu-styled panel for custom content. An hr separates, a footer holds actions.
+const dropdownNames = ["Button", "Dropdown", "DropdownClose", "DropdownContent", "DropdownDescription", "DropdownTitle", "DropdownTrigger", "Input"];
+const dropdown = (trigger: string, inner: (fw: Framework) => string, actions: [string, string][]) => (fw: Framework) => {
+  const content = fw === "web" ? 'ui-popover-content side-offset="6" hidden' : fw === "vue" ? 'DropdownContent :side-offset="6"' : "DropdownContent sideOffset={6}";
+  const btn = (t: string, v: string) => fw === "web" ? asButton(fw, "PopoverClose", t, "", v) : asButton(fw, "DropdownClose", t, "", v);
+  const foot = `<footer>\n${pad(actions.map(([t, v]) => btn(t, v)).join("\n"), "  ")}\n</footer>`;
+  const trig = fw === "web" ? asButton(fw, "PopoverTrigger", trigger, "", 'variant="quiet"') : asButton(fw, "DropdownTrigger", trigger, "", 'variant="quiet"');
+  return `<${fw === "web" ? "ui-popover" : "Dropdown"}>
+${pad(trig, "  ")}
+  <${content}>
+${pad(inner(fw) + "\n" + foot, "    ")}
+  </${content.split(" ")[0]}>
+</${fw === "web" ? "ui-popover" : "Dropdown"}>`.replace(/<(\/?)Dropdown(Title|Description)>/g, (m, s, n) => (fw === "web" ? `<${s}ui-popover-${n.toLowerCase()}>` : m));
+};
+export const dropdownUsage = build(dropdownNames, ["dropdown"], dropdown("Account",
+  () => `<DropdownTitle>Ada Lovelace</DropdownTitle>\n<DropdownDescription>ada@example.com · Pro plan</DropdownDescription>\n<hr />`,
+  [["Sign out", 'variant="quiet" size="sm"'], ["Upgrade", 'size="sm"']]));
+export const dropdownForm = build(dropdownNames, ["dropdown", "input"], dropdown("Share",
+  (fw) => `<DropdownTitle>Share this page</DropdownTitle>\n<DropdownDescription>Anyone with the link can view it.</DropdownDescription>\n${
+    fw === "web" ? '<ui-input><input readonly value="https://lesx.dev/p/8f2a" aria-label="Page link" /></ui-input>'
+    : fw === "vue" ? '<Input readonly model-value="https://lesx.dev/p/8f2a" aria-label="Page link" />'
+    : fw === "svelte" ? '<Input readonly value="https://lesx.dev/p/8f2a" aria-label="Page link" />'
+    : '<Input readOnly defaultValue="https://lesx.dev/p/8f2a" aria-label="Page link" />'}`,
+  [["Cancel", 'variant="quiet" size="sm"'], ["Copy link", 'size="sm"']]));
+
+// --- ContextMenu: a Menu opened from any area with right-click, long-press or Shift+F10.
+const contextItems = (fw: Framework) => {
+  const item = (v: string, t: string) => el(fw, "MenuItem", t, `value="${v}"`);
+  const sep = fw === "web" ? "<ui-menu-separator></ui-menu-separator>" : "<MenuSeparator />";
+  return [item("copy", "Copy"), item("paste", "Paste"), item("rename", "Rename"), sep, item("delete", "Delete")].join("\n");
+};
+export const contextMenu = build(["ContextMenu", "MenuContent", "MenuContextTrigger", "MenuItem", "MenuSeparator"], ["context-menu"], (fw) => {
+  const on = fw === "vue" ? ' @action="run"' : fw === "web" ? "" : " onAction={run}";
+  const root = fw === "web" ? "ui-menu" : "ContextMenu";
+  const trigger = fw === "web" ? '<ui-menu-context-trigger tabindex="0">' : "<MenuContextTrigger>";
+  return `<${root}${on}>
+  ${trigger}
+    <!-- any area: a canvas, a file list, a card -->
+  </${fw === "web" ? "ui-menu-context-trigger" : "MenuContextTrigger"}>
+  <${fw === "web" ? "ui-menu-content hidden" : "MenuContent"}>
+${pad(contextItems(fw), "    ")}
+  </${fw === "web" ? "ui-menu-content" : "MenuContent"}>
+</${root}>${fw === "web" ? `\n\n<script type="module">\n  document.querySelector("ui-menu").addEventListener("action", (event) => run(event.detail));\n</script>` : ""}`;
+});
+
+// --- NavigationMenu: triggers that open panels of links.
+export const navigationMenu = build(["NavigationMenu", "NavigationMenuContent", "NavigationMenuItem", "NavigationMenuLink", "NavigationMenuList", "NavigationMenuTrigger"], ["navigation-menu"], (fw) => {
+  const t = (p: string) => tag(fw, p);
+  const chevron = fw === "react" ? "<ChevronDown aria-hidden />" : fw === "web" ? "<!-- chevron-down svg -->" : '<ChevronDown aria-hidden="true" />';
+  const trigger = fw === "web" ? `<ui-navigation-menu-trigger><button type="button">Guides <span aria-hidden="true">${chevron}</span></button></ui-navigation-menu-trigger>` : `<NavigationMenuTrigger>Guides <span>${chevron}</span></NavigationMenuTrigger>`;
+  const link = (href: string, label: string, hint: string) => fw === "web"
+    ? `<li><ui-navigation-menu-link><a href="${href}">${label}<small>${hint}</small></a></ui-navigation-menu-link></li>`
+    : `<li><NavigationMenuLink href="${href}">${label}<small>${hint}</small></NavigationMenuLink></li>`;
+  const content = fw === "web" ? 'ui-navigation-menu-content align="start" side-offset="6" hidden' : fw === "vue" ? 'NavigationMenuContent align="start" :side-offset="6"' : "NavigationMenuContent align=\"start\" sideOffset={6}";
+  return `<${t("NavigationMenu")} aria-label="Documentation">
+  <${t("NavigationMenuList")}>
+    <${t("NavigationMenuItem")} value="guides">
+      ${trigger}
+      <${content}>
+        <ul>
+          ${link("/guides/installation/", "Install Lesx", "Choose a package manager")}
+          ${link("/customization/theming/", "Theming", "Customize the design tokens")}
+        </ul>
+      </${t("NavigationMenuContent")}>
+    </${t("NavigationMenuItem")}>
+  </${t("NavigationMenuList")}>
+</${t("NavigationMenu")}>`;
+}, { react: 'import { ChevronDown } from "lucide-react";', vue: 'import { ChevronDown } from "lucide-vue-next";', svelte: 'import { ChevronDown } from "@lucide/svelte";' });
+
+export const navigationLinks = build(["Nav"], [], (fw) => `<${fw === "web" ? 'nav class="lesx-navigation-menu"' : "Nav"} aria-label="Documentation">
+  <a href="/guides/installation/" aria-current="page">Install</a>
+  <a href="/guides/quick-start/">Components</a>
+</${fw === "web" ? "nav" : "Nav"}>`);

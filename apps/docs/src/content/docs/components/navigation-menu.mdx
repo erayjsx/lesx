@@ -5,6 +5,7 @@ description: Organize website links into keyboard accessible panels.
 
 import Example from "../../../components/Example.astro";
 import NavigationMenuExample from "../../../components/NavigationMenuExample.astro";
+import { navigationMenu, navigationLinks } from "../../../snippets/overlays";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -15,33 +16,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Give the menu an accessible name. Each item pairs a trigger button with a panel of navigation links. Hover or press a trigger to open its panel. Use the arrow keys to move between triggers and Escape to close the panel.
 
-<Example label="Grouped navigation" lang="html" code={`
-<script type="module">
-  import "lesx/web/navigation-menu";
-  import "lesx/styles";
-</script>
-
-<ui-navigation-menu aria-label="Documentation">
-  <ui-navigation-menu-list>
-    <ui-navigation-menu-item value="guides">
-      <ui-navigation-menu-trigger>
-        <button type="button">Guides</button>
-      </ui-navigation-menu-trigger>
-      <ui-navigation-menu-content align="start" side-offset="6" hidden>
-        <ul>
-          <li>
-            <ui-navigation-menu-link>
-              <a href="/guides/installation/">
-                Install Lesx
-                <small>Choose a package manager</small>
-              </a>
-            </ui-navigation-menu-link>
-          </li>
-        </ul>
-      </ui-navigation-menu-content>
-    </ui-navigation-menu-item>
-  </ui-navigation-menu-list>
-</ui-navigation-menu>`}>
+<Example label="Grouped navigation" code={navigationMenu}>
   <NavigationMenuExample />
 </Example>
 
@@ -51,11 +26,7 @@ Give the menu an accessible name. Each item pairs a trigger button with a panel 
 
 Use a plain navigation landmark when every link can be shown in the row. Set `aria-current="page"` on the link for the current page.
 
-<Example label="Direct navigation links" lang="html" code={`
-<nav class="lesx-navigation-menu" aria-label="Documentation">
-  <a href="/guides/installation/">Install</a>
-  <a href="/guides/quick-start/">Components</a>
-</nav>`}>
+<Example label="Direct navigation links" code={navigationLinks}>
   <nav class="lesx-navigation-menu" aria-label="Documentation links">
     <a href="/guides/installation/">Install</a>
     <a href="/guides/quick-start/">Components</a>

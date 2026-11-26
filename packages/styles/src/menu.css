@@ -34,7 +34,7 @@
     color: var(--lesx-color-muted);
   }
   :is(.lesx-menu-content, [data-slot="menu-content"]),
-  :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"])) {
+  :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header))) {
     z-index: 20;
     min-width: 11rem;
     padding: 0.3rem;
@@ -53,24 +53,24 @@
       opacity var(--lesx-duration-motion) var(--lesx-ease-standard),
       scale var(--lesx-duration-motion) var(--lesx-ease-standard);
   }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="top"], [data-side="bottom"]) {
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="top"], [data-side="bottom"]) {
     --lesx-origin-x: calc(var(--anchor-width, 0px) / 2);
   }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="top"], [data-side="bottom"])[data-align="center"] { --lesx-origin-x: center; }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="top"], [data-side="bottom"])[data-align="end"] {
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="top"], [data-side="bottom"])[data-align="center"] { --lesx-origin-x: center; }
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="top"], [data-side="bottom"])[data-align="end"] {
     --lesx-origin-x: calc(100% - var(--anchor-width, 0px) / 2);
   }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"])))[data-side="top"] { --lesx-origin-y: bottom; }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="left"], [data-side="right"]) {
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header))))[data-side="top"] { --lesx-origin-y: bottom; }
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="left"], [data-side="right"]) {
     --lesx-origin-y: calc(var(--anchor-height, 0px) / 2);
   }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="left"], [data-side="right"])[data-align="center"] { --lesx-origin-y: center; }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-side="left"], [data-side="right"])[data-align="end"] {
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="left"], [data-side="right"])[data-align="center"] { --lesx-origin-y: center; }
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-side="left"], [data-side="right"])[data-align="end"] {
     --lesx-origin-y: calc(100% - var(--anchor-height, 0px) / 2);
   }
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"])))[data-side="left"] { --lesx-origin-x: right; }
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header))))[data-side="left"] { --lesx-origin-x: right; }
 
-  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"]))):is([data-starting-style], [data-ending-style]) {
+  :is(:is(.lesx-menu-content, [data-slot="menu-content"]), :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header)))):is([data-starting-style], [data-ending-style]) {
     opacity: 0;
     scale: 0.25;
   }
@@ -121,7 +121,7 @@
   @media (prefers-reduced-motion: reduce) {
     .lesx-menu-chevron,
     :is(.lesx-menu-content, [data-slot="menu-content"]),
-    :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"])) {
+    :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header))) {
       transition-duration: 0ms;
     }
   }

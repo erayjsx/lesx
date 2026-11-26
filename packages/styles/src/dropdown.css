@@ -2,7 +2,7 @@
 
 /* Dropdown shares the menu surface (see menu.css); it only adds room for custom content. */
 @layer lesx.components {
-  :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"])) {
+  :is(.lesx-dropdown-content, [data-slot="popover-content"]:not([class*="lesx-"], :has(> header))) {
     min-width: 14rem;
     max-width: min(22rem, calc(100vw - 2rem));
     padding: 0.75rem;

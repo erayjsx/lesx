@@ -5,6 +5,7 @@ description: A popup that looks like Menu but holds any content.
 
 import Example from "../../../components/Example.astro";
 import DropdownExample from "../../../components/DropdownExample.astro";
+import { dropdownUsage, dropdownForm } from "../../../snippets/overlays";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Dropdown uses the same surface and motion as [Menu](/components/menu/). Use Menu for a list of actions, and Dropdown when the popup holds custom content such as a profile card or a small form. Focus stays inside the content, so inputs and buttons work normally.
@@ -15,66 +16,26 @@ Dropdown uses the same surface and motion as [Menu](/components/menu/). Use Menu
 
 ## Usage
 
-<Example label="Account dropdown" code={`import {
-  Button,
-  Dropdown,
-  DropdownTrigger,
-  DropdownContent,
-  DropdownTitle,
-  DropdownDescription,
-  DropdownClose,
-} from "lesx/react";
-import "lesx/styles";
-
-export function AccountDropdown() {
-  return (
-    <Dropdown>
-      <DropdownTrigger render={<Button variant="quiet" />}>Account</DropdownTrigger>
-      <DropdownContent sideOffset={6}>
-        <DropdownTitle>Ada Lovelace</DropdownTitle>
-        <DropdownDescription>
-          ada@example.com · Pro plan
-        </DropdownDescription>
-        <hr />
-        <footer>
-          <DropdownClose render={<Button variant="quiet" size="sm" />}>Sign out</DropdownClose>
-          <DropdownClose render={<Button size="sm" />}>Upgrade</DropdownClose>
-        </footer>
-      </DropdownContent>
-    </Dropdown>
-  );
-}`}>
+<Example label="Account dropdown" code={dropdownUsage}>
   <DropdownExample />
 </Example>
 
 ## With a form
 
-<Example label="Share dropdown" code={`
-<DropdownContent>
-  <DropdownTitle>Share this page</DropdownTitle>
-  <DropdownDescription>
-    Anyone with the link can view it.
-  </DropdownDescription>
-  <input className="lesx-input" readOnly value="https://lesx.dev/p/8f2a" aria-label="Page link" />
-  <div className="lesx-dropdown-actions">
-    <DropdownClose render={<Button variant="quiet" size="sm" />}>Cancel</DropdownClose>
-    <DropdownClose render={<Button size="sm" />}>Copy link</DropdownClose>
-  </div>
-</DropdownContent>`}>
+<Example label="Share dropdown" code={dropdownForm}>
   <DropdownExample kind="share" />
 </Example>
 
 ## Parts
 
-| Part | Class |
+| Part | Role |
 | --- | --- |
-| `Dropdown` | |
-| `DropdownTrigger` | |
-| `DropdownContent` | `lesx-dropdown-content` |
-| `DropdownTitle` | `lesx-dropdown-title` |
-| `DropdownDescription` | `lesx-dropdown-description` |
-| `DropdownClose` | |
-| separator | `lesx-dropdown-separator` |
-| button row | `lesx-dropdown-actions` |
+| `Dropdown` | Root |
+| `DropdownTrigger` | Opens it |
+| `DropdownContent` | The panel |
+| `DropdownTitle`, `DropdownDescription` | Heading text |
+| `DropdownClose` | Closes it |
+| `<hr />` | Separator |
+| `<footer>` | Button row |
 
 Dropdown takes the same props as Popover, such as `side`, `align` and `sideOffset` on the content. In HTML, use the `ui-popover` elements from `lesx/web/dropdown`.
