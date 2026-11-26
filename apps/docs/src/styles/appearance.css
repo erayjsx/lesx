@@ -654,3 +654,13 @@ html {
 @media (max-width: 49.99rem) {
   html:not([data-has-sidebar]) main[data-pagefind-body] { padding-inline: 1rem !important; }
 }
+
+/* Quick Start: centred title block with room above and below; no prev/next arrow. */
+main:has(.component-grid) [data-slot="doc-title-header"] { justify-content: center !important; padding-block-start: 3rem; }
+main:has(.component-grid) [data-slot="doc-title-actions"] { display: none !important; }
+main:has(.component-grid) :is(h1, [slot="doc-title-description"], .markdown-wrapper > * > p:first-child) {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 44rem;
+}
+main:has(.component-grid) .markdown-wrapper > * > p:first-child { margin-block-end: 3rem; }
