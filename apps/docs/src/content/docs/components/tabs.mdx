@@ -6,6 +6,8 @@ description: Switch between views without leaving the page.
 import Preview from "../../../components/CatalogDisclosure.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { tabs } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,24 +27,8 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Give each tab and its panel the same value, and label the tab list.
 
-```ts
-import "lesx/web/tabs";
-import "lesx/styles";
-```
+<FwCode code={tabs} />
 
-```html
-<ui-tabs default-value="summary">
-  <ui-tabs-list aria-label="Order tabs">
-    <ui-tabs-tab value="summary">
-      <button type="button">Summary</button>
-    </ui-tabs-tab>
-    <ui-tabs-tab value="history">
-      <button type="button">History</button>
-    </ui-tabs-tab>
-    <ui-tabs-indicator></ui-tabs-indicator>
-  </ui-tabs-list>
-  <ui-tabs-panel value="summary">
-    Your order is being prepared.
   </ui-tabs-panel>
   <ui-tabs-panel value="history" hidden="true">
     No previous orders.

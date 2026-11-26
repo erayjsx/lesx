@@ -1,7 +1,7 @@
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
 @layer lesx.components {
-  .lesx-checkbox-row {
+  :is(.lesx-checkbox-row, label:has(> [data-slot="checkbox"])) {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -11,11 +11,11 @@
     cursor: pointer;
   }
 
-  .lesx-checkbox-row:has([data-disabled]) {
+  :is(.lesx-checkbox-row, label:has(> [data-slot="checkbox"])):has([data-disabled]) {
     cursor: default;
   }
 
-  .lesx-checkbox-card {
+  :is(.lesx-checkbox-card, label[data-variant="card"]:has(> [data-slot="checkbox"])) {
     padding: 0.625rem 0.875rem;
     border-radius: var(--lesx-radius-xl);
     background: var(--lesx-color-surface);

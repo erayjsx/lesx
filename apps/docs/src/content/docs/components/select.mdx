@@ -6,6 +6,8 @@ description: Choose a value from a pop-up list.
 import Preview from "../../../components/CatalogChoices.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { select } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,27 +27,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Compose a label, a trigger containing the selected value, and a list of items.
 
-```ts
-import "lesx/web/select";
-import "lesx/styles";
-```
-
-```html
-<ui-select placeholder="Choose a role">
-  <ui-select-label>Account role</ui-select-label>
-  <ui-select-trigger>
-    <button type="button">
-      <ui-select-value></ui-select-value>
-      <span aria-hidden="true">⌄</span>
-    </button>
-  </ui-select-trigger>
-  <ui-select-content>
-    <ui-select-item value="viewer">Viewer</ui-select-item>
-    <ui-select-item value="editor">Editor</ui-select-item>
-    <ui-select-item value="admin">Administrator</ui-select-item>
-  </ui-select-content>
-</ui-select>
-```
+<FwCode code={select} />
 
   </ui-tabs-panel>
 </ui-tabs>

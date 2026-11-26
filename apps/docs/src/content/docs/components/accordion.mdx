@@ -6,6 +6,8 @@ description: Expand and collapse sections under their headings.
 import Preview from "../../../components/CatalogDisclosure.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { accordion } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -23,45 +25,9 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Give each item a unique value and nest its trigger inside a heading. The chevron follows the open state. Wrap richer panel content in `lesx-accordion-body`.
+Give each item a unique value and nest its trigger inside a heading. The chevron follows the open state.
 
-```ts
-import "lesx/web/accordion";
-import "lesx/styles";
-```
-
-```html
-<ui-accordion>
-  <ui-accordion-item value="shipping">
-    <ui-accordion-header>
-      <h4>
-        <ui-accordion-trigger>
-          <button type="button">
-            Shipping details
-          </button>
-        </ui-accordion-trigger>
-      </h4>
-    </ui-accordion-header>
-    <ui-accordion-panel hidden="true">
-      <p>Standard shipping takes three business days.</p>
-    </ui-accordion-panel>
-  </ui-accordion-item>
-  <ui-accordion-item value="returns">
-    <ui-accordion-header>
-      <h4>
-        <ui-accordion-trigger>
-          <button type="button">
-            Returns
-          </button>
-        </ui-accordion-trigger>
-      </h4>
-    </ui-accordion-header>
-    <ui-accordion-panel hidden="true">
-      <p>Return eligible items within 30 days.</p>
-    </ui-accordion-panel>
-  </ui-accordion-item>
-</ui-accordion>
-```
+<FwCode code={accordion} />
 
   </ui-tabs-panel>
 </ui-tabs>

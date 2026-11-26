@@ -6,6 +6,8 @@ description: Let users toggle a choice or acknowledge a condition.
 import Preview from "../../../components/FormPreview.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { checkbox } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,21 +27,11 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Use an associated label and a name to include the checked value in form submission.
 
-```ts
-import "lesx/web/checkbox";
-import "lesx/styles";
-```
-
-```html
-<label class="lesx-checkbox-row">
-  <ui-checkbox name="updates"></ui-checkbox>
-  Receive updates
-</label>
-```
+<FwCode code={checkbox} />
 
   </ui-tabs-panel>
 </ui-tabs>
 
 ## Variants
 
-Use the standard row or add `lesx-checkbox-card` to its label. The control also supports an indeterminate state.
+Use the standard row, or set `data-variant="card"` on its label for a card. The control also supports an indeterminate state.

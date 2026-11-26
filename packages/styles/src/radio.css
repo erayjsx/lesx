@@ -15,7 +15,7 @@
     max-width: 100%;
   }
 
-  .lesx-radio-row {
+  :is(.lesx-radio-row, [data-slot="radio-group"] label:has(> [data-slot="radio"])) {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -25,14 +25,14 @@
     cursor: pointer;
   }
 
-  .lesx-radio-card {
+  :is(.lesx-radio-card, [data-slot="radio-group"][data-variant="card"] label:has(> [data-slot="radio"])) {
     padding: 0.75rem;
     border-radius: var(--lesx-radius-xl);
     background: var(--lesx-color-surface);
     transition: background-color var(--lesx-duration-fast);
   }
 
-  .lesx-radio-card:is(:focus-within, :has([data-checked])) {
+  :is(.lesx-radio-card, [data-slot="radio-group"][data-variant="card"] label:has(> [data-slot="radio"])):is(:focus-within, :has([data-checked])) {
     background: color-mix(
       in srgb,
       var(--lesx-color-primary) 9%,
@@ -65,7 +65,7 @@
     outline-offset: 2px;
   }
 
-  .lesx-radio-row:has([data-disabled]) {
+  :is(.lesx-radio-row, [data-slot="radio-group"] label:has(> [data-slot="radio"])):has([data-disabled]) {
     cursor: default;
   }
 
@@ -102,7 +102,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .lesx-radio-card {
+    :is(.lesx-radio-card, [data-slot="radio-group"][data-variant="card"] label:has(> [data-slot="radio"])) {
       transition: none;
     }
     :is(.lesx-radio-control, [data-slot="radio"])[data-checked] :is(.lesx-radio-mark, [data-slot="radio-indicator"]) {

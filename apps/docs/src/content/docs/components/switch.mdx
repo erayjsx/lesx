@@ -6,6 +6,8 @@ description: Turn an individual setting on or off.
 import Preview from "../../../components/FormPreview.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { switchField } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,20 +27,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Keep the accessible label the same in both states. Set `data-size` to `sm` or `lg` on the switch field to change its size.
 
-```ts
-import "lesx/web/field";
-import "lesx/web/switch";
-import "lesx/styles";
-```
-
-```html
-<ui-field class="lesx-switch-field" name="alerts">
-  <ui-field-label class="lesx-switch-label">Enable alerts</ui-field-label>
-  <ui-switch>
-    <ui-switch-thumb></ui-switch-thumb>
-  </ui-switch>
-</ui-field>
-```
+<FwCode code={switchField} />
 
   </ui-tabs-panel>
 </ui-tabs>

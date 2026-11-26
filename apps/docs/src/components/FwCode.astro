@@ -1,0 +1,16 @@
+---
+// One code sample per framework; the header's framework select shows the matching one.
+import { Code } from "@astrojs/starlight/components";
+import type { Framework } from "../frameworks";
+
+interface Props {
+  code: Record<Framework, string>;
+}
+
+const langs: Record<Framework, string> = { react: "tsx", vue: "vue", svelte: "svelte", web: "html" };
+const { code } = Astro.props;
+---
+
+{(Object.keys(langs) as Framework[]).map((fw) => (
+  <div data-fw={fw}><Code code={code[fw].trim()} lang={langs[fw]} /></div>
+))}

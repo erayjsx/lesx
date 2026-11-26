@@ -6,6 +6,8 @@ description: Select one option from a short list.
 import Preview from "../../../components/FormPreview.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { radio } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,36 +27,11 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Use a labeled RadioGroup and give every radio a unique value. Move the selection with the arrow keys.
 
-```ts
-import "lesx/web/radio";
-import "lesx/styles";
-```
-
-```html
-<ui-radio-group
- 
-  name="delivery"
-  aria-label="Delivery speed"
-  default-value="standard"
->
-  <label class="lesx-radio-row lesx-radio-card">
-    <ui-radio value="standard">
-      <ui-radio-indicator></ui-radio-indicator>
-    </ui-radio>
-    Standard
-  </label>
-  <label class="lesx-radio-row lesx-radio-card">
-    <ui-radio value="express">
-      <ui-radio-indicator></ui-radio-indicator>
-    </ui-radio>
-    Express
-  </label>
-</ui-radio-group>
-```
+<FwCode code={radio} />
 
   </ui-tabs-panel>
 </ui-tabs>
 
 ## Variants
 
-Use a vertical or horizontal group. Add `lesx-radio-card` for the card style.
+Use a vertical or horizontal group. Set `data-variant="card"` on the group for the card style.

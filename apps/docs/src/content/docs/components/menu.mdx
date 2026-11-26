@@ -6,6 +6,8 @@ description: Group related actions in a keyboard-accessible menu.
 import Preview from "../../../components/CatalogChoices.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { menu } from "../../../snippets/forms";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,24 +27,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Listen for the menu’s `action` event to run the selected command.
 
-```ts
-import "lesx/web/menu";
-import "lesx/styles";
-```
-
-```html
-<ui-menu>
-  <ui-menu-trigger>
-    <button type="button" class="lesx-button lesx-button--quiet lesx-button--md">
-      Account actions
-    </button>
-  </ui-menu-trigger>
-  <ui-menu-content>
-    <ui-menu-item value="profile">Profile</ui-menu-item>
-    <ui-menu-item value="settings">Settings</ui-menu-item>
-  </ui-menu-content>
-</ui-menu>
-```
+<FwCode code={menu} />
 
   </ui-tabs-panel>
 </ui-tabs>
