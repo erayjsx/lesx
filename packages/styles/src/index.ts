@@ -92,3 +92,10 @@ export const popupCloseClass = buttonClass(
 );
 export const dialogCloseIcon =
   '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+const glyph = (d: string, size = 16) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+/** The command menu's built-in chrome, shared by every framework. */
+export const commandSearchIcon = glyph('<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>', 20);
+export const commandFooter = `<span class="lesx-command-hint"><kbd class="lesx-kbd">${glyph('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', 12)}</kbd><kbd class="lesx-kbd">${glyph('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 12)}</kbd> Navigate</span><span class="lesx-command-hint"><kbd class="lesx-kbd">${glyph('<polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/>', 12)}</kbd> Open</span>`;

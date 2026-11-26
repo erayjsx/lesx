@@ -249,3 +249,73 @@
     transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard), opacity var(--lesx-duration-fast) var(--lesx-ease-standard);
   }
 }
+
+/* Items written without classes, inside CommandMenuContent (or any .lesx-command):
+   an svg is the icon, the text is the title, a <small> is the description, and the
+   highlighted item shows the ↵ hint on its own. */
+@layer lesx.components {
+  .lesx-command [data-slot="command-group-label"] {
+    display: block;
+    padding: 0.75rem 0.75rem 0.375rem;
+    color: var(--lesx-color-muted);
+    font: 500 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+  }
+  .lesx-command [data-slot="command-empty"] { padding: 2rem 1rem; color: var(--lesx-color-muted); font-size: 0.875rem; text-align: center; }
+  .lesx-command [data-slot="command-empty"]:empty { display: none; }
+
+  .lesx-command [data-slot="command-item"]:not(.lesx-command-item) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--lesx-radius-3xl);
+    color: var(--lesx-color-foreground);
+    font: 500 0.9375rem/1.35 var(--lesx-font-sans, sans-serif);
+    cursor: pointer;
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard);
+
+    &:is([data-highlighted], :focus-visible) { outline: 0; background: color-mix(in srgb, var(--lesx-color-foreground) 5%, transparent); }
+    & > svg {
+      grid-row: 1 / span 2;
+      grid-column: 1;
+      box-sizing: content-box;
+      width: 1rem;
+      height: 1rem;
+      padding: 0.625rem;
+      border-radius: var(--lesx-radius-xl);
+      background: var(--lesx-command-fill, var(--lesx-color-control));
+      color: var(--lesx-color-muted);
+    }
+    &[data-highlighted] > svg { color: var(--lesx-color-foreground); }
+    & > small {
+      grid-column: 2;
+      grid-row: 2;
+      overflow: hidden;
+      color: var(--lesx-color-muted);
+      font: 400 0.8125rem/1.4 var(--lesx-font-sans, sans-serif);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    &::after {
+      content: "↵";
+      grid-row: 1 / span 2;
+      grid-column: 3;
+      display: grid;
+      place-items: center;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      border-radius: var(--lesx-radius-md);
+      background: var(--lesx-command-fill, var(--lesx-color-control));
+      color: var(--lesx-color-muted);
+      font-size: 0.75rem;
+      visibility: hidden;
+    }
+    &[data-highlighted]::after { visibility: visible; }
+    &:not(:has(> svg)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      & > small { grid-column: 1; }
+      &::after { grid-column: 2; }
+    }
+  }
+}

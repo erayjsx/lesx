@@ -292,3 +292,38 @@ const sheetNames = ["Button", "Sheet", "SheetClose", "SheetContent", "SheetDescr
 export const sheetUsage = build(sheetNames, ["sheet"], sheet({ snap: "0.35, 0.6, 0.8", resizable: true }));
 export const sheetCompact = build(sheetNames, ["sheet"], sheet({ snap: "0.35" }));
 export const sheetBlur = build(sheetNames, ["sheet"], sheet({ blur: true }));
+
+// --- CommandMenu: CommandMenuContent draws the search field, results and hints; write the items.
+export const commandMenu = build(["Button", "CommandGroup", "CommandGroupLabel", "CommandItem", "CommandMenu", "CommandMenuContent", "CommandMenuTrigger"], ["command-menu"], (fw) => {
+  const t = (p: string) => tag(fw, p);
+  const item = (value: string, title: string, text: string, ic: string) => {
+    const svg = fw === "web" ? `<svg aria-hidden="true"><!-- ${ic.toLowerCase()} icon --></svg>` : fw === "react" ? `<${ic} aria-hidden />` : `<${ic} aria-hidden="true" />`;
+    return `<${t("CommandItem")} value="${value}">${svg}${title}<small>${text}</small></${t("CommandItem")}>`;
+  };
+  const group = `<${t("CommandGroup")}>
+  <${t("CommandGroupLabel")}>Suggested</${t("CommandGroupLabel")}>
+  ${item("introduction", "Introduction", "An open-source UI kit.", "FileText")}
+  ${item("theming", "Theming", "Colors, radius and dark mode.", "Palette")}
+</${t("CommandGroup")}>`;
+  if (fw === "web") {
+    return `<ui-dialog presentation="auto" close-on-outside-press>
+  <ui-dialog-trigger><button type="button" data-variant="quiet">Command menu</button></ui-dialog-trigger>
+  <!-- Draws the search field, results and keyboard hints around your items. -->
+  <lesx-command-panel placeholder="What are you searching for?">
+${pad(group, "    ")}
+  </lesx-command-panel>
+</ui-dialog>
+
+<script type="module">
+  document.querySelector("ui-command").addEventListener("action", (event) => open(event.detail));
+</script>`;
+  }
+  const on = fw === "vue" ? ' @action="open"' : " onAction={open}";
+  const outside = fw === "vue" ? " close-on-outside-press" : " closeOnOutsidePress";
+  return `<CommandMenu presentation="auto"${outside}>
+${pad(asButton(fw, "CommandMenuTrigger", "Command menu", "", 'variant="quiet"'), "  ")}
+  <CommandMenuContent${on}>
+${pad(group, "    ")}
+  </CommandMenuContent>
+</CommandMenu>`;
+}, { react: 'import { FileText, Palette } from "lucide-react";', vue: 'import { FileText, Palette } from "lucide-vue-next";', svelte: 'import { FileText, Palette } from "@lucide/svelte";' });

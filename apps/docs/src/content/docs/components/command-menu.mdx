@@ -6,6 +6,8 @@ description: Search and run commands from a dialog.
 import Preview from "../../../components/CatalogOverlays.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { commandMenu } from "../../../snippets/overlays";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -23,57 +25,9 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Compose a Command list inside a Dialog. Listen to `action` on the command list for the selected value.
+`CommandMenuContent` draws the search field, the results and the keyboard hints; write the groups and items inside it. In an item, an icon comes first, then the title, then an optional `<small>` description. Listen to `action` for the chosen value. The footer hides on phones, where the menu opens as a sheet.
 
-Use `lesx-dialog lesx-command-panel` on the content and `lesx-dialog-backdrop` on the backdrop. The ↵ hint shows on the highlighted item; the footer hides on phones, where the menu opens as a sheet.
-
-```ts
-import "lesx/web/command-menu";
-import "lesx/styles";
-```
-
-```html
-<ui-dialog presentation="auto">
-  <ui-dialog-trigger>
-    <button type="button" class="lesx-button lesx-button--quiet lesx-button--md">Command menu</button>
-  </ui-dialog-trigger>
-  <ui-dialog-backdrop class="lesx-dialog-backdrop" hidden></ui-dialog-backdrop>
-  <ui-dialog-content class="lesx-dialog lesx-command-panel" initial-focus=".lesx-command-input" hidden>
-    <ui-dialog-title class="lesx-command-sr-only">Commands</ui-dialog-title>
-    <ui-command class="lesx-command">
-      <div class="lesx-command-heading">
-        <span class="lesx-command-search-icon"><!-- search icon --></span>
-        <ui-command-input>
-          <input class="lesx-command-input" aria-label="Search commands" placeholder="What are you searching for?" />
-        </ui-command-input>
-        <ui-dialog-close><button type="button" class="lesx-kbd" aria-label="Close commands">esc</button></ui-dialog-close>
-      </div>
-      <div class="lesx-command-filters" role="group" aria-label="Filter results">
-        <button type="button" class="lesx-command-filter" aria-pressed="true">All</button>
-        <button type="button" class="lesx-command-filter" aria-pressed="false">Guides</button>
-      </div>
-      <ui-command-list class="lesx-command-list">
-        <ui-command-empty class="lesx-command-empty">No results found.</ui-command-empty>
-        <ui-command-group>
-          <ui-command-group-label class="lesx-command-group-label">Suggested</ui-command-group-label>
-          <ui-command-item class="lesx-command-item" value="Introduction">
-            <span class="lesx-command-item-icon"><!-- icon --></span>
-            <span class="lesx-command-item-text">
-              <span class="lesx-command-item-title">Introduction</span>
-              <span class="lesx-command-item-description">An open-source UI kit.</span>
-            </span>
-            <kbd class="lesx-kbd" aria-hidden="true">↵</kbd>
-          </ui-command-item>
-        </ui-command-group>
-      </ui-command-list>
-      <div class="lesx-command-footer" aria-hidden="true">
-        <span class="lesx-command-hint"><kbd class="lesx-kbd">↑</kbd><kbd class="lesx-kbd">↓</kbd> Navigate</span>
-        <span class="lesx-command-hint"><kbd class="lesx-kbd">↵</kbd> Open</span>
-      </div>
-    </ui-command>
-  </ui-dialog-content>
-</ui-dialog>
-```
+<FwCode code={commandMenu} />
 
   </ui-tabs-panel>
 </ui-tabs>
