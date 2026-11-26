@@ -63,7 +63,7 @@
     "./press.css": "./dist/press.css"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && cp src/*.css dist/ && bun scripts/tokens.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.json && cp src/*.css dist/ && bun scripts/tokens.ts",
     "check-types": "tsc -p tsconfig.json --noEmit",
     "test": "bun test"
   },

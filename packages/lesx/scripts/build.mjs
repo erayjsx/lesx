@@ -57,6 +57,33 @@ for (const path of await readdir(output, { recursive: true })) {
   if (rewritten !== source) await writeFile(file, rewritten);
 }
 
+// Flatten dist/styles/index.css into a single self-contained stylesheet (no nested @import)
+// so it works reliably across Vite, Nuxt, Next.js, PostCSS, Tailwind v4, and direct <link> tags.
+const stylesDir = join(output, "styles");
+const seenCss = new Set();
+const layerHeader =
+  "@layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;";
+
+async function inlineCss(filePath) {
+  if (seenCss.has(filePath)) return "";
+  seenCss.add(filePath);
+  let css = await readFile(filePath, "utf8");
+  css = css.replace(/^\s*@layer\s+ui-sdk[^;]*;\s*\n?/gm, "");
+  const parts = [];
+  let lastIndex = 0;
+  for (const match of css.matchAll(/@import\s+["'](\.[^"']+)["']\s*;\s*\n?/g)) {
+    parts.push(css.slice(lastIndex, match.index));
+    const importedPath = join(dirname(filePath), match[1]);
+    parts.push(await inlineCss(importedPath));
+    lastIndex = match.index + match[0].length;
+  }
+  parts.push(css.slice(lastIndex));
+  return parts.join("");
+}
+
+const bundledCss = `${layerHeader}\n${await inlineCss(join(stylesDir, "index.css"))}`;
+await writeFile(join(stylesDir, "index.css"), bundledCss);
+
 // Keep the Node entry CSS-free for server-side style helpers.
 await writeFile(
   join(output, "styles", "with-css.js"),
