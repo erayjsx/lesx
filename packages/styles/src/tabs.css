@@ -98,3 +98,18 @@
     }
   }
 }
+
+/* Motion: the indicator settles with a light spring; a newly shown panel fades up. */
+@layer lesx.components {
+  :is(.lesx-tabs-indicator, [data-slot="tabs-indicator"]) {
+    transition-duration: var(--lesx-duration-spring);
+    transition-timing-function: var(--lesx-ease-spring);
+  }
+  :is(.lesx-tabs-panel, [data-slot="tabs-panel"]):not([hidden]) {
+    animation: lesx-tabs-panel-in var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  @keyframes lesx-tabs-panel-in { from { opacity: 0; translate: 0 0.25rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.lesx-tabs-panel, [data-slot="tabs-panel"]):not([hidden]) { animation: none; }
+  }
+}

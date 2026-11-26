@@ -99,3 +99,20 @@
     }
   }
 }
+
+/* Motion: the panel text fades in as the panel opens; the chevron turns with a spring. */
+@layer lesx.components {
+  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]) > * {
+    transition: opacity var(--lesx-duration-motion) var(--lesx-ease-standard), translate var(--lesx-duration-motion) var(--lesx-ease-standard);
+  }
+  :is(.lesx-accordion-panel, [data-slot="accordion-panel"]):is([data-starting-style], [data-ending-style]) > * {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"]::after {
+    transition: rotate var(--lesx-duration-spring) var(--lesx-ease-spring);
+  }
+  :is(.lesx-accordion, [data-slot="accordion"]) [data-slot="accordion-trigger"] {
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+}

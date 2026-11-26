@@ -243,3 +243,9 @@
     }
   }
 }
+
+@layer lesx.components {
+  .lesx-command-item, .lesx-command-item-icon, .lesx-command-item .lesx-kbd {
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard), opacity var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+}

@@ -69,3 +69,10 @@
     color: var(--lesx-color-muted);
   }
 }
+
+/* Motion: hover and the current page ease in instead of snapping. */
+@layer lesx.components {
+  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step) {
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard), scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+}

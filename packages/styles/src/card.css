@@ -87,3 +87,17 @@
     flex: 1 1 auto;
   }
 }
+
+/* Motion: a card that is (or contains) a link lifts slightly on hover. */
+@layer lesx.components {
+  :is(a.lesx-card, .lesx-card[data-interactive]) {
+    transition: translate var(--lesx-duration-motion) var(--lesx-ease-standard), box-shadow var(--lesx-duration-motion) var(--lesx-ease-standard), border-color var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+  :is(a.lesx-card, .lesx-card[data-interactive]):hover {
+    translate: 0 -2px;
+    box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(0 0 0 / 25%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(a.lesx-card, .lesx-card[data-interactive]):hover { translate: none; }
+  }
+}

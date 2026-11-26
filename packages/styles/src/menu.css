@@ -132,3 +132,10 @@
     }
   }
 }
+
+/* Motion: the highlight fades between items rather than jumping. */
+@layer lesx.components {
+  :is(.lesx-menu-content, [data-slot="menu-content"]) [role="menuitem"] {
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+}

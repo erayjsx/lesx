@@ -92,3 +92,17 @@
     width: 100%;
   }
 }
+
+/* Motion: the sheet slides up from the bottom edge and the backdrop fades. */
+@layer lesx.components {
+  .lesx-sheet-panel {
+    transition: translate var(--lesx-dialog-enter-duration, 240ms) var(--lesx-dialog-ease, ease-out);
+  }
+  .lesx-sheet-panel:is([data-starting-style], [data-ending-style]) { translate: 0 100%; }
+  .lesx-sheet-panel[data-ending-style] { transition-duration: var(--lesx-dialog-exit-duration, 160ms); }
+  .lesx-sheet-backdrop { transition: opacity var(--lesx-dialog-enter-duration, 240ms) var(--lesx-ease-standard); }
+  .lesx-sheet-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .lesx-sheet-panel { transition: none; }
+  }
+}

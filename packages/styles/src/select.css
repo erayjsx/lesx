@@ -134,3 +134,9 @@
     }
   }
 }
+
+@layer lesx.components {
+  :is(.lesx-select-item, [data-slot="select-item"]) {
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard);
+  }
+}

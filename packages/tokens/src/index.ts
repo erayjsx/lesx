@@ -48,6 +48,9 @@ export const primitiveTokens = {
   "duration-fast": "140ms",
   "duration-motion": "260ms",
   "ease-standard": "cubic-bezier(.2, .75, .25, 1)",
+  /** A light spring with a small overshoot, for things that move into place (thumbs, indicators). */
+  "ease-spring": "linear(0, .21 6%, .62 15%, .9 24%, 1.03 33%, 1.06 41%, 1.04 51%, 1.01 63%, 1)",
+  "duration-spring": "420ms",
 } as const;
 
 export const lightTokens = {
