@@ -10,7 +10,16 @@ export type ChartType =
   | "heatmap"
   | "candlestick"
   | "gauge"
-  | "sparkline";
+  | "sparkline"
+  | "treemap";
+
+/** A treemap node: a leaf has a value, a group has children (its value is their sum). */
+export interface ChartNode {
+  name: string;
+  value?: number;
+  children?: readonly ChartNode[];
+  color?: string;
+}
 
 /** One series. Its `type` lets a line ride on a bar chart (mixed charts). */
 export interface ChartSeries {
@@ -32,6 +41,8 @@ export interface ChartData {
   values?: readonly (number | readonly number[])[];
   /** Several series; they replace `values`. */
   series?: readonly ChartSeries[];
+  /** Treemap: nested nodes. Without it, `labels` and `values` make a flat treemap. */
+  tree?: readonly ChartNode[];
   /** Heatmap: the names along the vertical axis. */
   rows?: readonly string[];
   colors?: readonly string[];

@@ -1,12 +1,12 @@
-import type { ChartData, ChartSeries } from "@lesx/core";
-import { BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart } from "echarts/charts";
+import type { ChartData, ChartNode, ChartSeries } from "@lesx/core";
+import { BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, TreemapChart } from "echarts/charts";
 import { DataZoomComponent, DatasetComponent, GridComponent, LegendComponent, MarkLineComponent, RadarComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import { graphic, init as initChart, use, type EChartsCoreOption } from "echarts/core";
 import { CanvasRenderer, SVGRenderer } from "echarts/renderers";
 
 // Loaded on demand by <lesx-chart>, so ECharts stays out of the page until a chart is on screen.
 use([
-  BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart,
+  BarChart, CandlestickChart, GaugeChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, TreemapChart,
   DataZoomComponent, DatasetComponent, GridComponent, LegendComponent, MarkLineComponent, RadarComponent, TooltipComponent, VisualMapComponent,
   CanvasRenderer, SVGRenderer,
 ]);
@@ -83,6 +83,32 @@ export function chartOptions(host: HTMLElement, data: ChartData): EChartsCoreOpt
         label: { show: false },
         itemStyle: { borderColor: token("surface"), borderWidth: 2, borderRadius: data.type === "donut" ? 4 : 0 },
         data: (data.labels ?? []).map((name, i) => ({ name, value: first.values[i] ?? 0 })),
+      }],
+    });
+  }
+
+  if (data.type === "treemap") {
+    const flat = (data.labels ?? []).map((name, i) => ({ name, value: Number(all[0]?.values[i] ?? 0) }));
+    // Each top-level group takes a palette color; its children share it, lighter by depth.
+    const nodes = ((data.tree ?? flat) as readonly ChartNode[]).map((node, i) => ({ ...node, itemStyle: { color: node.color ?? palette[i % palette.length] } }));
+    return merge({
+      ...base,
+      tooltip: { ...base.tooltip, trigger: "item" },
+      series: [{
+        type: "treemap",
+        data: nodes,
+        top: 0, left: 0, right: 0, bottom: data.tree ? 30 : 0,
+        roam: false,
+        nodeClick: data.tree ? "zoomToNode" : false,
+        breadcrumb: { show: Boolean(data.tree), bottom: 0, height: 22, itemStyle: { color: token("border") || "#eee", borderColor: "transparent", textStyle: text }, emphasis: { itemStyle: { color: token("control") } } },
+        label: { show: true, color: "#fff", fontFamily: style.fontFamily, fontSize: 12, fontWeight: 600, formatter: (p: { name: string; value: number }) => `${p.name}\n${format ? format(p.value) : p.value.toLocaleString()}`, lineHeight: 16 },
+        upperLabel: { show: Boolean(data.tree), height: 22, color: "#fff", fontFamily: style.fontFamily, fontSize: 11, fontWeight: 650 },
+        itemStyle: { borderColor: token("surface"), borderWidth: 2, gapWidth: 2, borderRadius: 6 },
+        levels: [
+          { itemStyle: { borderWidth: 0, gapWidth: 3 } },
+          { colorSaturation: [0.45, 0.75], itemStyle: { gapWidth: 2, borderColorSaturation: 0.6 } },
+          { colorSaturation: [0.35, 0.6] },
+        ],
       }],
     });
   }

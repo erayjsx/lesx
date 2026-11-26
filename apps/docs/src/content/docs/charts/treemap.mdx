@@ -1,0 +1,59 @@
+---
+title: Treemap
+description: Show how a total splits into parts, and parts into smaller parts, as nested rectangles.
+---
+
+import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import ComponentInstall from "../../../components/ComponentInstall.astro";
+
+## Install
+
+<ComponentInstall />
+
+## Usage
+
+The area of each rectangle is its value. With `labels` and `values` the treemap is flat: one level of parts.
+
+<ChartDocsExample label="Storage by file type: video 420 GB, images 180 GB, documents 64 GB, archives 38 GB, other 21 GB" data={{ type: "treemap", labels: ["Video", "Images", "Documents", "Archives", "Other"], values: [420, 180, 64, 38, 21], numberFormat: { style: "unit", unit: "gigabyte", unitDisplay: "short" }, height: 280 }} />
+
+## Nested
+
+Pass `tree` for groups within groups. Each node has a `name` and a `value`, or `children` (its value is their sum). Each top-level group takes a theme color and its children share it. Click a group to zoom into it; the breadcrumb under the chart leads back out.
+
+<ChartDocsExample label="Cloud spend by service and team" data={{
+  type: "treemap",
+  numberFormat: { style: "currency", currency: "USD", notation: "compact" },
+  height: 340,
+  tree: [
+    { name: "Compute", children: [{ name: "Web", value: 18400 }, { name: "Workers", value: 9600 }, { name: "Batch", value: 4200 }] },
+    { name: "Storage", children: [{ name: "Objects", value: 7300 }, { name: "Backups", value: 3100 }] },
+    { name: "Database", children: [{ name: "Primary", value: 8800 }, { name: "Replicas", value: 4100 }, { name: "Analytics", value: 2600 }] },
+    { name: "Network", children: [{ name: "CDN", value: 3900 }, { name: "Egress", value: 2200 }] },
+  ],
+}} />
+
+## In a dashboard
+
+With a header, the treemap is a framed card like the other charts.
+
+<ChartDocsExample label="Revenue by region and country this quarter" data={{
+  type: "treemap",
+  title: "Revenue by region",
+  description: "This quarter",
+  value: "$1.28M",
+  change: 9.4,
+  numberFormat: { style: "currency", currency: "USD", notation: "compact" },
+  height: 320,
+  tree: [
+    { name: "Europe", children: [{ name: "Germany", value: 182000 }, { name: "France", value: 121000 }, { name: "UK", value: 164000 }, { name: "Türkiye", value: 58000 }] },
+    { name: "Americas", children: [{ name: "United States", value: 402000 }, { name: "Canada", value: 74000 }, { name: "Brazil", value: 41000 }] },
+    { name: "Asia Pacific", children: [{ name: "Japan", value: 96000 }, { name: "Australia", value: 62000 }, { name: "India", value: 38000 }] },
+  ],
+}} />
+
+| Option | Type | Notes |
+| --- | --- | --- |
+| `tree` | `{ name, value?, children?, color? }[]` | Nested nodes; groups zoom on click |
+| `labels`, `values` | `string[]`, `number[]` | A flat treemap |
+| `numberFormat` / `format` | | How values read in the labels and tooltip |
+| `colors` | `string[]` | One per top-level group |
