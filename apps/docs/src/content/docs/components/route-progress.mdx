@@ -6,6 +6,8 @@ description: Show a delayed loading indicator during navigation.
 import Preview from "../../../components/CatalogData.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { routeProgress } from "../../../snippets/layout";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -25,25 +27,7 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 Call `start()` when navigation begins and `finish()` when it settles. React, Vue and Svelte also expose a `pending` prop.
 
-```ts
-import "lesx/web/route-progress";
-import "lesx/styles";
-```
-
-```html
-<lesx-route-progress class="lesx-route-progress-overlay" role="status" hidden="true">
-  <span class="lesx-route-progress-spinner" aria-hidden="true"></span>
-  <span class="lesx-route-progress-label">Loading</span>
-</lesx-route-progress>
-```
-
-```ts
-import type { RouteProgressElement } from "lesx/web/route-progress";
-
-const progress = document.querySelector<RouteProgressElement>("lesx-route-progress");
-progress?.start();
-// Call progress?.finish() when navigation settles.
-```
+<FwCode code={routeProgress} />
 
   </ui-tabs-panel>
 </ui-tabs>

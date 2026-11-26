@@ -6,6 +6,8 @@ description: Reveal which edges of a scroll area contain more content.
 import Preview from "../../../components/CatalogData.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { scrollShadow } from "../../../snippets/layout";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -23,45 +25,13 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Compose a ScrollArea with a viewport, content, and decorative start and end edges.
+Content fades out at every edge that has more to scroll; give the shadow a height.
 
-```ts
-import "lesx/web/scroll-shadow";
-import "lesx/styles";
-```
-
-```html
-<ui-scroll-area class="lesx-scroll-shadow lesx-scroll-shadow--vertical scroll-sample">
-  <ui-scroll-area-viewport
-    class="lesx-scroll-shadow-viewport"
-    tabindex="0"
-    aria-label="Scrollable changelog"
-  >
-    <ui-scroll-area-content>
-      <ul>
-        <li>Added regional preferences</li>
-        <li>Improved search results</li>
-        <li>Updated the billing page</li>
-        <li>Added export actions</li>
-        <li>Improved keyboard navigation</li>
-        <li>Expanded notification settings</li>
-      </ul>
-    </ui-scroll-area-content>
-  </ui-scroll-area-viewport>
-  <span
-    class="lesx-scroll-shadow-edge lesx-scroll-shadow-edge--start"
-    aria-hidden="true"
-  ></span>
-  <span
-    class="lesx-scroll-shadow-edge lesx-scroll-shadow-edge--end"
-    aria-hidden="true"
-  ></span>
-</ui-scroll-area>
-```
+<FwCode code={scrollShadow} />
 
   </ui-tabs-panel>
 </ui-tabs>
 
 ## Variants
 
-Use `lesx-scroll-shadow--vertical` or `lesx-scroll-shadow--horizontal` to show edges on the scrolling axis.
+The fade follows the scrolling axis on its own: vertical, horizontal or both.

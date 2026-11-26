@@ -12,7 +12,7 @@
     background: var(--lesx-color-surface);
     color: var(--lesx-color-foreground);
   }
-  .lesx-header-brand {
+  :is(.lesx-header-brand, .lesx-header > a:first-child) {
     color: inherit;
     font-size: 1rem;
     font-weight: 700;

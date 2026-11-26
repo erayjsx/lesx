@@ -1,118 +1,34 @@
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
+/* ScrollShadow: a ui-sdk ScrollArea whose content fades out at any edge that has more to scroll.
+   ui-sdk marks the root with data-overflow-* and data-at-*-start/end; the viewport's mask reads them. */
 @layer lesx.components {
-  .lesx-scroll-shadow {
+  :is(.lesx-scroll-shadow, [data-slot="scroll-area"]) {
+    --lesx-scroll-fade: 2rem;
+    --lesx-fade-top: 0px;
+    --lesx-fade-bottom: 0px;
+    --lesx-fade-left: 0px;
+    --lesx-fade-right: 0px;
     position: relative;
     min-width: 0;
     min-height: 0;
+
+    &[data-overflow-y]:not([data-at-y-start]) { --lesx-fade-top: var(--lesx-scroll-fade); }
+    &[data-overflow-y]:not([data-at-y-end]) { --lesx-fade-bottom: var(--lesx-scroll-fade); }
+    &[data-overflow-x]:not([data-at-x-start]) { --lesx-fade-left: var(--lesx-scroll-fade); }
+    &[data-overflow-x]:not([data-at-x-end]) { --lesx-fade-right: var(--lesx-scroll-fade); }
+
+    & > :is(.lesx-scroll-shadow-viewport, [data-slot="scroll-area-viewport"]) {
+      height: 100%;
+      overflow: auto;
+      scrollbar-width: none;
+      mask-image:
+        linear-gradient(to bottom, transparent, #000 var(--lesx-fade-top), #000 calc(100% - var(--lesx-fade-bottom)), transparent),
+        linear-gradient(to right, transparent, #000 var(--lesx-fade-left), #000 calc(100% - var(--lesx-fade-right)), transparent);
+      mask-composite: intersect;
+      &::-webkit-scrollbar { display: none; }
+    }
   }
-  .lesx-scroll-shadow--vertical,
-  .lesx-scroll-shadow--vertical > .lesx-scroll-shadow-viewport {
-    height: 100%;
-  }
-  .lesx-scroll-shadow--vertical > .lesx-scroll-shadow-viewport {
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  .lesx-scroll-shadow--vertical
-    > .lesx-scroll-shadow-viewport::-webkit-scrollbar {
-    display: none;
-  }
-  .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-  .lesx-scroll-shadow--horizontal
-    > .lesx-scroll-shadow-viewport::-webkit-scrollbar {
-    display: none;
-  }
-  .lesx-scroll-shadow-edge {
-    position: absolute;
-    z-index: 1;
-    right: 0;
-    left: 0;
-    height: 0.875rem;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--lesx-duration-fast) var(--lesx-ease-standard);
-  }
-  .lesx-scroll-shadow-edge--start {
-    top: 0;
-    background: linear-gradient(
-      to bottom,
-      color-mix(
-        in srgb,
-        var(--lesx-color-foreground) 12%,
-        var(--lesx-scroll-shadow-color, var(--lesx-color-surface))
-      ),
-      transparent
-    );
-  }
-  .lesx-scroll-shadow-edge--end {
-    bottom: 0;
-    background: linear-gradient(
-      to top,
-      color-mix(
-        in srgb,
-        var(--lesx-color-foreground) 12%,
-        var(--lesx-scroll-shadow-color, var(--lesx-color-surface))
-      ),
-      transparent
-    );
-  }
-  .lesx-scroll-shadow--vertical[data-overflow-y]:not([data-at-y-start])
-    > .lesx-scroll-shadow-edge--start,
-  .lesx-scroll-shadow--vertical[data-overflow-y]:not([data-at-y-end])
-    > .lesx-scroll-shadow-edge--end {
-    opacity: 1;
-  }
-  .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-edge {
-    top: 0;
-    bottom: 0;
-    left: auto;
-    width: 0.875rem;
-    height: auto;
-  }
-  .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-edge--start {
-    left: 0;
-    background: linear-gradient(
-      to right,
-      color-mix(
-        in srgb,
-        var(--lesx-color-foreground) 12%,
-        var(--lesx-scroll-shadow-color, var(--lesx-color-surface))
-      ),
-      transparent
-    );
-  }
-  .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-edge--end {
-    right: 0;
-    background: linear-gradient(
-      to left,
-      color-mix(
-        in srgb,
-        var(--lesx-color-foreground) 12%,
-        var(--lesx-scroll-shadow-color, var(--lesx-color-surface))
-      ),
-      transparent
-    );
-  }
-  .lesx-scroll-shadow--horizontal[data-overflow-x]:not([data-at-x-start])
-    > .lesx-scroll-shadow-edge--start,
-  .lesx-scroll-shadow--horizontal[data-overflow-x]:not([data-at-x-end])
-    > .lesx-scroll-shadow-edge--end {
-    opacity: 1;
-  }
-  :dir(rtl) .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-edge--start {
-    left: auto;
-    right: 0;
-    rotate: 180deg;
-  }
-  :dir(rtl) .lesx-scroll-shadow--horizontal > .lesx-scroll-shadow-edge--end {
-    right: auto;
-    left: 0;
-    rotate: 180deg;
-  }
+  /* Older markup drew its own edges; the mask replaces them. */
+  .lesx-scroll-shadow-edge { display: none; }
 }

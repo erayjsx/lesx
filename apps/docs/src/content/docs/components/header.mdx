@@ -6,6 +6,8 @@ description: Lay out brand, navigation and actions in a responsive header.
 import Preview from "../../../components/CatalogDisclosure.astro";
 
 import DocsTabList from "../../../components/DocsTabList.astro";
+import FwCode from "../../../components/FwCode.astro";
+import { header } from "../../../snippets/layout";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -23,17 +25,9 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
   </ui-tabs-panel>
   <ui-tabs-panel class="lesx-docs-tab-panel" value="code" hidden>
 
-Use the `lesx-header-brand`, `lesx-header-navigation`, `lesx-header-actions` and `lesx-header-mobile-menu` classes to identify the header parts.
+Put the brand link first and the navigation after it; the header lays them out.
 
-```ts
-import "lesx/styles";
-```
-
-```html
-<header class="lesx-header">
-  <a class="lesx-header-brand" href="/">Lesx</a>
-</header>
-```
+<FwCode code={header} />
 
   </ui-tabs-panel>
 </ui-tabs>

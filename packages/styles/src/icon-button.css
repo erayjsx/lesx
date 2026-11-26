@@ -1,31 +1,30 @@
 @import "./button.css";
 
+/* An icon-only button: IconButton adds the class, and in HTML a button whose only child is an svg
+   gets the same square shape. */
 @layer lesx.components {
-  .lesx-icon-button {
+  :is(.lesx-icon-button, [data-slot="button"]:has(> svg:only-child)) {
     --lesx-icon-button-size: var(--lesx-button-height);
     /* The glyph is always half the button, so every size reads the same. */
     --lesx-icon-button-glyph-size: calc(var(--lesx-icon-button-size) * 0.5);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.375rem;
     inline-size: var(--lesx-icon-button-size);
     min-inline-size: var(--lesx-icon-button-size);
     block-size: var(--lesx-icon-button-size);
-    padding: 0;
     line-height: 1;
-  }
 
-  /* Same specificity as the button size classes, so their side padding can't squeeze the glyph. */
-  .lesx-button.lesx-icon-button { padding: 0; }
+    /* Doubled class beats the button size classes, whose side padding would squeeze the glyph. */
+    &.lesx-button, &[data-slot] { padding: 0; }
+    &:is(.lesx-button--sm, [data-size="sm"]) { --lesx-icon-button-size: var(--lesx-button-height-sm); }
+    &:is(.lesx-button--lg, [data-size="lg"]) { --lesx-icon-button-size: var(--lesx-button-height-lg); }
 
-  .lesx-icon-button.lesx-button--sm { --lesx-icon-button-size: var(--lesx-button-height-sm); }
-  .lesx-icon-button.lesx-button--lg { --lesx-icon-button-size: var(--lesx-button-height-lg); }
-
-  .lesx-icon-button :is(svg, img) {
-    display: block;
-    flex: none;
-    inline-size: var(--lesx-icon-button-glyph-size);
-    block-size: var(--lesx-icon-button-glyph-size);
+    & :is(svg, img) {
+      display: block;
+      flex: none;
+      inline-size: var(--lesx-icon-button-glyph-size);
+      block-size: var(--lesx-icon-button-glyph-size);
+    }
   }
 }

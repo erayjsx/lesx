@@ -1,20 +1,23 @@
 @layer ui-sdk, lesx.reset, lesx.tokens, lesx.base, lesx.components, lesx.utilities;
 
+/* ui-sdk Pagination, styled from its data-slot parts. */
 @layer lesx.components {
-  .lesx-pagination {
+  :is(.lesx-pagination, [data-slot="pagination-list"]) {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    list-style: none;
+    margin: 0;
     padding: 0;
-    font-size: 0.8125rem;
+    list-style: none;
+    font-size: var(--lesx-font-size-sm);
   }
-  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step) {
+
+  :is(.lesx-pagination-link, .lesx-pagination-step, [data-slot="pagination-link"], [data-slot="pagination-previous"], [data-slot="pagination-next"], [data-slot="pagination-first"], [data-slot="pagination-last"]) {
     display: grid;
+    place-items: center;
     min-width: 2rem;
     height: 2rem;
-    place-items: center;
     padding-inline: 0.5rem;
     border: 0;
     border-radius: var(--lesx-radius-lg);
@@ -23,56 +26,22 @@
     font: inherit;
     text-decoration: none;
     cursor: pointer;
-    transition:
-      color var(--lesx-duration-fast) var(--lesx-ease-standard),
-      background-color var(--lesx-duration-fast) var(--lesx-ease-standard),
-      scale var(--lesx-duration-fast) var(--lesx-ease-standard);
+    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard);
+
+    &:hover:not(:disabled, [data-disabled], [data-current]) {
+      background: color-mix(in srgb, var(--lesx-color-primary) 8%, transparent);
+      color: var(--lesx-color-foreground);
+    }
+    &:is(:disabled, [data-disabled]) { opacity: 0.4; cursor: not-allowed; }
+    &[data-current] { background: var(--lesx-color-primary); color: var(--lesx-color-on-primary); }
+    & svg { width: 1rem; height: 1rem; }
   }
-  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step):hover {
-    background: var(
-      --lesx-color-muted-surface,
-      color-mix(
-        in srgb,
-        var(--lesx-color-primary) 9%,
-        var(--lesx-color-surface)
-      )
-    );
-    color: var(--lesx-color-foreground);
-  }
-  .lesx-pagination :is(.lesx-pagination-link, [data-slot="pagination-link"])[data-current] {
-    background: var(--lesx-color-primary);
-    color: var(--lesx-color-background);
-  }
-  .lesx-pagination .lesx-pagination-step:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  :is(.lesx-pagination-arrow, [data-slot="pagination-previous"], [data-slot="pagination-next"], [data-slot="pagination-first"], [data-slot="pagination-last"]) {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-  }
-  .lesx-pagination-arrow--previous {
-    transform: rotate(-135deg);
-    margin-left: 0.15rem;
-  }
-  .lesx-pagination-arrow--next {
-    transform: rotate(45deg);
-    margin-right: 0.15rem;
-  }
-  .lesx-pagination-ellipsis {
+
+  :is(.lesx-pagination-ellipsis, [data-slot="pagination-ellipsis"]) {
     display: grid;
+    place-items: center;
     width: 1.5rem;
     height: 2rem;
-    place-items: center;
     color: var(--lesx-color-muted);
-  }
-}
-
-/* Motion: hover and the current page ease in instead of snapping. */
-@layer lesx.components {
-  .lesx-pagination :is(:is(.lesx-pagination-link, [data-slot="pagination-link"]), .lesx-pagination-step) {
-    transition: background-color var(--lesx-duration-fast) var(--lesx-ease-standard), color var(--lesx-duration-fast) var(--lesx-ease-standard), scale var(--lesx-duration-fast) var(--lesx-ease-standard);
   }
 }
