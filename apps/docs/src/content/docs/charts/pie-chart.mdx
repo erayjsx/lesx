@@ -4,6 +4,7 @@ description: Show how a whole splits into parts, as a pie or a donut.
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import { days, revenue, channels, hours, latency, sum, money, change } from "../../../charts-data";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -19,3 +20,24 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 <ChartDocsExample label="Browser share: Chrome 64, Safari 19, Firefox 9, Other 8" data={{ type: "pie", labels: ["Chrome", "Safari", "Firefox", "Other"], values: [64, 19, 9, 8] }} />
 
 Keep a pie to a handful of slices. For many categories, a [Bar Chart](/charts/bar-chart/) compares them more clearly.
+
+## In a dashboard
+
+A complete chart as it appears in a product dashboard: its own header with a headline figure, range filters and more. Try the filters.
+
+### Plan mix
+
+A donut with the paying accounts as the headline.
+
+<ChartDocsExample
+  label="Paying accounts by plan: Starter 1,240, Pro 860, Team 410, Enterprise 95"
+  data={{
+    type: "donut",
+    title: "Accounts by plan",
+    value: "2,605",
+    change: 4.2,
+    labels: ["Starter", "Pro", "Team", "Enterprise"],
+    values: [1240, 860, 410, 95],
+    height: 260,
+  }}
+/>

@@ -4,6 +4,7 @@ description: Show a trend with the area under the line filled in.
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import { days, revenue, channels, hours, latency, sum, money, change } from "../../../charts-data";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -19,3 +20,33 @@ import ComponentInstall from "../../../components/ComponentInstall.astro";
 With several series, `stacked: true` piles them up to show the total and each part of it.
 
 <ChartDocsExample label="Traffic by source, stacked" data={{ type: "area", stacked: true, labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], series: [{ name: "Search", values: [320, 332, 301, 334, 390, 330] }, { name: "Direct", values: [220, 182, 191, 234, 290, 330] }, { name: "Social", values: [150, 232, 201, 154, 190, 330] }] }} />
+
+## In a dashboard
+
+A complete chart as it appears in a product dashboard: its own header with a headline figure, range filters and more. Try the filters.
+
+### Revenue
+
+An area chart with a dashed daily target. The range filters keep the last 7, 30 or 90 days, and each one brings its own total and change against the period before it. Wheel or drag inside the chart to zoom further. Values read as dollars through `numberFormat`.
+
+<ChartDocsExample
+  label="Daily revenue over the last 90 days, with a $1,800 target"
+  vars={{ labels: "days", values: "revenue" }}
+  data={{
+    type: "area",
+    title: "Revenue",
+    description: "Gross daily revenue",
+    labels: days,
+    values: revenue,
+    numberFormat: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+    filters: [
+      { label: "7D", last: 7, value: money(sum(revenue.slice(-7))), change: change(revenue, 7) },
+      { label: "30D", last: 30, value: money(sum(revenue.slice(-30))), change: change(revenue, 30) },
+      { label: "90D", value: money(sum(revenue)) },
+    ],
+    filter: 1,
+    reference: [{ value: 1800, label: "Target" }],
+    zoom: "inside",
+    height: 260,
+  }}
+/>

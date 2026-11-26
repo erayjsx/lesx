@@ -4,6 +4,7 @@ description: Compare distinct categories with bars, side by side, stacked or hor
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import { days, revenue, channels, hours, latency, sum, money, change } from "../../../charts-data";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -31,3 +32,56 @@ Several series sit side by side.
 A horizontal layout makes long category names easier to scan.
 
 <ChartDocsExample type="horizontal-bar" />
+
+## In a dashboard
+
+A complete chart as it appears in a product dashboard: its own header with a headline figure, range filters and more. Try the filters.
+
+### Traffic by channel
+
+Stacked bars with one series per channel. Click a name in the legend to hide or show that channel; the filters change the range.
+
+<ChartDocsExample
+  label="Daily sessions by channel: search, direct, social and email"
+  vars={{ labels: "days", "series.0.values": "channels.search", "series.1.values": "channels.direct", "series.2.values": "channels.social", "series.3.values": "channels.email" }}
+  data={{
+    type: "bar",
+    stacked: true,
+    title: "Sessions",
+    description: "By acquisition channel",
+    labels: days,
+    series: [
+      { name: "Search", values: channels.search },
+      { name: "Direct", values: channels.direct },
+      { name: "Social", values: channels.social },
+      { name: "Email", values: channels.email },
+    ],
+    numberFormat: { notation: "compact" },
+    filters: [
+      { label: "14D", last: 14, value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]).slice(-14)).toLocaleString("en"), change: change(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]), 14) },
+      { label: "30D", last: 30, value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]).slice(-30)).toLocaleString("en"), change: change(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i]), 30) },
+      { label: "90D", value: sum(channels.search.map((v, i) => v + channels.direct[i] + channels.social[i] + channels.email[i])).toLocaleString("en") },
+    ],
+    filter: 0,
+    legend: "top",
+    height: 300,
+  }}
+/>
+
+### Signup funnel
+
+Horizontal bars with their values printed, so the drop between steps reads at a glance.
+
+<ChartDocsExample
+  label="Signup funnel: 12,400 visits, 3,100 started, 1,450 verified, 610 subscribed"
+  data={{
+    type: "horizontal-bar",
+    title: "Signup funnel",
+    description: "Last 30 days",
+    labels: ["Visited pricing", "Started signup", "Verified email", "Subscribed"],
+    values: [12400, 3100, 1450, 610],
+    showValues: true,
+    numberFormat: { notation: "compact" },
+    height: 220,
+  }}
+/>

@@ -13,6 +13,16 @@
   }
   .lesx-chart-canvas { width: 100%; min-width: 0; }
 
+  /* A chart with a header is a card of its own: framed, padded, on the surface color.
+     Leave out the header (title, value, filters) to drop the chart into your own card. */
+  .lesx-chart:has(> .lesx-chart-head) {
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border: 1px solid var(--lesx-color-border);
+    border-radius: var(--lesx-radius-3xl);
+    background: var(--lesx-color-surface);
+  }
+
   /* Header: title and figure on the left, range filters on the right. */
   .lesx-chart-head {
     display: flex;
@@ -24,7 +34,7 @@
   .lesx-chart-heading { display: grid; gap: 0.125rem; min-width: 0; }
   .lesx-chart-title { font-size: 0.875rem; font-weight: 650; }
   .lesx-chart-description { color: var(--lesx-color-muted); font-size: 0.8125rem; }
-  .lesx-chart-figure { display: flex; align-items: center; gap: 0.5rem; margin-block-start: 0.375rem; }
+  .lesx-chart-figure { display: flex; align-items: center; gap: 0.5rem; margin-block-start: 0.5rem; }
   .lesx-chart-value { font-size: 1.5rem; font-weight: 680; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1.2; }
   .lesx-chart-change {
     padding: 0.125rem 0.4375rem;

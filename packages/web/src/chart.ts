@@ -15,11 +15,12 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
   const charts = new Set<LesxChart>();
   let themeWatch: MutationObserver | undefined;
   let viewWatch: IntersectionObserver | undefined;
+  // Only theme attributes: watching class or style would repaint on every click elsewhere on the page.
   const watchTheme = () => {
     if (themeWatch) return;
     themeWatch = new MutationObserver(() => charts.forEach((chart) => chart.repaint()));
     for (const node of [document.documentElement, document.body])
-      themeWatch.observe(node, { attributes: true, attributeFilter: ["class", "style", "data-theme", "data-lesx-theme", "data-docs-palette"] });
+      themeWatch.observe(node, { attributes: true, attributeFilter: ["data-theme", "data-lesx-theme", "data-docs-palette"] });
   };
   const watchView = () =>
     (viewWatch ??= new IntersectionObserver(
@@ -160,7 +161,8 @@ if (typeof customElements !== "undefined" && !customElements.get("lesx-chart")) 
     /** Re-apply the current data, e.g. after a theme change (colors come from CSS tokens). */
     repaint() {
       const view = this.view();
-      if (this.chart && this.renderer && view) this.chart.setOption(this.renderer.chartOptions(this, view), { notMerge: true, lazyUpdate: true });
+      // Merge rather than replace, so a legend selection or zoom survives the new colors.
+      if (this.chart && this.renderer && view) this.chart.setOption(this.renderer.chartOptions(this, view), { lazyUpdate: true });
     }
 
     refresh() {

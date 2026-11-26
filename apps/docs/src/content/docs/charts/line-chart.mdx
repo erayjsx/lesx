@@ -4,6 +4,7 @@ description: Follow how values change across ordered categories, one line per se
 ---
 
 import ChartDocsExample from "../../../components/ChartDocsExample.astro";
+import { days, revenue, channels, hours, latency, sum, money, change } from "../../../charts-data";
 import ComponentInstall from "../../../components/ComponentInstall.astro";
 
 ## Install
@@ -34,6 +35,32 @@ Give a series `type: "bar"` or `"line"` to combine them on one axis.
 
 <ChartDocsExample label="Uptime per month, between 98 and 100 percent" data={{ type: "line", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], smooth: false, min: 98, max: 100, values: [99.2, 99.8, 98.9, 99.95, 99.6, 99.99] }} />
 
+## In a dashboard
+
+A complete chart as it appears in a product dashboard: its own header with a headline figure, range filters and more. Try the filters.
+
+### API latency
+
+Two percentiles over 48 hours against a 300 ms objective. The slider under the chart picks a time window; the p95 spike at 07:00 stands out above the line.
+
+<ChartDocsExample
+  label="API latency over 48 hours: p50 around 100 ms, p95 around 210 ms with a spike above the 300 ms objective"
+  vars={{ labels: "hours", "series.0.values": "latency.p50", "series.1.values": "latency.p95" }}
+  data={{
+    type: "line",
+    title: "API latency",
+    description: "Last 48 hours, all regions",
+    value: `${latency.p95.at(-1)} ms p95`,
+    labels: hours,
+    series: [{ name: "p50", values: latency.p50 }, { name: "p95", values: latency.p95 }],
+    reference: [{ value: 300, label: "SLO 300 ms", color: "#d96c83" }],
+    numberFormat: { style: "unit", unit: "millisecond", unitDisplay: "narrow" },
+    zoom: "slider",
+    legend: "top",
+    height: 280,
+  }}
+/>
+
 ## Options
 
 | Option | Type | Default |
@@ -62,7 +89,7 @@ Give a series `type: "bar"` or `"line"` to combine them on one axis.
 | `renderer` | `"canvas" \| "svg"` | `"canvas"` |
 | `options` | ECharts options, merged over the generated ones | |
 
-Colors come from the theme and follow light and dark mode. Clicking a point fires `chart-select` with its series, name, value and index (`onSelect` in React); choosing a range filter fires `chart-filter` (`onFilterChange`). Clicking a legend entry hides or shows its series. See [Dashboard Examples](/charts/dashboard-examples/) for all of it together.
+Colors come from the theme and follow light and dark mode. Clicking a point fires `chart-select` with its series, name, value and index (`onSelect` in React); choosing a range filter fires `chart-filter` (`onFilterChange`). Clicking a legend entry hides or shows its series. The "In a dashboard" section of each chart page shows them together.
 
 ## Performance
 
@@ -70,3 +97,7 @@ Colors come from the theme and follow light and dark mode. Clicking a point fire
 - New data for the same kind of chart updates in place, so values animate instead of the chart redrawing.
 - Series over 2,000 points are down-sampled (lines) or drawn in large mode (bars, scatter).
 - Resizes are batched to one per frame. Use `renderer: "svg"` for small, crisp charts like sparklines.
+
+## Inside your own layout
+
+The header and filters are optional: leave out `title`, `value` and `filters` and the chart is only the plot, ready to sit in your own card. In React, `onFilterChange` tells you which range was chosen, for example to load that range from your API; in Vue listen to `@chart-filter`, in Svelte `onchart-filter`, and in HTML the `chart-filter` event.
