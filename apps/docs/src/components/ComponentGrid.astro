@@ -57,7 +57,7 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
     const slug = page.id.replace(/^components\//, "").replace(/\.mdx?$/, "");
     return (
       <div class:list={["component-card", { tall: tall.has(slug), short: short.has(slug) }]}>
-        <div class="sketch" aria-hidden="true" inert set:html={(showcase as Record<string, string>)[slug] || sketches[slug] || fallback} />
+        <div class="sketch" aria-hidden="true" inert><div class="stage" set:html={(showcase as Record<string, string>)[slug] || sketches[slug] || fallback} /></div>
         {/* The link covers the whole tile; the captured markup has its own links, so the tile can't be an <a>. */}
         <a class="name" href={`/components/${slug}/`} title={page.data.description}>{page.data.title}</a>
       </div>
@@ -103,16 +103,21 @@ const fallback = box(`${L(60)}${L(80, "muted")}${L(45, "muted")}`, "col");
     pointer-events: none;
   }
   .component-grid .component-card .sketch { padding: 1.5rem 1.5rem 3.5rem; }
-  .component-grid .component-card .sketch > * { max-width: 100%; }
+  /* The stage hugs the component and is centred; trigger + panel line up on its left edge. */
+  .component-grid .sketch > .stage { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; max-width: 100%; }
+  .component-grid .sketch > .stage > * { max-width: 100%; }
+  .component-grid .stage { zoom: 1.2; }
+  .component-grid .stage:has(.lesx-command-panel, .lesx-carousel, lesx-table, .lesx-input, .lesx-navigation-list, .lesx-sheet-panel) { zoom: 1; }
+  .component-grid .stage:has(.lesx-command-panel) { zoom: 0.85; }
+  .component-grid .stage .lesx-command-panel { max-height: 24rem; overflow: hidden; }
+  .component-grid .stage:has(.lesx-combobox-row) > [class*="-content"] { align-self: stretch; }
   /* Overlay panels are captured open; pin them into the tile flow instead of the viewport. */
   .component-grid .sketch :is(.lesx-dialog, .lesx-command-panel, .lesx-sheet-panel, .lesx-toast, .lesx-tooltip, [class*="-content"], .lesx-navigation-panel) {
     position: relative !important; inset: auto !important; transform: none !important; translate: none !important;
-    margin: 0.375rem auto 0 !important; max-width: 100%;
-    transform-origin: top center;
-    animation: sk-pop 4s cubic-bezier(.2,.8,.2,1) infinite;
+    margin: 0 !important; max-width: 100%;
   }
   .component-grid .sketch .lesx-skeleton { display: block; width: 14rem; margin-block: 0.25rem; }
-  .component-grid .sketch:not(:has([class*="lesx-"])) > * { width: 13rem; zoom: 1.4; }
+  .component-grid .sketch:not(:has([class*="lesx-"])) > .stage > * { width: 13rem; zoom: 1.4; }
   /* Pieces of the Dropdown example that live in its page-scoped CSS. */
   .component-grid .sketch .profile { display: flex; align-items: center; gap: 0.75rem; }
   .component-grid .sketch .avatar { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--lesx-color-control); font-size: 0.75rem; font-weight: 600; }
